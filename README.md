@@ -21,7 +21,6 @@ before buying or bolting anything on:
 - **3D bike** — a photo-matched 3D model of the actual bike (1×7, drop bar, rim
   brakes, 37 mm tyres, racks, lock, lights) that can be recoloured, taken apart and used
   to follow cables and repairs.
-- **Care** — fixes for this bike, e.g. spongy brakes, with steps and 3D links.
 
 The goal is a small personal "bike configurator" backed by real data for this frame:
 know what is fitted, what I own, what I could fit, and what it costs — without
@@ -35,7 +34,7 @@ Every piece of the bike at its true relative size:
 
 <table>
 <tr><td width="25%"><img src="screenshots/rc100-try-colours.png" alt="Try new colours"><br>Try new colours</td><td width="25%"><img src="screenshots/rc100-take-apart.png" alt="Take the bike apart"><br>Take the bike apart</td><td width="25%"><img src="screenshots/rc100-inspect-a-part.png" alt="Look at one part"><br>Look at one part</td><td width="25%"><img src="screenshots/rc100-follow-a-cable.png" alt="Follow a cable"><br>Follow a cable</td></tr>
-<tr><td width="25%"><img src="screenshots/rc100-find-upgrades.png" alt="Find upgrades that fit"><br>Find upgrades that fit</td><td width="25%"><img src="screenshots/rc100-check-luggage-fit.png" alt="Check if luggage fits"><br>Check if luggage fits</td><td width="25%"><img src="screenshots/rc100-parts-list.png" alt="See every part"><br>See every part</td><td width="25%"><img src="screenshots/rc100-repair-guide.png" alt="Fix spongy brakes"><br>Fix spongy brakes</td></tr>
+<tr><td width="25%"><img src="screenshots/rc100-find-upgrades.png" alt="Find upgrades that fit"><br>Find upgrades that fit</td><td width="25%"><img src="screenshots/rc100-check-luggage-fit.png" alt="Check if luggage fits"><br>Check if luggage fits</td><td width="25%"><img src="screenshots/rc100-table-view.png" alt="See it as a table"><br>See it as a table</td></tr>
 </table>
 
 ## Pages
@@ -45,7 +44,6 @@ Every piece of the bike at its true relative size:
 | `/rc100/` | Home: pick a job |
 | `/rc100/tryon/` | 3D bike: colours, take apart, cables |
 | `/rc100/parts/` | Parts inventory, mounts, shelf, wishlist, try-on |
-| `/rc100/care/` | Repair guides for this bike |
 | `/rc100/model/` | How the 3D model was built, downloads, references |
 
 The reference page links to the pictures used; they are not copied here.

@@ -10,7 +10,6 @@ export const DEMO = [
   { id: 'upgrades', run: async p => { await p.click('#t-upgrades'); await p.locator('.slotrow', { hasText: 'Saddle' }).click(); await wait(p); await p.click('#slook'); } },
   { id: 'fit', run: async p => { for (const t of ['Rear panniers', 'Full mudguards']) await p.locator('#adds label', { hasText: t }).click(); await p.evaluate(() => { __view.look('Three-quarter'); document.querySelector('#adds').previousElementSibling.scrollIntoView(); }); } },
   { id: 'parts', url: 'parts/' },
-  { id: 'care', url: 'care/' },
 ];
 const b = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const uri = f => 'data:image/png;base64,' + fs.readFileSync(f).toString('base64'), css = `*{box-sizing:border-box;margin:0} body{background:#f4f6f8;color:#111827;font-family:"Helvetica Neue",Inter,"Noto Sans",Arial,sans-serif} i{display:inline-block;width:.62em;height:.62em;background:#b23e12;margin-right:.4em} .s{display:block;border-radius:36px;box-shadow:0 0 0 2px #d4dae2,0 24px 60px rgb(17 24 39/.22)}`;
@@ -21,8 +20,8 @@ for (const d of DEMO) { if (only && !only.includes(d.id)) continue;
   execFileSync('convert', [`/tmp/demo-${d.id}.png`, '-resize', '480x', '-quality', '84', `${out}/${d.id}.webp`]); }
 if (big) {
   const shot = (d, w, r) => `<img class="s" style="width:${w};border-radius:${r}px" src="${uri(`/tmp/demo-${d.id}.png`)}">`, mid = 'height:100vh;display:grid;place-items:center'; // no added words: the file name says what it is
-  const NAME = { colours: 'try-colours', apart: 'take-apart', closer: 'inspect-a-part', cables: 'follow-a-cable', upgrades: 'find-upgrades', fit: 'check-luggage-fit', parts: 'parts-list', care: 'repair-guide' }; for (const d of DEMO) await sheet(`<div style="${mid}">${shot(d, '620px', 38)}</div>`, 1080, 1350, `${big}/rc100-${NAME[d.id]}.png`);
-  await sheet(`<div style="${mid}"><div style="display:grid;grid-template-columns:repeat(3,440px);gap:56px">${DEMO.filter(d => !['closer', 'parts'].includes(d.id)).map(d => shot(d, '100%', 28)).join('')}</div></div>`, 1600, 1930, `${big}/rc100-overview.png`);
+  const NAME = { colours: 'try-colours', apart: 'take-apart', closer: 'inspect-a-part', cables: 'follow-a-cable', upgrades: 'find-upgrades', fit: 'check-luggage-fit', parts: 'table-view' }; for (const d of DEMO) await sheet(`<div style="${mid}">${shot(d, '620px', 38)}</div>`, 1080, 1350, `${big}/rc100-${NAME[d.id]}.png`);
+  await sheet(`<div style="${mid}"><div style="display:grid;grid-template-columns:repeat(3,440px);gap:56px">${DEMO.filter(d => d.id !== 'parts').map(d => shot(d, '100%', 28)).join('')}</div></div>`, 1600, 1930, `${big}/rc100-overview.png`);
   { // every component laid out, nothing else in the picture
     const p = await b.newPage({ viewport: { width: 1350, height: 1150 }, deviceScaleFactor: 2.4, colorScheme: 'light' }); await p.goto(base + 'tryon/'); await p.waitForFunction(() => window.__td, null, { timeout: 60000 });
     await p.addStyleTag({ content: '.card, #dock, #toast { opacity: 0 !important; } :root { --stage: #e8ebef !important; }' }); await p.evaluate(() => { __view.fold(true); document.querySelector('#tall').click(); __td.finish(); document.querySelector('#twhole').click(); }); await wait(p, 9000); await p.screenshot({ path: `${big}/rc100-all-components.png` }); await p.close();

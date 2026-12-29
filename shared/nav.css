@@ -6,7 +6,9 @@
 .sitenav .in, .subnav .in { display: flex; align-items: stretch; gap: 4px; max-width: 1240px; margin: 0 auto; padding: 0 8px; }
 .sitenav a, .subnav a { display: inline-flex; align-items: center; min-height: 40px; margin: 6px 0; padding: 0 14px; color: var(--nv-dim); font-size: 15px; text-decoration: none; white-space: nowrap; border-radius: 22px; }
 .sitenav a:hover, .subnav a:hover { color: var(--nv-ink); }
-.sitenav a:not(.brand)[aria-current] { background: var(--nv-ink); color: var(--nv-bg); font-weight: 600; }
+.switch { display: flex; gap: 2px; margin: 5px 0; padding: 3px; border-radius: 12px; background: color-mix(in srgb, var(--nv-ink) 8%, transparent); }
+.sitenav .switch a { flex-direction: column; justify-content: center; gap: 1px; min-width: 64px; min-height: 44px; margin: 0; padding: 3px 10px; border-radius: 9px; font-size: 11px; line-height: 1.2; } .switch svg { width: 22px; height: 22px; fill: currentColor; } .switch span { opacity: .75; }
+.sitenav .switch a[aria-current] { background: var(--nv-ink); color: var(--nv-bg); font-weight: 600; }
 .sitenav .brand { color: var(--nv-ink); font-weight: 700; gap: 8px; margin-right: auto; }
 .sitenav .brand::before { content: ""; width: 10px; height: 10px; background: var(--nv-on); }
 .sitenav a:focus-visible, .subnav a:focus-visible { outline: 2px solid var(--nv-on); outline-offset: -3px; }

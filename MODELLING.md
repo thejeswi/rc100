@@ -125,3 +125,8 @@ Wheel skewers follow the photos: front lever on the drive side (photo 07), rear 
 
 "All apart" ends in a flat lay at true relative size. The places are worked out once and shipped in `tryon/sheet.json`; run `node layout.mjs <page address>` again after adding or reshaping parts (`HOME` in `layout.py` says where each group goes).
 `thumbs.mjs` makes the part and view pictures, `demo.mjs` the feature screenshots. Icons in `post-icons.js` come from the Swiss Post Design System (Apache 2.0, see `ICONS-LICENSE.txt`).
+
+## Two views
+
+The site is one bike seen two ways: **3D** (`tryon/`) and **Table** (`parts/`). The switcher comes from `shared/nav.py`. Switching keeps the open part (`IN3D` in the table, `part` in `tryon/upgrades.js`).
+The address bar always describes what is open: `where()` writes it and `go()` reads it, both in `tryon/main.js`. Change them together.

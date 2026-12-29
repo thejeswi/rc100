@@ -63,20 +63,31 @@ function clean(s) {
   for (const p of PARTS) if (typeof s?.on?.[p.id] === 'boolean') b.on[p.id] = s.on[p.id];
   return b;
 }
-function decode(hash) {
-  const q = new URLSearchParams(hash.replace(/^#/, ''));
-  if (![...q.keys()].length || q.has('go')) return null; // #go=... only says where to look
-  const s = blank();
-  for (const z of ZONES) if (okHex('#' + q.get(z.id))) s.c[z.id] = '#' + q.get(z.id);
+function decode(hash) { // colours and parts in a link; null if it carries none
+  const q = new URLSearchParams(hash.replace(/^#/, '')), hues = ZONES.filter(z => okHex('#' + q.get(z.id)));
+  if (!hues.length && !q.has('on')) return null;
+  const s = blank(); for (const z of hues) s.c[z.id] = '#' + q.get(z.id);
   if (q.has('on')) { const on = q.get('on').split('.'); for (const p of PARTS) s.on[p.id] = on.includes(p.id); }
   return s;
 }
 function goOf() { return new URLSearchParams(location.hash.slice(1)).get('go'); }
-function encode() {
-  const q = new URLSearchParams();
-  for (const [k, v] of Object.entries(S.c)) q.set(k, v.slice(1));
-  q.set('on', PARTS.filter(p => S.on[p.id]).map(p => p.id).join('.'));
-  return '#' + q;
+function encode(full = false) { // the address of what is on screen; full: also spell out the standard setup
+  const q = new URLSearchParams(), go = where(), on = PARTS.filter(p => S.on[p.id]).map(p => p.id).join('.');
+  if (go) q.set('go', go); for (const [k, v] of Object.entries(S.c)) q.set(k, v.slice(1));
+  if (full || on !== PARTS.filter(p => !p.add).map(p => p.id).join('.')) q.set('on', on);
+  return String(q) && '#' + q;
+}
+function where() { // same words as go() reads
+  const t = TABS.find(t => !$('#p-' + t).hidden), op = td.ops[stepAt], see = sel && `see.${sel}${alone ? '.close' : ''}`;
+  if (t === 'upgrades') return slot ? 'upgrades.' + slot.id : t;
+  if (t === 'cables') return route ? `cables.${route}${RUNS.find(r => r.id === route).items.some(i => i[0] === sel) ? '.' + sel : ''}` : see || t;
+  if (t === 'look') return see || '';
+  return lastDid === 'pick' && see ? see : td.laid ? 'apart.all' : op?.goal ? 'apart.' + op.id : see || t;
+}
+let syncing = false, lastDid = '';
+function sync() { // keep the address bar in step, once per change
+  if (syncing) return; syncing = true;
+  queueMicrotask(() => { syncing = false; if (!td || goTo) return; const h = encode(); $('.sitenav a[href^="/rc100/parts/"]').href = '/rc100/parts/' + (slot?.part ? '#part-' + slot.part : ''); if (h !== location.hash) history.replaceState(null, '', location.pathname + location.search + h); });
 }
 let saved = null;
 try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
@@ -163,7 +174,9 @@ new ResizeObserver(() => {
   renderer.setSize(w, h); cam.aspect = w / h; lens.set = false; if (!touched) look(view); draw();
 }).observe(stage);
 const cards = new ResizeObserver(() => { if (!touched) look(view); draw(); }); for (const c of [panel, dock, $('.sitenav')]) cards.observe(c);
-function fold(shut) { panel.classList.toggle('folded', shut); dock.classList.toggle('low', shut); const b = $('#fold'); b.setAttribute('aria-expanded', String(!shut)); b.setAttribute('aria-label', shut ? 'Show the menu' : 'Hide the menu'); b.title = shut ? 'Show the menu' : 'Hide the menu'; draw(); }
+function mini(shut) { dock.classList.toggle('mini', shut); const b = $('#vtog'); b.setAttribute('aria-expanded', String(!shut)); b.title = shut ? 'Show the camera views' : 'Hide the camera views'; b.setAttribute('aria-label', b.title); draw(); }
+$('#vtog').onclick = () => mini(!dock.classList.contains('mini'));
+function fold(shut) { mini(shut); panel.classList.toggle('folded', shut); dock.classList.toggle('low', shut); const b = $('#fold'); b.setAttribute('aria-expanded', String(!shut)); b.setAttribute('aria-label', shut ? 'Show the menu' : 'Hide the menu'); b.title = shut ? 'Show the menu' : 'Hide the menu'; draw(); }
 $('#fold').append(icon('fold')); $('#fold').onclick = () => fold(!panel.classList.contains('folded')); fold(false);
 dark.addEventListener('change', paintBg);
 
@@ -199,10 +212,10 @@ async function load() {
   $('#msg').hidden = true; window.__td = td; window.__view = { look, cam, ctl, draw, select, closer, run, frameBox, showRun, pick, tab, free, fold, scene, ground };
   buildJobs(); buildRuns(); runsUi(); apply(); if (goTo) go(goTo);
 }
-/* Links from other pages: #go=look | apart[.job] | cables[.F|R|S[.piece]] | upgrades[.part] | see.piece */
+/* Links from other pages: #go=look | apart[.job] | cables[.F|R|S[.piece]] | upgrades[.part] | see.piece[.close]. where() writes the same words into the address bar. */
 function go(to) {
   const [t, a, b] = to.split('.'); goTo = null; if (alone) isolate(false);
-  if (t === 'see') { if (td.pieces.has(a)) { tab('apart'); fold(innerWidth < 861); pick(a, null); if (/^b[fr]_/.test(a)) { tween = null; look(a[1] === 'f' ? 'Front brake' : 'Rear brake'); } } }
+  if (t === 'see') { if (td.pieces.has(a)) { tab('apart'); fold(innerWidth < 861); pick(a, null); if (/^b[fr]_/.test(a)) { tween = null; look(a[1] === 'f' ? 'Front brake' : 'Rear brake'); }  if (b === 'close') isolate(true); } }
   else if (TABS.includes(t)) {
     tab(t); fold(false);
     if (t === 'apart' && a === 'all') spread();
@@ -219,8 +232,7 @@ function apply() {
     else m.color.set(S.c[z.id]).multiplyScalar(z.mats[mat] ?? 1);
   }
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
-  history.replaceState(null, '', encode());
-  ui(); draw();
+  sync(); ui(); draw();
 }
 
 /* ---------- fit ---------- */
@@ -247,7 +259,7 @@ let sel = null, alone = false, stepAt = -1; const jobRows = {};
 const lit = new Map();
 function select(id) {
   for (const [m, base] of lit) { m.material.dispose(); m.material = base; } lit.clear();
-  sel = id; slot = id ? slotOf(id) : null;
+  sel = id; slot = id ? slotOf(id) : null; lastDid = id ? 'pick' : '';
   if (id) td.pieces.get(id).g.traverse(m => { if (m.isMesh) { const c = m.material.clone(); c.emissive = new THREE.Color(0x2f6fff); c.emissiveIntensity = 0.28; lit.set(m, m.material); m.material = c; } });
   jobsUi(); draw();
 }
@@ -259,7 +271,7 @@ function spread() { if (route) showRun(null); if (sel) select(null); const b = t
 function whole() { if (td.laid) { frameBox(td.sheet.box, 1.05, new THREE.Vector3(0, 0, 1)); return; } if (alone) isolate(false); const b = new THREE.Box3(); for (const p of td.pieces.values()) b.union(td.bounds([p.id], o => o.goal)); frameBox(b, 1.06); }
 function run(op, goal, focus = true) {
   if (alone) isolate(false); if (route) showRun(null);
-  td.set(op.id, goal); apply(); jobsUi();
+  td.set(op.id, goal); lastDid = 'job'; apply(); jobsUi();
   if (op.strip && goal) { const [r, h] = op.strip, H = td.runs[r].houses[h], p = td.pieces.get(`cable${r}_housing${h + 1}`), b = new THREE.Box3(), m = td.matrix(p, o => (o === op ? 1 : o.goal)); for (const s of [0, 30, 62, 85]) { const q = H.path.at(s); b.expandByPoint(new THREE.Vector3(q.x, q.z, -q.y).multiplyScalar(0.001).applyMatrix4(m)); } frameBox(b.expandByScalar(0.004), 1.15); }
   else if (focus) { const ids = [...td.pieces.keys()].filter(id => td.owns(op, id)), done = o => (o === op ? 1 : o.goal), b = td.bounds(ids, o => (o === op ? 0 : o.goal)).union(td.bounds(ids, done)); if (op.pull) b.union(new THREE.Box3(new THREE.Vector3(-0.21, 0.06, 0.05), new THREE.Vector3(0.21, 0.48, 0.05))); /* room for the turning crank */ if (!b.isEmpty()) frameBox(b, 1.2); }
   if (goal && td.ops.every(o => o.goal)) spread(); // the last job done: tidy up
@@ -305,7 +317,7 @@ function jobsUi() {
   $('#sel').hidden = !sel; const L = sel && linkOf(sel, via); $('#selrun').hidden = !L;
   if (L) { const { run, i } = L, a = run.items[i - 1], b = run.items[i + 1]; $('#runpos').textContent = `${run.name}, ${i + 1} of ${run.items.length}`; for (const [q, t, w] of [['#prev', a, '‹ '], ['#next', b, ' ›']]) { $(q).hidden = !t; if (t) { $(q).textContent = q === '#prev' ? w + t[1] : t[1] + w; $(q).onclick = () => pick(t[0], run.id); } } }
   if (runRows.F) runsUi();
-  upgradesUi();
+  upgradesUi(); sync();
   if (sel) { const [a, b] = describe(sel), op = td.opFor(sel); $('#selt').textContent = a; $('#sels').textContent = b; $('#slook').replaceChildren(icon(alone ? 'bike' : 'look'), alone ? 'Whole bike' : 'Look closely'); $('#soff').hidden = !op; $('#sup').hidden = !slot || !$('#p-upgrades').hidden; if (op) act($('#soff'), !!op.goal, word(op)); }
 }
 
@@ -315,7 +327,7 @@ const shown = id => { let on = false; td.pieces.get(id)?.g.traverse(m => { if (m
 function openSlot(s) { // from the list: find the part on the bike too, unless it is switched off
   const id = td && [...td.pieces.keys()].find(k => s.match.test(k) && shown(k));
   if (id) pick(id, null); else if (sel) select(null);
-  slot = s; upgradesUi(); $('#pbody').scrollTop = 0;
+  slot = s; upgradesUi(); sync(); $('#pbody').scrollTop = 0;
   $('#upall').focus({ preventScroll: true });
 }
 function upgradesUi() {
@@ -365,7 +377,7 @@ function buildRuns() {
     runRows[r.id] = { show, btns };
   }
 }
-function runsUi() { for (const r of RUNS) { const w = runRows[r.id]; w.show.replaceChildren(icon(route === r.id ? 'bike' : 'look'), route === r.id ? 'Whole bike' : 'Show'); w.show.setAttribute('aria-label', route === r.id ? 'Show the whole bike' : `Show the ${low(r.name)} on the bike`); for (const [p, b] of w.btns) b.setAttribute('aria-current', String(route === r.id && p === sel)); } }
+function runsUi() { sync(); for (const r of RUNS) { const w = runRows[r.id]; w.show.replaceChildren(icon(route === r.id ? 'bike' : 'look'), route === r.id ? 'Whole bike' : 'Show'); w.show.setAttribute('aria-label', route === r.id ? 'Show the whole bike' : `Show the ${low(r.name)} on the bike`); for (const [p, b] of w.btns) b.setAttribute('aria-current', String(route === r.id && p === sel)); } }
 function pick(p, run) { via = run; select(p); const b = td.bounds([p], o => o.goal); if (!b.isEmpty()) frameBox(b, Math.max(1.3, 0.12 / Math.max(0.02, b.getSize(new THREE.Vector3()).length()))); }
 let via = null;
 
@@ -404,7 +416,7 @@ function build() {
       el('label', {}, box, icon(p.id, 'ic pic'), el('span', {}, el('b', { textContent: p.name }), el('small', { textContent: p.sub })), chip), notes));
     rows[p.id] = { box, notes, chip };
   }
-  $('#link').onclick = async () => { try { await navigator.clipboard.writeText(location.href); say('Link copied'); } catch { prompt('Copy this link', location.href); } };
+  $('#link').onclick = async () => { const url = location.origin + location.pathname + encode(true); try { await navigator.clipboard.writeText(url); say('Link copied'); } catch { prompt('Copy this link', url); } };
   $('#shot').onclick = () => { cam.clearViewOffset(); renderer.render(scene, cam); // picture without the menu shift
     save(renderer.domElement.toDataURL('image/png'), 'rc100-tryon.png'); draw(); };
   $('#pal').onclick = () => {
@@ -417,7 +429,7 @@ function build() {
     say(skipped.length ? `Saved without ${skipped.join(', ')}: Blender shares that material with other parts` : 'palette.json saved');
   };
   $('#reset').onclick = () => { S = blank(); apply(); };
-  addEventListener('hashchange', () => { const g = goOf(); if (g && td) { go(g); history.replaceState(null, '', encode()); return; } const s = decode(location.hash); if (s) { S = s; apply(); } });
+  addEventListener('hashchange', () => { const g = goOf(); const s = decode(location.hash); if (s) { S = s; apply(); } if (g && td) go(g); });
 }
 function save(href, name) { const a = el('a', { href, download: name }); a.click(); }
 let tt; function say(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 3200); }
@@ -433,7 +445,7 @@ function ui() {
   }
 }
 const TABS = ['look', 'apart', 'cables', 'upgrades'];
-function tab(name) { if (name !== 'cables' && route) showRun(null); for (const t of TABS) { $('#p-' + t).hidden = t !== name; $('#t-' + t).setAttribute('aria-selected', String(t === name)); $('#t-' + t).tabIndex = t === name ? 0 : -1; } $('#sup').hidden = !slot || name === 'upgrades'; }
+function tab(name) { sync(); if (name !== 'cables' && route) showRun(null); for (const t of TABS) { $('#p-' + t).hidden = t !== name; $('#t-' + t).setAttribute('aria-selected', String(t === name)); $('#t-' + t).tabIndex = t === name ? 0 : -1; } $('#sup').hidden = !slot || name === 'upgrades'; }
 for (const t of TABS) { const b = $('#t-' + t); b.onclick = () => { fold(false); if (b.getAttribute('aria-selected') !== 'true') $('#pbody').scrollTop = 0; tab(t); }; b.onkeydown = e => { if (/Arrow(Left|Right)/.test(e.key)) { const o = TABS[(TABS.indexOf(t) + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length]; tab(o); $('#t-' + o).focus(); } }; }
 build(); buildUpgrades(); ui(); paintBg(); look(view);
 load().catch(e => { console.error(e); fail('The bike model didn’t load. Check the connection and reload the page.'); });
