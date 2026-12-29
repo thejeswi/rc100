@@ -1,0 +1,14 @@
+__pycache__/
+node_modules/
+dist/
+*.blend*
+web/
+palette.json
+# private: never publish
+model/refs/photos/
+model/refs/crops/
+photos/
+plan/
+# big build output: goes on the Releases page
+model/rc100.glb
+model/drivetrain_v3_embedded.html

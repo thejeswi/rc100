@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Care — RC100</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/rc100/shared/nav.css">
+<link rel="stylesheet" href="/rc100/shared/page.css">
+<style>
+  .onpage { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 0; padding: 0; list-style: none; } .onpage a { display: inline-block; padding: 8px 0; }
+  dl { margin: 0; border-top: 1px solid var(--line); } dl > div { display: grid; grid-template-columns: 1fr 1.25fr; gap: 4px 20px; padding: 11px 0; border-bottom: 1px solid var(--line); } dt { font-weight: 600; } dd { margin: 0; }
+  @media (max-width: 560px) { dl > div { grid-template-columns: 1fr; } }
+  .steps, .plain { margin: 0; padding: 0; list-style: none; counter-reset: s; border-top: 1px solid var(--line); }
+  .steps > li, .plain > li { padding: 12px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; } .steps > li:target { background: var(--surf); box-shadow: 0 0 0 8px var(--surf); }
+  .steps label { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; min-height: 32px; font-weight: 600; cursor: pointer; } .steps input { width: 24px; height: 24px; margin: 0; accent-color: var(--link); }
+  .steps .d { margin: 4px 0 0 36px; } .steps p, .plain p { margin: 0 0 4px; } .steps li:has(input:checked) label span { color: var(--muted); text-decoration: line-through; }
+  .see { display: flex; flex-wrap: wrap; gap: 0 18px; } .see a { padding: 7px 0; }
+  .prog { display: flex; justify-content: space-between; align-items: center; min-height: 44px; color: var(--muted); } .prog button { font: inherit; min-height: 44px; padding: 0 4px; background: none; border: 0; color: var(--link); cursor: pointer; }
+  .must { margin: 28px 0 0; padding: 14px 16px; background: var(--warnbg); border-radius: 6px; } .must h3 { margin: 0 0 4px; } .must p { margin: 0; }
+  .group { margin: 20px 0 0; color: var(--muted); font-size: 14px; font-weight: 600; }
+</style>
+</head>
+<body>
+<!-- nav: made by shared/nav.py -->
+<nav class="sitenav" aria-label="RC100"><div class="in"><a class="brand" href="/rc100/">RC100</a><a href="/rc100/tryon/">3D bike</a><a href="/rc100/parts/">Parts</a><a href="/rc100/care/" aria-current="page">Care</a></div></nav>
+<!-- /nav -->
+<main>
+  <h1>Care</h1>
+  <p class="lead">Fixes for this bike, with links to the exact part in 3D.</p>
+  <ul class="onpage"><li><a href="#spongy-brakes">Spongy brakes</a></li><li><a href="#repairs">Repairs shown in 3D</a></li></ul>
+
+  <section id="spongy-brakes">
+    <h2>Spongy brakes</h2>
+    <p>The usual cause is the cable housing or the pads. The first five fixes cost nothing.</p>
+
+    <h3>Squeeze the lever hard and watch</h3>
+    <dl>
+      <div><dt>The housing moves or bulges</dt><dd>Its ends are badly cut or seated, or it’s old. <a href="#seat">Seat it (step 5)</a>, then think about <a href="#upgrades">new housing</a>.</dd></div>
+      <div><dt>The caliper arms twist</dt><dd>The pads are badly aligned, or the pivot bolt is loose. <a href="#align">Align the pads (step 3)</a> and check the bolt.</dd></div>
+      <div><dt>The lever moves far before the pads touch</dt><dd>There’s slack in the cable. <a href="#slack">Take it up (step 4)</a>.</dd></div>
+      <div><dt>The rear feels softer than the front</dt><dd>Partly normal: its cable is longer.</dd></div>
+    </dl>
+
+    <h3>Free fixes, in this order</h3>
+    <ol class="steps" id="steps">
+      <li id="release"><label><input type="checkbox"><span>1. Close the quick release on both calipers</span></label>
+        <div class="d see"><a href="/rc100/tryon/#go=see.bf_qr">Front lever in 3D</a><a href="/rc100/tryon/#go=see.br_qr">Rear lever in 3D</a></div></li>
+      <li id="clean"><label><input type="checkbox"><span>2. Clean the rims and pads</span></label>
+        <div class="d"><p>Use isopropyl alcohol. Lightly sand shiny pads and pick out any metal bits.</p></div></li>
+      <li id="align"><label><input type="checkbox"><span>3. Align the pads</span></label>
+        <div class="d"><p>They should hit the rim flat and all at once, and never touch the tyre. A little toe-in stops squeal, but too much feels spongy.</p>
+        <div class="see"><a href="/rc100/tryon/#go=see.bf_shoeL">Front pad in 3D</a><a href="/rc100/tryon/#go=see.br_shoeL">Rear pad in 3D</a><a href="https://www.parktool.com/en-us/blog/repair-help/dual-pivot-brake-service" target="_blank" rel="noopener">Park Tool guide</a></div></div></li>
+      <li id="slack"><label><input type="checkbox"><span>4. Take up the slack</span></label>
+        <div class="d"><p>Turn the barrel adjuster until the pads sit 1 to 2 mm from the rim on each side. If it runs out, screw it back in and pull more cable through the pinch bolt.</p>
+        <div class="see"><a href="/rc100/tryon/#go=cables.F.bf_adj">Barrel adjuster in 3D</a><a href="/rc100/tryon/#go=cables.F.bf_pinch">Pinch bolt in 3D</a></div></div></li>
+      <li id="seat"><label><input type="checkbox"><span>5. Seat the housing</span></label>
+        <div class="d"><p>Squeeze the lever firmly ten times, then take up the slack again.</p>
+        <div class="see"><a href="/rc100/tryon/#go=cables.F">Front cable in 3D</a><a href="/rc100/tryon/#go=cables.R">Rear cable in 3D</a></div></div></li>
+    </ol>
+    <div class="prog"><span id="prog" role="status"></span><button type="button" id="clear" hidden>Clear ticks</button></div>
+
+    <h3 id="upgrades">Still soft? Cheap upgrades</h3>
+    <ol class="plain">
+      <li><p><b>1. New inner cables and brake housing.</b> Probably the biggest gain if yours are old. Cut the ends square, file them flat, open up the liner and fit end caps. Avoid tight bends and extra length.</p>
+        <div class="see"><a href="/rc100/tryon/#go=apart.inside_b">Inside brake housing in 3D</a><a href="https://www.parktool.com/en-us/blog/repair-help/cutting-and-sizing-cable-housing" target="_blank" rel="noopener">Park Tool guide</a></div></li>
+      <li><p><b>2. Better pads.</b> Kool-Stop Salmon or SwissStop BXP, for example. Check that they fit your pad holders.</p></li>
+      <li><p><b>3. Compressionless brake housing.</b> The firmest feel. It must be rated for brakes. <b>Never use gear housing: it can burst under braking.</b></p></li>
+    </ol>
+    <p style="margin-top:14px">If it’s still soft after that, the microNEW levers may pull a different amount of cable than these calipers expect, or the calipers simply flex.</p>
+
+    <div class="must"><h3>Before you ride</h3><p>Pull each lever as hard as you can. It mustn’t reach the bar, and the cable mustn’t slip at the pinch bolt. Then test the brakes at walking speed.</p></div>
+  </section>
+
+  <section id="repairs">
+    <h2>Repairs shown in 3D</h2>
+    <p>Each one opens the 3D bike and plays the steps, including whatever has to come off first.</p>
+    <p class="group">Brakes and cables</p>
+    <ul class="go quiet">
+      <li><a href="/rc100/tryon/#go=apart.pads_f">Change the front pads</a></li><li><a href="/rc100/tryon/#go=apart.pads_r">Change the rear pads</a></li>
+      <li><a href="/rc100/tryon/#go=apart.cable_f">Draw out the front brake cable</a></li><li><a href="/rc100/tryon/#go=apart.cable_r">Draw out the rear brake cable</a></li><li><a href="/rc100/tryon/#go=apart.cable_s">Draw out the shift cable</a></li>
+    </ul>
+    <p class="group">Wheels and drivetrain</p>
+    <ul class="go quiet">
+      <li><a href="/rc100/tryon/#go=apart.wheel_f">Take the front wheel out</a></li><li><a href="/rc100/tryon/#go=apart.wheel_r">Take the rear wheel out</a></li>
+      <li><a href="/rc100/tryon/#go=apart.chain_open">Open the chain</a></li><li><a href="/rc100/tryon/#go=apart.cassette">Pull the cassette</a></li><li><a href="/rc100/tryon/#go=apart.ring">Swap the chainring</a></li>
+    </ul>
+    <p style="margin-top:14px"><a href="/rc100/tryon/#go=apart">All repairs</a></p>
+  </section>
+</main>
+<script>
+(() => {
+  const KEY = 'rc100-care-brakes', box = [...document.querySelectorAll('#steps input')], prog = document.getElementById('prog'), clear = document.getElementById('clear');
+  let on = []; try { on = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+  const show = () => { const n = box.filter(b => b.checked).length; prog.textContent = n ? `${n} of ${box.length} done` : 'Tick them off as you go. Ticks stay on this device.'; clear.hidden = !n; };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(box.filter(b => b.checked).map(b => b.closest('li').id))); } catch {} show(); };
+  for (const b of box) { b.checked = on.includes(b.closest('li').id); b.addEventListener('change', save); }
+  clear.onclick = () => { for (const b of box) b.checked = false; save(); };
+  show();
+})();
+</script>
+</body>
+</html>

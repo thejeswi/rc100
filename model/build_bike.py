@@ -1,0 +1,601 @@
+"""Triban RC100 — procedural Blender model (bpy). Run:
+   blender -b --factory-startup -P build_bike.py -- [preview|final]
+Coordinate system: X forward, Y lateral (drive side = -Y), Z up. Metres.
+Geometry from Triban RC100 size M: stack 580, reach 376, ETT 548, CS 425,
+HA 72.5 deg, SA 73.5 deg, 700x32 tyres (R=0.343), BSA 68 BB.
+"""
+import bpy, bmesh, math, sys, os
+from mathutils import Vector, Matrix
+
+OUT = os.path.dirname(os.path.abspath(__file__))
+if OUT not in sys.path:
+    sys.path.insert(0, OUT)
+from parts.common import make_materials, bike_geo
+from parts import altus_rd, brakes, cockpit, saddle_post, accessories
+ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+MODE = ARGS[0] if ARGS else 'preview'
+
+# ---------------------------------------------------------------- scene reset
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+
+# ---------------------------------------------------------------- materials
+def make_mat(name, color, metallic=0.0, rough=0.5, alpha=1.0):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*color, 1)
+    b.inputs['Metallic'].default_value = metallic
+    b.inputs['Roughness'].default_value = rough
+    if alpha < 1.0:
+        b.inputs['Alpha'].default_value = alpha
+    return m
+
+M_FRAME  = make_mat('frame_silver', (0.56, 0.58, 0.60), 0.70, 0.40)
+M_CLEAR  = make_mat('clear_reflector', (0.82, 0.84, 0.86), 0.0, 0.18)
+M_RED    = make_mat('red_reflector', (0.52, 0.02, 0.02), 0.0, 0.25)
+M_DISK   = make_mat('dork_disc', (0.86, 0.88, 0.90), 0.0, 0.30, alpha=0.22)
+M_BLACK  = make_mat('black_gloss',  (0.018, 0.018, 0.020), 0.25, 0.30)
+M_MATTE  = make_mat('black_matte',  (0.014, 0.014, 0.016), 0.0, 0.72)
+M_RUBBER = make_mat('rubber',       (0.016, 0.016, 0.018), 0.0, 0.86)
+M_DMETAL = make_mat('dark_metal',   (0.060, 0.062, 0.068), 0.85, 0.38)
+M_CASS   = make_mat('cassette_steel', (0.26, 0.27, 0.29), 0.85, 0.36)
+M_STEEL  = make_mat('steel',        (0.58, 0.60, 0.63), 1.0, 0.26)
+M_RIM    = make_mat('rim_silver',   (0.55, 0.57, 0.60), 0.9, 0.30)
+M_DECAL  = make_mat('decal_black',  (0.008, 0.008, 0.008), 0.0, 0.45)
+M_AMBER  = make_mat('amber',        (0.85, 0.35, 0.03), 0.0, 0.30)
+M_TAPE   = make_mat('bar_tape',     (0.012, 0.012, 0.014), 0.0, 0.82)
+M_TYRE_T = make_mat('tyre_cream_tan', (0.42, 0.30, 0.15), 0.0, 0.85)
+M_RIM_BK = make_mat('rim_black',      (0.024, 0.026, 0.030), 0.65, 0.34)
+M_FLOOR  = make_mat('floor',        (0.92, 0.92, 0.92), 0.0, 0.55)
+
+# ---------------------------------------------------------------- primitives
+def link(ob):
+    bpy.context.collection.objects.link(ob)
+    return ob
+
+def smooth(ob):
+    for p in ob.data.polygons:
+        p.use_smooth = True
+    return ob
+
+def cyl(p1, p2, r1, mat, name='cyl', r2=None, seg=24, smooth_shade=True):
+    p1, p2 = Vector(p1), Vector(p2)
+    d = p2 - p1
+    L = d.length
+    if L < 1e-7: return None
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=seg,
+                          radius1=r1, radius2=(r2 if r2 is not None else r1), depth=L)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); link(ob)
+    ob.data.materials.append(mat)
+    ob.rotation_mode = 'QUATERNION'
+    ob.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized())
+    ob.location = (p1 + p2) / 2
+    if smooth_shade:
+        for p in ob.data.polygons:
+            if len(p.vertices) == 4:
+                p.use_smooth = True
+    return ob
+
+def annulus(center, r_out, r_in, depth, mat, name='annulus', seg=96):
+    """extruded ring around the Y axis"""
+    cx, cy, cz = center
+    bm = bmesh.new()
+    y0, y1 = cy - depth / 2, cy + depth / 2
+    rings = []
+    for i in range(seg):
+        th = 2 * math.pi * i / seg
+        c, s = math.cos(th), math.sin(th)
+        pts = [Vector((cx + r_out * c, y0, cz + r_out * s)),
+               Vector((cx + r_out * c, y1, cz + r_out * s)),
+               Vector((cx + r_in * c, y1, cz + r_in * s)),
+               Vector((cx + r_in * c, y0, cz + r_in * s))]
+        rings.append([bm.verts.new(p) for p in pts])
+    for i in range(seg):
+        a, b = rings[i], rings[(i + 1) % seg]
+        for j in range(4):
+            bm.faces.new((a[j], b[j], b[(j + 1) % 4], a[(j + 1) % 4]))
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); link(ob)
+    ob.data.materials.append(mat)
+    for p in ob.data.polygons:
+        if len(p.vertices) == 4:
+            p.use_smooth = True
+    return ob
+
+def sphere(center, radii, mat, name='sph', seg=24, rings=14, rot=None):
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=1.0)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); link(ob)
+    ob.data.materials.append(mat)
+    ob.location = center
+    ob.scale = radii
+    if rot: ob.rotation_euler = rot
+    smooth(ob)
+    return ob
+
+def box(center, dims, mat, name='box', rot=None, bevel=0.0):
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); link(ob)
+    ob.data.materials.append(mat)
+    ob.location = center
+    ob.scale = dims
+    if rot: ob.rotation_euler = rot
+    if bevel:
+        md = ob.modifiers.new('bev', 'BEVEL'); md.width = bevel; md.segments = 3
+    for p in ob.data.polygons: p.use_smooth = False
+    return ob
+
+def torus(center, R, r, mat, axis='Y', name='torus', M=64, N=12):
+    """torus around given axis."""
+    bm = bmesh.new()
+    rings = []
+    for i in range(M):
+        th = 2 * math.pi * i / M
+        ring = []
+        for j in range(N):
+            ph = 2 * math.pi * j / N
+            rr = R + r * math.cos(ph)
+            if axis == 'Y':   p = Vector((rr * math.cos(th), r * math.sin(ph), rr * math.sin(th)))
+            elif axis == 'Z': p = Vector((rr * math.cos(th), rr * math.sin(th), r * math.sin(ph)))
+            else:             p = Vector((r * math.sin(ph), rr * math.cos(th), rr * math.sin(th)))
+            ring.append(bm.verts.new(center + p))
+        rings.append(ring)
+    for i in range(M):
+        a, b = rings[i], rings[(i + 1) % M]
+        for j in range(N):
+            bm.faces.new((a[j], b[j], b[(j + 1) % N], a[(j + 1) % N]))
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); link(ob)
+    ob.data.materials.append(mat)
+    smooth(ob)
+    return ob
+
+def tube(points, r, mat, name='tube', bevel_res=3, cyclic=False, spline='POLY'):
+    cu = bpy.data.curves.new(name, 'CURVE')
+    cu.dimensions = '3D'
+    sp = cu.splines.new(spline)
+    sp.points.add(len(points) - 1)
+    for i, P in enumerate(points):
+        sp.points[i].co = (P[0], P[1], P[2], 1.0)
+    sp.use_cyclic_u = cyclic
+    if spline == 'NURBS':
+        sp.order_u = min(4, len(points))
+        sp.use_endpoint_u = True
+    cu.bevel_depth = r
+    cu.bevel_resolution = bevel_res
+    cu.resolution_u = 6
+    cu.use_fill_caps = True
+    ob = bpy.data.objects.new(name, cu); link(ob)
+    ob.data.materials.append(mat)
+    return ob
+
+def poly(points, mat, name='poly'):  # flat ribbon for small parts
+    return tube(points, 0.0001, mat, name)
+
+def gear_mesh(center, teeth, r_tip, r_root, thickness, mat, name='gear', hole_r=0.015, cutouts=0):
+    """Machined sprocket in the X-Z plane extruded along Y: crisp flat faces, trapezoid teeth."""
+    cx, cy, cz = center
+    y0, y1 = cy - thickness / 2, cy + thickness / 2
+    bm = bmesh.new()
+    p = 2 * math.pi / teeth
+    st = []                                   # root valley -> rising flank -> flat tip
+    for i in range(teeth):
+        a = i * p
+        st += [(a - 0.36 * p, r_root), (a - 0.13 * p, r_tip), (a + 0.13 * p, r_tip), (a + 0.36 * p, r_root)]
+    n = len(st)
+    def ring(r, use_st=False):
+        rs = [s[1] for s in st] if use_st else [r] * n
+        return ([bm.verts.new((cx + rs[i] * math.cos(st[i][0]), y0, cz + rs[i] * math.sin(st[i][0]))) for i in range(n)],
+                [bm.verts.new((cx + rs[i] * math.cos(st[i][0]), y1, cz + rs[i] * math.sin(st[i][0]))) for i in range(n)])
+    def cylwall(R):
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new((R[0][i], R[0][j], R[1][j], R[1][i]))
+    def cap(A, B):                            # flat annulus between inner ring A and outer ring B
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new((A[0][i], B[0][i], B[0][j], A[0][j]))
+            bm.faces.new((A[1][i], A[1][j], B[1][j], B[1][i]))
+    O, B = ring(0, True), ring(hole_r)
+    cylwall(O); cylwall(B)
+    if cutouts:
+        ub = hole_r + 0.005
+        rb = max(ub + 0.006, 0.72 * r_root)
+        U, C = ring(ub), ring(rb)
+        cylwall(U); cylwall(C); cap(B, U); cap(C, O)
+        for k in range(cutouts):              # radial spokes, real holes between them
+            a = 2 * math.pi * k / cutouts + 0.3
+            ca, sa = math.cos(a), math.sin(a)
+            cs = [(cx + rad * ca - tan * sa, cz + rad * sa + tan * ca)
+                  for rad, tan in ((ub - 0.001, -0.0026), (ub - 0.001, 0.0026),
+                                   (rb + 0.001, 0.0026), (rb + 0.001, -0.0026))]
+            A = [bm.verts.new((x, y0, z)) for x, z in cs]
+            Bv = [bm.verts.new((x, y1, z)) for x, z in cs]
+            for i in range(4):
+                j = (i + 1) % 4
+                bm.faces.new((A[i], A[j], Bv[j], Bv[i]))
+            bm.faces.new(A); bm.faces.new(Bv[::-1])
+    else:
+        cap(B, O)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); link(ob)
+    ob.data.materials.append(mat)
+    for f in ob.data.polygons: f.use_smooth = False
+    return ob
+
+def loft(sections, mat, name='loft', smooth_sides=False):
+    """Skin equal-length rings of points into a capped solid (used for crank/spider arms)."""
+    bm = bmesh.new()
+    rings = [[bm.verts.new(p) for p in sec] for sec in sections]
+    n = len(rings[0])
+    for a, b in zip(rings, rings[1:]):
+        for j in range(n):
+            bm.faces.new((a[j], a[(j + 1) % n], b[(j + 1) % n], b[j]))
+    bm.faces.new(rings[0][::-1])
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(name, me); link(ob)
+    ob.data.materials.append(mat)
+    for f in ob.data.polygons:
+        f.use_smooth = smooth_sides and len(f.vertices) == 4
+    return ob
+
+# ---------------------------------------------------------------- geometry
+WHEEL_R = 0.348
+BB = Vector((0.0, 0.0, 0.271))
+HA = math.radians(72.5)
+SA = math.radians(73.5)
+U = Vector((-math.cos(HA), 0, math.sin(HA)))         # steer axis, up-back
+N = Vector((math.sin(HA), 0, math.cos(HA)))          # forward-up perpendicular
+HT_TOP = BB + Vector((0.376, 0, 0.580))
+HT_LEN = 0.165
+HT_BOT = HT_TOP - U * HT_LEN
+A2C, RAKE = 0.382, 0.045
+FA = HT_BOT - U * A2C + N * RAKE                     # front axle
+RA = Vector((-0.419, 0, BB.z + 0.072))               # rear axle
+V = Vector((-math.cos(SA), 0, math.sin(SA)))         # seat tube axis up-back
+ST_TOP = BB + V * 0.505
+TT_F = HT_TOP - U * 0.045                            # top tube / head tube joint
+TT_R = BB + V * 0.470
+DT_F = HT_BOT + U * 0.050
+SS_JOIN_L = BB + V * 0.492
+DROP_Y = 0.0675
+CHAIN_Y = -0.0479                                  # lines up with the 21T middle cog (k=2)
+
+print('FA', tuple(round(v,4) for v in FA), 'HT_BOT', tuple(round(v,4) for v in HT_BOT))
+
+def yv(p, y): return Vector((p[0], y, p[2]))
+
+# ---- frame
+cyl(HT_BOT, HT_TOP, 0.0225, M_FRAME, 'head_tube', seg=32)
+def DT_HALF_W(t):
+    """Half width (Y) of the hydroformed down tube at t = 0 (BB) .. 1 (head tube)."""
+    return 0.0205 + 0.0010 * t
+
+def down_tube():
+    """RC100 down tube: tall flat-sided box section with rounded corners."""
+    ax = (DT_F - BB).normalized()
+    up = Vector((-ax.z, 0, ax.x))
+    secs = []
+    for k in range(13):
+        t = k / 12
+        hw, hh = DT_HALF_W(t), 0.0235 + 0.0035 * t
+        rc = 0.0085
+        ring = []
+        for cx, cy, a0 in ((hw - rc, hh - rc, 0), (-hw + rc, hh - rc, 90), (-hw + rc, -hh + rc, 180), (hw - rc, -hh + rc, 270)):
+            for q in range(7):
+                a = math.radians(a0 + 15 * q)
+                ring.append(BB + (DT_F - BB) * t + Vector((0, cx + rc * math.cos(a), 0)) + up * (cy + rc * math.sin(a)))
+        secs.append(ring)
+    return loft(secs, M_FRAME, 'down_tube', smooth_sides=True)
+
+down_tube()
+cyl(TT_R, TT_F, 0.0165, M_FRAME, 'top_tube', r2=0.0185, seg=28)
+cyl(BB, ST_TOP, 0.0165, M_FRAME, 'seat_tube', seg=28)
+cyl(HT_BOT + U * -0.004, HT_BOT + U * 0.006, 0.0245, M_DMETAL, 'ht_cup_lower')
+cyl(HT_TOP + U * 0.006, HT_TOP + U * -0.004, 0.0235, M_DMETAL, 'ht_cup_upper')
+
+from parts.frame_bits import CS_F, CS_R, CS_RF, CS_RR
+
+def dropout_plate(sy):
+    """Rear dropout from photos 01-04: a flat plate round the axle whose two arms reach the stay sockets."""
+    yc = sy * (DROP_Y + 0.004)
+    hw = 0.00275
+    s = Vector((SS_JOIN_L.x - RA.x, SS_JOIN_L.z - RA.z)).normalized() * 40   # seatstay socket, mm from the axle
+    n = Vector((s.y, -s.x)).normalized() * 7.5
+    c = Vector(((CS_R.x - RA.x) * 1000, (CS_R.z - RA.z) * 1000)); d = Vector((0.12, 0.99)) * 8.6
+    ctrl = [s + n, s - n, (-5, 24), (-14, 7), (-9, -12), (8, -24), (24, -31), c - d, c + d, (29, -11), (18, 5), (20, 21)]
+    ctrl = [Vector(p) for p in ctrl]; k = len(ctrl); pts = []
+    for i in range(k):
+        p0, p1, p2, p3 = (ctrl[(i + j) % k] for j in (-1, 0, 1, 2))
+        if i in (0, 7):                       # straight across the ends of the arms
+            pts.append(p1); continue
+        for t in (0, .2, .4, .6, .8):
+            pts.append(((p1 * 2) + (p2 - p0) * t + (p0 * 2 - p1 * 5 + p2 * 4 - p3) * t * t + (p1 * 3 - p0 - p2 * 3 + p3) * t ** 3) * .5)
+    pts = [(RA.x + p.x * .001, RA.z + p.y * .001) for p in pts]
+    bm = bmesh.new()
+    m = len(pts)
+    lo = [bm.verts.new((x, yc - hw, z)) for x, z in pts]
+    hi = [bm.verts.new((x, yc + hw, z)) for x, z in pts]
+    for i in range(m):
+        j = (i + 1) % m
+        bm.faces.new((lo[i], lo[j], hi[j], hi[i]))
+    bmesh.ops.triangulate(bm, faces=[bm.faces.new(lo[::-1]), bm.faces.new(hi)])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new('rear_dropout'); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new('rear_dropout', me); link(ob)
+    ob.data.materials.append(M_FRAME)
+
+for sy in (-1, 1):
+    join = Vector((SS_JOIN_L.x, sy * 0.020, SS_JOIN_L.z))
+    drop = Vector((RA.x, sy * DROP_Y, RA.z))
+    ss_end = drop + (join - drop).normalized() * 0.036      # stops at the top arm of the dropout
+    cyl(join, ss_end, 0.0078, M_FRAME, 'seatstay', r2=0.0068, seg=16)
+    # chainstay: dead straight, thicker at the bottom bracket, with a small collar at the dropout
+    cf, cr = Vector((CS_F.x, sy * CS_F.y, CS_F.z)), Vector((CS_R.x, sy * CS_R.y, CS_R.z))
+    cf = cf.lerp(cr, 0.077)      # ends in the wall of the BB shell, not on the spindle
+    cyl(cf, cr, CS_RF, M_FRAME, 'chainstay', r2=CS_RR, seg=28)
+    cyl(cr.lerp(cf, 0.016), cr, CS_RR + 0.0009, M_FRAME, 'chainstay_collar', seg=28)
+    # contoured dropout plate
+    dropout_plate(sy)
+    # recessed axle pocket + real hollow rack/fender eyelet rings
+    box((RA.x, sy * (DROP_Y + 0.004), RA.z), (0.017, 0.0072, 0.017), M_DMETAL, 'axle_pocket', bevel=0.003)
+    for ex, ez in ((RA.x + 0.012, RA.z - 0.011), (RA.x + 0.007, RA.z + 0.013)):
+        annulus((ex, sy * (DROP_Y + 0.004 + 0.0045), ez), 0.0052, 0.0026, 0.011, M_DMETAL, 'eyelet', seg=16)
+    # upper rack eyelet on the outer seatstay (verified in 01-profile-full.jpg)
+    ey = join.lerp(drop, 0.17)
+    annulus((ey.x, ey.y + sy * 0.0085, ey.z), 0.0050, 0.0026, 0.004, M_STEEL, 'seatstay_eyelet', seg=20)
+# brake bridge between seatstays at t=0.19
+t_b = 0.255   # bridge ~20 mm above the tyre: 47-60 mm caliper reach
+bpt = (Vector((SS_JOIN_L.x, 0, SS_JOIN_L.z))).lerp(Vector((RA.x, 0, RA.z)), t_b)
+by = 0.020 + (DROP_Y - 0.020) * t_b
+cyl((bpt.x, -by, bpt.z), (bpt.x, by, bpt.z), 0.0055, M_FRAME, 'brake_bridge')
+# chainstay bridge
+cyl((-0.060, -0.032, 0.2814), (-0.060, 0.032, 0.2814), 0.0055, M_FRAME, 'cs_bridge')
+# BB shell
+annulus((0, 0, BB.z), 0.0215, 0.0155, 0.068, M_FRAME, 'bb_shell', seg=32)
+
+# seat collar built by parts/saddle_post.py; headset spacers built by parts/cockpit.py
+
+# ---- fork
+crown_c = HT_BOT - U * 0.012
+cyl(crown_c - U * 0.004, crown_c + U * 0.020, 0.021, M_BLACK, 'fork_crown', seg=28)
+# shouldered crown: one curved tube flowing into both blades
+tube([crown_c + Vector((0, y, 0)) + U * z for y, z in
+      ((-0.0432, -0.050), (-0.0432, -0.024), (-0.0400, -0.006), (-0.026, 0.004), (0, 0.006),
+       (0.026, 0.004), (0.0400, -0.006), (0.0432, -0.024), (0.0432, -0.050))],
+     0.0125, M_BLACK, 'fork_crown_blk', spline='NURBS', bevel_res=6)
+for sy in (-1, 1):
+    top = crown_c + Vector((0, sy * 0.043, -0.004))
+    tip = Vector((FA.x, sy * 0.052, FA.z))
+    pts = []
+    for k in range(11):
+        t = k / 10
+        p = top.lerp(tip, t)
+        p.x += 0.006 * math.sin(math.pi * t)      # tiny bow
+        pts.append(p)
+    tube(pts, 0.0105, M_BLACK, 'fork_blade')
+    box((FA.x + 0.002, sy * (0.052 + 0.0025), FA.z), (0.030, 0.005, 0.030), M_BLACK, 'fork_tip', bevel=0.003)
+    # mid-fork threaded rack eyelets (verified in photo 08-cockpit-front.jpg)
+    mid_f = top.lerp(tip, 0.50); mid_f.x += 0.006
+    annulus((mid_f.x, mid_f.y + sy * 0.011, mid_f.z), 0.0046, 0.0022, 0.006, M_DMETAL, 'mid_fork_eyelet', seg=14)
+    annulus((FA.x - 0.009, sy * 0.056, FA.z + 0.010), 0.0046, 0.0022, 0.006, M_DMETAL, 'fork_tip_eyelet', seg=14)
+
+# ---- wheels are now built by parts/wheels.py (called in the assembly block below)
+
+# ---- Assemble hill-climbed modular parts (parts/*.py)
+M_PARTS = make_materials()
+G_PARTS = bike_geo()
+C = G_PARTS['C']
+S = G_PARTS['S']
+
+# ---- Import three.js-generated drivetrain.glb (BUCKLOS TRX crankset + 38T ring + CS-HG200-7 + Altus RD-M310 + CN-HG71 chain)
+_preexist = set(bpy.data.objects)
+bpy.ops.import_scene.gltf(filepath=os.path.join(OUT, 'parts', 'drivetrain.glb'))
+for _ob in list(bpy.data.objects):
+    if _ob not in _preexist and _ob.parent is None:
+        _ob.location.z += BB.z
+for _ob in [o for o in bpy.data.objects if o.name.startswith('Pedal_')]:    # generic pedals in the GLB -> real ones
+    bpy.data.objects.remove(_ob)
+from parts import pedals  # noqa: E402
+pedals.build(G_PARTS)
+ADJ = Vector((-0.448, -0.064, 0.316))       # GLB barrel adjuster tip (same anchor as model)
+# small-part hill-climb modules (wheels, frame hardware)
+from parts import wheels as wheels_mod, frame_bits  # noqa: E402
+wheels_mod.build(M_PARTS, G_PARTS)
+frame_bits.build(M_PARTS, G_PARTS)
+
+saddle_post.build(M_PARTS, G_PARTS)         # contoured road saddle + bent rails + 2-bolt clamp + red reflector
+ck = cockpit.build(M_PARTS, G_PARTS)        # forged 4-bolt stem + taped drop bar + microNEW 7x3 brifters + reflector
+bk = brakes.build(M_PARTS, G_PARTS)         # forged dual-pivot front & rear road rim calipers
+accessories.build(M_PARTS, G_PARTS)         # ABUS Bordo holster + bottle cage + front clip-on fender
+
+# ---- cables (modular external routing: brake housings + shifter housing w/ ferrules)
+from parts import cables as cables_mod  # noqa: E402
+cables_mod.build(M_PARTS, G_PARTS, ck, bk, ADJ)
+
+# ---- TRIBAN decals: flush on the flat flanks of the down tube, readable from both sides
+d_dt = (DT_F - BB).normalized()
+for _sy, _tag in ((-1, 'd'), (1, 'n')):
+    _x = d_dt if _sy < 0 else -d_dt               # text runs up the tube on the drive side
+    _z = Vector((0, _sy, 0))
+    _y = _z.cross(_x).normalized()
+    # measured in photo 01: letters 29 mm tall, 170 mm long, centred 346 mm up from the BB and 5 mm above the tube axis
+    _t = 0.346 / (DT_F - BB).length
+    _p = BB + (DT_F - BB) * _t + _z * (DT_HALF_W(_t) + 0.00005) + Vector((-d_dt.z, 0, d_dt.x)) * 0.0045
+    _cu = bpy.data.curves.new('triban_decal_' + _tag, 'FONT')
+    _cu.body, _cu.size, _cu.extrude = 'TRIBAN', 0.040, 0.0002
+    _cu.align_x, _cu.align_y, _cu.space_character, _cu.offset = 'CENTER', 'CENTER', 1.12, 0.0005
+    _ob = link(bpy.data.objects.new('triban_decal_' + _tag, _cu))
+    bpy.context.view_layer.update(); _w, _h = _ob.dimensions.x, _ob.dimensions.y
+    _ob.matrix_world = Matrix.Translation(_p) @ Matrix((_x, _y, _z)).transposed().to_4x4() @ Matrix.Diagonal((0.170 / _w, 0.0295 / _h, 1, 1))
+    _cu.materials.append(M_DECAL)
+
+# RC / TRIBAN / 100 sticker: on top of the top tube only, read from the saddle (photos 01, 08, 09).
+# Sizes in mm, distance measured back from the head tube axis. Flat text is sliced, then bent round the tube.
+d_tt = (TT_F - TT_R).normalized()
+up_tt = Vector((-d_tt.z, 0, d_tt.x))
+def top_decal(body, name, front, back, width, offset=0.0, left=None, hatch=0.0):
+    """body = text, or an outline [(x, y), ...]; hatch = pitch of the diagonal lines"""
+    if isinstance(body, str):
+        cu = bpy.data.curves.new(name, 'FONT'); cu.body, cu.size, cu.offset, cu.resolution_u, cu.space_character = body, 10, offset, 5, 1.04
+        tmp = link(bpy.data.objects.new(name, cu)); bpy.context.view_layer.update()
+        me = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(tmp)
+    else:
+        me = bpy.data.meshes.new(name); me.from_pydata([(*p, 0) for p in body], [], [tuple(range(len(body)))])
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    xs, ys = [v.co.x for v in bm.verts], [v.co.y for v in bm.verts]
+    x0, y0, kx, ky = min(xs), min(ys), width / (max(xs) - min(xs)), (back - front) / (max(ys) - min(ys))
+    x_left = -width / 2 if left is None else left
+    for v in bm.verts: v.co = Vector(((v.co.x - x0) * kx + x_left, (v.co.y - y0) * ky - back, 0))
+    def cut(co, no): bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, dist=1e-5)
+    if hatch:
+        no = Vector((1, -1, 0)).normalized()
+        lo, hi = min(v.co.dot(no) for v in bm.verts), max(v.co.dot(no) for v in bm.verts)
+        for k in range(int(lo / hatch * 2) - 1, int(hi / hatch * 2) + 2): cut(no * (k * hatch / 2), no)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if math.floor(f.calc_center_median().dot(no) / hatch * 2) % 2], context='FACES')
+    x = math.ceil(x_left / 1.5) * 1.5
+    while x < x_left + width: cut(Vector((x, 0, 0)), Vector((1, 0, 0))); x += 1.5
+    L = (TT_F - TT_R).length
+    for v in bm.verts:
+        s_ = -v.co.y * .001; r = 0.0185 - 0.0020 * s_ / L; a = v.co.x * .001 / r
+        v.co = TT_F - d_tt * s_ + (up_tt * math.cos(a) - Vector((0, 1, 0)) * math.sin(a)) * (r + 0.00025)
+    bm.normal_update()
+    for f in bm.faces:
+        if f.normal.dot(up_tt) < 0: f.normal_flip()
+    bm.to_mesh(me); bm.free(); me.materials.clear(); me.materials.append(M_DECAL)
+    return link(bpy.data.objects.new(name, me))
+top_decal('RC', 'rc100_decal_rc', 43.5, 60.0, 28.5, 0.35, hatch=0.8)
+top_decal('TRIBAN', 'rc100_decal_triban', 63.2, 67.6, 26.5, 0.12)
+top_decal([(4.4, 0), (6.4, 0), (6.4, 13.6), (4.7, 13.6), (0, 10.6), (0, 8.3), (4.4, 11.1)], 'rc100_decal_1', 69.2, 82.8, 6.4, left=-12.75)
+top_decal('00', 'rc100_decal_00', 69.2, 82.8, 17.6, 0.10, left=-4.85)
+top_decal([(0, 0), (1, 0), (1, 1), (0, 1)], 'rc100_decal_dash', 85.4, 86.3, 4.2, left=-12.75)
+
+# ---------------------------------------------------------------- studio
+# floor
+bm = bmesh.new()
+bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=12.0)
+me = bpy.data.meshes.new('floor'); bm.to_mesh(me); bm.free()
+fl = bpy.data.objects.new('floor', me); link(fl)
+fl.data.materials.append(M_FLOOR)
+fl.location.z = RA.z - WHEEL_R                      # 37 mm tyres reach 5 mm lower
+
+world = bpy.data.worlds.new('world'); scene.world = world
+world.use_nodes = True
+bg = world.node_tree.nodes['Background']
+bg.inputs['Color'].default_value = (0.92, 0.92, 0.92, 1)
+bg.inputs['Strength'].default_value = 0.42
+
+def area_light(name, loc, target, size, energy, color=(1, 1, 1)):
+    ld = bpy.data.lights.new(name, 'AREA')
+    ld.shape = 'RECTANGLE'; ld.size = size[0]; ld.size_y = size[1]
+    ld.energy = energy; ld.color = color
+    lo = bpy.data.objects.new(name, ld); link(lo)
+    lo.location = loc
+    d = Vector(target) - Vector(loc)
+    lo.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    return lo
+
+TARGET = Vector((0.08, 0, 0.48))
+area_light('key',  (1.6, -2.6, 2.7), TARGET, (3.4, 2.3), 700, (1.0, 0.98, 0.95))
+area_light('fill', (-2.4, -2.2, 1.4), TARGET, (4.0, 3.0), 320, (0.92, 0.95, 1.0))
+area_light('rim',  (-1.2, 2.8, 2.4), TARGET, (3.0, 2.2), 480, (1.0, 1.0, 1.0))
+area_light('top',  (0.3, 0.0, 3.6), TARGET, (4.0, 3.0), 240)
+
+# camera
+cam_d = bpy.data.cameras.new('cam'); cam_d.lens = 85
+cam = bpy.data.objects.new('cam', cam_d); link(cam)
+cam.location = (1.45, -3.05, 0.92)
+d = TARGET - Vector(cam.location)
+cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+scene.camera = cam
+
+# render settings
+scene.render.engine = 'CYCLES'
+scene.cycles.device = 'CPU'
+# use a GPU (OptiX/CUDA) when the machine has one; falls back to CPU
+try:
+    _prefs = bpy.context.preferences.addons['cycles'].preferences
+    for _dt in ('OPTIX', 'CUDA'):
+        try:
+            _prefs.compute_device_type = _dt
+            _prefs.refresh_devices()
+            _devs = [d for d in _prefs.devices if d.type == _dt]
+            if _devs:
+                for d in _devs:
+                    d.use = True
+                scene.cycles.device = 'GPU'
+                print('GPU DEVICE', _dt, [d.name for d in _devs])
+                break
+        except Exception as _e:
+            print('gpu try', _dt, 'failed:', _e)
+except Exception as _e:
+    print('gpu setup failed:', _e)
+try:
+    scene.cycles.use_denoising = True
+    scene.cycles.denoiser = 'OPENIMAGEDENOISE'
+except Exception as e:
+    print('no denoiser:', e)
+    scene.cycles.use_denoising = False
+scene.cycles.samples = 64 if MODE == 'final' else 24
+scene.cycles.max_bounces = 4
+scene.cycles.sample_clamp_indirect = 4.0
+scene.cycles.transmission_bounces = 1
+scene.cycles.caustics_reflective = False
+scene.cycles.caustics_refractive = False
+scene.cycles.use_adaptive_sampling = True
+scene.render.resolution_x = 1200 if MODE == 'final' else 800
+scene.render.resolution_y = 800 if MODE == 'final' else 533
+scene.render.resolution_percentage = 100
+scene.render.image_settings.file_format = 'PNG'
+scene.view_settings.view_transform = 'AgX'
+scene.view_settings.exposure = -1.15      # lights were tuned ~1 stop hot: tan tyres rendered white
+try:
+    scene.view_settings.look = 'AgX - Medium High Contrast'
+except Exception:
+    pass
+scene.render.film_transparent = False
+
+def render_to(path):
+    scene.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+
+if MODE == 'preview':
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'rc100.blend'))
+    render_to(os.path.join(OUT, 'preview.png'))
+elif MODE == 'diag':
+    bpy.context.view_layer.update()
+    for ob in bpy.data.objects:
+        if ob.type not in ('MESH', 'CURVE') or ob.name == 'floor': continue
+        zs = [(ob.matrix_world @ Vector(c)).z for c in ob.bound_box]
+        if min(zs) < 0.10:
+            print('LOW', ob.name, round(min(zs), 3), round(max(zs), 3), tuple(round(v, 2) for v in ob.location))
+else:
+    scene.cycles.samples = 96
+    render_to(os.path.join(OUT, 'rc100_hero.png'))
+    # side view
+    scene.cycles.samples = 64
+    cam.location = (0.085, -4.6, 0.55)
+    cam_d.lens = 85
+    d = Vector((0.085, 0, 0.51)) - Vector(cam.location)
+    cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    render_to(os.path.join(OUT, 'rc100_side.png'))
+    # back to hero for saved blend
+    cam.location = (1.45, -3.05, 0.92)
+    d = TARGET - Vector(cam.location)
+    cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'rc100.blend'))
+    try:
+        bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'rc100.glb'), export_format='GLB', use_selection=False)
+    except Exception as e:
+        print('GLB export failed:', e)
+
+print('DONE', MODE)

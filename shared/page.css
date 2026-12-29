@@ -1,0 +1,15 @@
+/* Shared look for the plain text pages (home, care). */
+:root { color-scheme: light dark; --bg:#f4f6f8; --surf:#fff; --ink:#111827; --muted:#4b5563; --line:#d4dae2; --line2:#8a95a3; --link:#1d4ed8; --warn:#9a5700; --warnbg:#fef3dc; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f1216; --surf:#161b22; --ink:#e6edf3; --muted:#a3adb8; --line:#2b333e; --line2:#6b7684; --link:#7db4ff; --warn:#fbbf24; --warnbg:#2e220c; } }
+* { box-sizing: border-box; } html { scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px 56px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; } h2 { font-size: 20px; line-height: 1.3; margin: 40px 0 8px; } h3 { font-size: 16px; margin: 26px 0 6px; }
+p { margin: 0 0 12px; } .lead { color: var(--muted); } a { color: var(--link); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.go { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.go li { border-bottom: 1px solid var(--line); }
+.go a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 8px 2px; color: var(--ink); text-decoration: none; font-weight: 600; }
+.go a:hover b, .go a:hover { text-decoration: underline; } .go small { color: var(--muted); font-size: 14px; font-weight: 400; text-align: right; flex: none; }
+.go.quiet a { min-height: 46px; font-weight: 400; }
+footer { margin-top: 40px; color: var(--muted); font-size: 14px; }

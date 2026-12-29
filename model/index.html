@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>How the 3D model is built — RC100</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/rc100/shared/nav.css">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f6f8; --ink: #111827; --muted: #4b5563;
+    --line: #d4dae2; --line-strong: #adb7c4; --accent: #1d4ed8;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1216; --ink: #e6edf3; --muted: #a3adb8;
+            --line: #2b333e; --line-strong: #414c5b; --accent: #7db4ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); }
+  html { scroll-padding-top: 64px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 22px 60px; }
+  header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px;
+           padding-bottom: 14px; border-bottom: 1px solid var(--line-strong); margin-bottom: 22px; }
+  h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .sub { font-size: 12.5px; color: var(--muted); }
+  .sp { flex: 1; }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 20px; margin: -8px 0 14px; font-size: 14px; } .jump a { padding: 9px 0; color: var(--accent); }
+  figure { margin: 0 0 26px; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+  figcaption { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  h2 { font-size: 13px; font-weight: 600; letter-spacing: .02em; text-transform: none; color: var(--muted);
+       margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  p { margin: 0 0 .8em; max-width: 72ch; }
+  .refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .refs img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+  @media (max-width: 640px) { .refs { grid-template-columns: 1fr; } }
+  .crops { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .crops img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+  @media (max-width: 640px) { .crops { grid-template-columns: 1fr; } }
+  table { border-collapse: collapse; font-size: 14px; margin: 6px 0 14px; }
+  td { padding: 7px 18px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { color: var(--muted); white-space: nowrap; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .84em;
+         background: var(--line); padding: 0 4px; border-radius: 2px; }
+  .dl { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+  .dl a { display: inline-block; padding: 7px 12px; border: 1px solid var(--line-strong); border-radius: 6px;
+          text-decoration: none; font-size: 13px; color: var(--ink); background: rgba(255,255,255,.45); }
+  .dl a:hover { border-color: var(--accent); color: var(--accent); }
+  @media (prefers-color-scheme: dark) { .dl a { background: rgba(0,0,0,.25); } }
+  footer { margin-top: 36px; font-size: 12.5px; color: var(--muted); }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<!-- nav: made by shared/nav.py -->
+<nav class="sitenav" aria-label="RC100"><div class="in"><a class="brand" href="/rc100/">RC100</a><a href="/rc100/tryon/">3D bike</a><a href="/rc100/parts/">Parts</a><a href="/rc100/care/">Care</a></div></nav>
+<nav class="subnav" aria-label="Behind the model"><div class="in"><a href="/rc100/model/" aria-current="page">How it’s built</a><a href="/rc100/model/refs.html">Reference pictures</a></div></nav>
+<!-- /nav -->
+<div class="wrap">
+
+
+  <header>
+    <h1>How the 3D model is built</h1>
+    <span class="sub">Blender 4.3 · procedural bpy + three.js GLB drivetrain (v3) · Cycles / OptiX</span>
+    <span class="sp"></span>
+  </header>
+  <p class="jump"><a href="#files">Downloads</a><a href="#refs">References</a><a href="#how">How it was built</a><a href="#log">Build log</a><a href="#close">Close-ups</a></p>
+
+  <figure>
+    <img src="rc100_hero.png" alt="3D render of the silver Triban RC100, three-quarter front drive side view">
+    <figcaption>Hero — 3/4 front, drive side. 1200×800, Cycles 96 samples + OpenImageDenoise, rendered on the RTX 4070 (OptiX).</figcaption>
+  </figure>
+
+  <figure>
+    <img src="rc100_side.png" alt="Side view render of the Triban RC100 model">
+    <figcaption>Side — near-orthographic. 1200×800, Cycles 64 samples + OpenImageDenoise.</figcaption>
+  </figure>
+
+  <div class="dl" id="files">
+    <a href="https://github.com/thejeswi/rc100/releases/latest/download/rc100.glb">Download the full bike, rc100.glb (26 MB)</a>
+    <a href="parts/drivetrain_v3.glb">Drivetrain only, drivetrain_v3.glb (18 MB)</a>
+    <a href="drivetrain_studio_v3.html">Drivetrain studio</a>
+  </div>
+
+  <h2 id="refs">References used</h2>
+  <p>Decathlon’s product pictures, a few listings and photos of the real bike. <a href="refs.html">See the sources</a>.</p>
+
+  <h2 id="how">How it was built</h2>
+  <p>Frame, fork, wheels, brakes, cockpit, saddle and accessories are built procedurally in Blender from <code>build_bike.py</code> + <code>parts/*.py</code>. The drivetrain (crankset, cassette, Altus RD-M310, chain) is generated by a separate three.js studio (<code>drivetrain_studio_v3.html</code> → <code>drivetrain_v3.glb</code>) and imported into Blender. Everything is driven by the RC100 size-M numbers and reference photos of the bike:</p>
+  <table>
+    <tr><td>stack / reach</td><td>580 / 376 mm → head tube top, 72.5° head angle, 165 mm head tube, 45 mm rake, 382 mm axle-to-crown</td></tr>
+    <tr><td>seat angle</td><td>73.5°, 505 mm seat tube, 145 mm exposed seatpost</td></tr>
+    <tr><td>rear end</td><td>425 mm chainstay, 135 mm QR dropouts, brake bridge on the seatstays, rear dropout + seatstay M5 rack eyelets</td></tr>
+    <tr><td>wheels</td><td>700×32 — 343 mm outer radius, black rims with CNC silver brake track, cream/tan Schwalbe commuter tyres with raised chevron tread + dark centre groove, 24 crossed spokes with silver nipples, flanged dark hubs, QR skewers with curved steel levers, Presta valves with cap + lockring (<code>parts/wheels.py</code>)</td></tr>
+    <tr><td>drivetrain (GLB v3)</td><td>1×, <b>BUCKLOS TRX</b> Hollowtech II crankset (170 mm arms, 24 mm hollow spindle, 16-notch BB cups) + <b>SNAIL 38T</b> narrow-wide chainring on a 104 BCD 4-arm spider, <b>Shimano CS-HG200-7 12–32T</b> cassette, <b>Shimano Altus RD-M310</b> (SmartCage 13T/15T pulleys, brushed silver SHIMANO/ALTUS faceplate), <b>CN-HG71</b> chain — 104 links, 12.62 mm pitch, B-gap 6.1 mm, 363,806 tris</td></tr>
+    <tr><td>pedals</td><td>silver alloy commuter platform pedals with serrated cage + amber reflectors</td></tr>
+    <tr><td>cockpit</td><td>forged 4-bolt <b>100 mm</b> stem (recessed bolts, faceplate gap), 40 cm compact drop bar with white/black dual-tone tape, <b>microNEW 3×7 (L3/R7)</b> integrated brifters (brake blade, tiered shift paddles, side-exit barrel adjuster), <b>GUB</b> grey CNC phone clamp over the stem faceplate, <b>FUXON</b> LED headlight on the left bar top</td></tr>
+    <tr><td>saddle + post</td><td><b>FISCHER R.E.Med</b> memory foam saddle, MTB version (28 × 14 cm) with a through slot, black 7 mm rails, one-bolt clamp (assumed) on a 27.2 mm post, clip-on LED rear tail light (red lens)</td></tr>
+    <tr><td>brakes</td><td>forged dual-pivot road calipers front and rear (arched arms, dual pivots, QR cam + barrel adjuster, pinch bolt + 1.5 mm wire, slotted cartridge pads gripping the rim track)</td></tr>
+    <tr><td>accessories</td><td><b>ABUS Bordo</b> folding lock holster on the seat tube (lock body top cap, link edges, strap, 2 mounting collars), black wire bottle cage on the down tube with visible M5 boss bolts, short clip-on front crown mudguard with rolled edge lip + L bracket, mid-fork threaded eyelets (both blades), clear 73.5 mm spoke-protector disc behind the cassette</td></tr>
+    <tr><td>frame bits</td><td>M5 bottle-cage + ABUS Bordo boss bolts, top-tube rear-brake cable guide clips, black chainstay protector pad (ribbed), vertical <b>DECATHLON</b> head badge, silver seat-collar bolt (<code>parts/frame_bits.py</code>)</td></tr>
+    <tr><td>decals</td><td>TRIBAN on the down tube, stacked <b>RC / TRIBAN / 100</b> on the top tube near the head tube, matte black on silver frame</td></tr>
+  </table>
+
+  <h2 id="log">Build log</h2>
+  <p>Five iterations, each rendered and checked against the reference photos: (1) first build — rim was a solid disc, cable runs and pads misplaced; (2) real rim ring, repositioned hoods/levers, fork crown; (3) 24 spokes, fixed brake-arm bug that dropped pads to the ground, chainring teeth, darker rubber; (4) smooth chainstays, cleaner derailleur and cables; (5) valves, chainring bolts, lever pivots.</p>
+  <p>Then a close-up inspection pass: eight zoomed renders of the vital components, checked one by one. Fixed what it caught — protruding pivot balls on the hoods, the thumb shifter clamped into the stem instead of the bar, brake pads sitting off the rim track, a brake cable that dead-ended at the fork crown (now a stop post, exposed wire and pinch bolt), toothless cassette cogs, chainring teeth rotated sideways, pulley teeth, a QR lever that read as a block.</p>
+  <p>Then regenerated (v3) from the scavenged official high-res set: cockpit switched from the old thumb-shifter to integrated brifters, decals corrected to the stacked <b>RC / TRIBAN / 100</b> on the top tube near the head tube plus <b>TRIBAN</b> on the down tube, thicker bar tape, reflectors and the clear spoke-protector disc added, frame silver lightened. An audit pass then fixed: cassette order (28T inboard → 12T outboard), spoke-protector disc moved outboard of the spokes, stem rising +11.5°, faceplate bolts on the front, brake cable stop shortened to 30 mm, floating QR lever removed, decals pulled tight to the tubes.</p>
+  <p>Then the modular hill-climb: parts split into <code>parts/*.py</code> and each one hill-climbed by persistent deepseek-flash subagents with visual audits — crankset (Hollowtech II open bore, 44T ring, external BB cups, pedals), dual-pivot brakes, cockpit, saddle/seatpost, Altus RD-M310 + CS-HG200-7 + roller chain — each rendered standalone on the RTX 4070 before assembly.</p>
+  <p>Then matched to reference photos of the bike: microNEW 3×7 brifters, Triban 100 mm stem, GUB phone clamp, FUXON headlight, white/black dual-tone bar tape, FISCHER medFOAM saddle + clip-on LED tail light, Schwalbe cream/tan tyres on black/CNC rims, mid-fork rack eyelets, ABUS Bordo lock holster, wire bottle cage, front crown mudguard, BUCKLOS TRX + SNAIL 38T 104 BCD crankset.</p>
+  <p>Then a small-part hill climb in parallel (six deepseek-flash subagents, each module rendered on the RTX 4070 and visually audited): wheels moved to <code>parts/wheels.py</code> with chevron tyre tread, silver nipples, flanged hubs, QR levers and Presta valves; new <code>parts/frame_bits.py</code> with M5 boss bolts, top-tube cable clips, chainstay protector, DECATHLON head badge and seat-collar bolt; ABUS Bordo holster, bottle cage, front mudguard, GUB clamp, FUXON light, bar tape, FISCHER saddle, LED tail light and forged brake calipers refined.</p>
+  <p>Then a crop-referenced detail swarm: part-focused reference crops and official hi-res shots collected in <code>refs/crops/</code>, and eight deepseek-flash subagents ran in parallel on wheels (SCHWALBE sidewall text, TRIBAN/700C rim text, nipples, hub holes, Presta), cockpit (engraved TRIBAN/100 mm faceplate, GUB clamp, FUXON lens/button, hood ribs, tape steps, ferrules), brakes (I-beam pockets, knurled adjuster + dust boot, QR cam lobe, grooved pads, hex sockets), saddle (FISCHER emboss, piping, comfort pads, ribbed LED lens), accessories (Bordo link stack + key cylinder + velcro strap, bottle cage loops/bolts, mudguard lips), frame bits (boss pads, down-tube shifter-guide clips, wider chainstay protector), cables (new <code>parts/cables.py</code>: brake housings, shift housing, ferrules, chainstay stop) and the three.js drivetrain (silver pedals with rubber pads, SNAIL-style chainring cutouts, slimmer crank arms, HG tooth chamfer). A Claude Sonnet 4.6 (Copilot) visual audit then flagged the seatpost graduation bands and Bordo holster stand-off — both removed/closed and re-rendered.</p>
+  <p>Then the drivetrain (crankset, cassette, Altus RD-M310, chain) was rebuilt in a three.js studio (<code>drivetrain_studio_v3.html</code>) and exported as <code>drivetrain_v3.glb</code>: indexed geometry, true chordal sprocket radii, 7.7 mm chain rollers, narrow-wide tooth phasing, 13T/15T pulleys at proper pitch radii, B-gap 6.1 mm, pulley gap 8.8 mm, 104-link chain at 12.62 mm pitch. Imported into Blender at the BB origin and re-rendered hero, side and all 8 crops. Inspection and geometry audit confirmed the chain is a closed S-wrap loop (Cog21 CCW → 13T guide CW → 15T tension CCW → 38T ring CCW).</p>
+
+  <h2 id="close">Close-ups</h2>
+  <div class="crops">
+    <figure><img src="crops/01-cockpit.png" alt="Cockpit close-up"><figcaption>01 · cockpit — microNEW 3×7 brifters, GUB phone mount, FUXON light, dual-tone tape</figcaption></figure>
+    <figure><img src="crops/02-crankset.png" alt="Crankset close-up"><figcaption>02 · crankset — BUCKLOS TRX 38T, 104 BCD spider, platform pedal</figcaption></figure>
+    <figure><img src="crops/03-rear-derailleur.png" alt="Rear derailleur and cassette close-up"><figcaption>03 · rear derailleur — Altus RD-M310, CS-HG200-7 12–32T, CN-HG71 chain</figcaption></figure>
+    <figure><img src="crops/04-front-brake.png" alt="Front brake close-up"><figcaption>04 · front brake — dual-pivot caliper, cartridge pads on track</figcaption></figure>
+    <figure><img src="crops/05-rear-brake.png" alt="Rear brake close-up"><figcaption>05 · rear brake — bridge mount on the seatstays</figcaption></figure>
+    <figure><img src="crops/06-rear-hub.png" alt="Rear hub close-up"><figcaption>06 · rear hub — cassette, 73.5 mm spoke-protector disc, crossed spokes</figcaption></figure>
+    <figure><img src="crops/07-saddle-post.png" alt="Saddle and seatpost close-up"><figcaption>07 · saddle + seatpost — FISCHER R.E.Med MTB, rails, one-bolt clamp (assumed), LED tail light</figcaption></figure>
+    <figure><img src="crops/08-headtube.png" alt="Head tube and cable routing close-up"><figcaption>08 · head tube — spacers, stem, cables</figcaption></figure>
+  </div>
+
+  <h2>Deliberately simplified</h2>
+  <p>No weld beads, and the bike's bolt-on rear/front luggage carriers are not mounted in the 3D scene yet (parts are modular under <code>parts/*.py</code>, so adding front/rear racks is a standalone part module away). Cassette cogs use simplified trapezoid teeth (no HG shift ramps), and from some drive-side angles the cage plate hides the chain wrap on the upper pulley.</p>
+
+  <footer>
+    Files: <code>rc100.glb</code> · <code>parts/drivetrain_v3.glb</code> · <code>drivetrain_studio_v3.html</code>
+  </footer>
+</div>
+</body>
+</html>

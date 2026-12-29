@@ -1,0 +1,9 @@
+{
+  "_comment": "Copy to palette.json in this folder to override material colours at build time. Keys = material names, value = [r,g,b] (0..1) or {color:[r,g,b], metallic:0..1, rough:0..1}. Delete palette.json to go back to stock colours.",
+  "frame_silver": [0.68, 0.70, 0.73],
+  "anod_black": [0.032, 0.034, 0.038],
+  "tyre_cream_tan": [0.56, 0.47, 0.34],
+  "bar_tape_white": [0.76, 0.75, 0.72],
+  "black_matte": [0.014, 0.014, 0.016],
+  "saddle_dark": [0.014, 0.014, 0.016]
+}

@@ -1,0 +1,17 @@
+/* RC100 navigation. The markup is stamped into every page by shared/nav.py: edit the links there, not in the pages. */
+.sitenav, .subnav { --nv-bg: #fff; --nv-ink: #111827; --nv-dim: #4b5563; --nv-line: #d4dae2; --nv-on: #b23e12;
+  font: 15px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--nv-bg); }
+@media (prefers-color-scheme: dark) { .sitenav, .subnav { --nv-bg: #161b22; --nv-ink: #e6edf3; --nv-dim: #a3adb8; --nv-line: #2b333e; --nv-on: #ff7b47; } }
+.sitenav { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--nv-line); }
+.sitenav .in, .subnav .in { display: flex; align-items: stretch; gap: 4px; max-width: 1240px; margin: 0 auto; padding: 0 8px; }
+.sitenav a, .subnav a { display: inline-flex; align-items: center; min-height: 48px; margin: 0; padding: 0 12px; color: var(--nv-dim); font-size: 15px; text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; border-top: 3px solid transparent; }
+.sitenav a:hover, .subnav a:hover { color: var(--nv-ink); }
+.sitenav a[aria-current] { color: var(--nv-ink); font-weight: 600; border-bottom-color: var(--nv-on); }
+.sitenav .brand { color: var(--nv-ink); font-weight: 700; gap: 8px; margin-right: auto; }
+.sitenav .brand::before { content: ""; width: 10px; height: 10px; background: var(--nv-on); }
+.sitenav a:focus-visible, .subnav a:focus-visible { outline: 2px solid var(--nv-on); outline-offset: -3px; }
+.subnav { border-bottom: 1px solid var(--nv-line); }
+.subnav .in { overflow-x: auto; scrollbar-width: none; }
+.subnav a { min-height: 42px; font-size: 14px; border-width: 0; }
+.subnav a[aria-current] { color: var(--nv-ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--nv-on); }
+@media (max-width: 420px) { .sitenav .in, .subnav .in { padding: 0 4px; gap: 0; } .sitenav a, .subnav a { padding: 0 10px; } }
