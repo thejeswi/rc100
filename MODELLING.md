@@ -113,3 +113,8 @@ Pipeline: `build_bike.py -- final`, `inspect.py`, `export_web.py`, `slim_web.py`
   If a new part shows a hole on the page, add its piece name to `WHOLE` in that file.
 - Pages use the WebP files that `pics.py` makes in `model/pics/`. Never link a page to the PNG renders: they are ten times bigger.
 - `tryon/main.js` turns shader error checks off. Turn them on (`checkShaderErrors`) while changing materials.
+
+## Upgrade suggestions
+
+`tryon/upgrades.js` holds what is fitted, what a new part must match and what to search for. `tryon/search.js` holds the search sites.
+Link to a web search, not a shop page: shop pages disappear. Never claim a fit that was not measured; set `lvl: 'check'` and say what to measure.

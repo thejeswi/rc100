@@ -549,6 +549,7 @@
   const STORE_KEY = 'rc100_workbench_v4_verified';
 
   // part row -> piece in the 3D bike
+  const UPG = new Set(['brakes','shifters','rd','cassette','chain','crank','bb','pedals','wheels','cockpit-stem','saddle','accessories']); // rows with an entry in tryon/upgrades.js
   const IN3D = { shifters: 'see.leverR_hood', rd: 'see.rd_body', cassette: 'see.cog6', chain: 'see.chain', crank: 'see.crankR', bb: 'see.cupR', pedals: 'see.pedalR', brakes: 'see.bf_carm', wheels: 'see.wf_tyre', 'cockpit-stem': 'see.stem', saddle: 'see.saddle', accessories: 'see.lock' };
 
   const DEFAULT_BUILD = [
@@ -972,6 +973,7 @@
         ${p.ask ? `<p class="ask-p${p.state === 'gap' ? ' bad' : ''}">Action: ${esc(p.ask)}</p>` : ''}
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
           ${IN3D[p.id] ? `<a class="act" href="/rc100/tryon/#go=${IN3D[p.id]}">See it in 3D</a>` : ''}
+          ${UPG.has(p.id) ? `<a class="act" href="/rc100/tryon/#go=upgrades.${p.id}">Find upgrades</a>` : ''}
           ${p.id === 'brakes' ? '<a class="act" href="/rc100/care/#spongy-brakes">Fix spongy brakes</a>' : ''}
           <button class="act cmp${isCmp ? ' on' : ''}" type="button" data-cmp-fitted="${esc(p.id)}">${isCmp ? '✓ In compare tray' : '⇄ Compare fitted part'}</button>
           ${p.thumb ? `<button class="act" type="button" data-zoom="${esc(p.thumb)}" data-ztitle="${esc(p.slot + ' — CAD render')}" data-zmeta="${esc(p.spec)}">Zoom CAD render</button>` : ''}

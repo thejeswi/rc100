@@ -6,6 +6,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Teardown, GROUPS, describe } from './teardown.js';
 import { icon } from './icons.js';
 import { RUNS, linkOf, guideFor } from './cables.js';
+import { SLOTS, slotOf } from './upgrades.js';
+import { PROVIDERS, provider, setProvider, searchUrl, okOwn } from './search.js';
 const act = (node, on, word) => { node.replaceChildren(icon(on ? 'on' : 'off'), word); node.classList.toggle('put', on); };
 const low = t => t[0].toLowerCase() + t.slice(1);
 
@@ -197,13 +199,14 @@ async function load() {
   $('#msg').hidden = true; window.__td = td; window.__view = { look, cam, ctl, draw, select, closer, run, frameBox, showRun, pick, tab, free, fold };
   buildJobs(); buildRuns(); runsUi(); apply(); if (goTo) go(goTo);
 }
-/* Links from other pages: #go=look | apart[.job] | cables[.F|R|S[.piece]] | see.piece */
+/* Links from other pages: #go=look | apart[.job] | cables[.F|R|S[.piece]] | upgrades[.part] | see.piece */
 function go(to) {
   const [t, a, b] = to.split('.'); goTo = null; if (alone) isolate(false);
   if (t === 'see') { if (td.pieces.has(a)) { tab('apart'); fold(innerWidth < 861); pick(a, null); if (/^b[fr]_/.test(a)) { tween = null; look(a[1] === 'f' ? 'Front brake' : 'Rear brake'); } } }
   else if (TABS.includes(t)) {
     tab(t); fold(false);
     if (t === 'apart' && td.by[a]) { stepAt = td.ops.indexOf(td.by[a]); run(td.by[a], 1); $('#now').scrollIntoView({ block: 'nearest' }); }
+    if (t === 'upgrades') { const s = SLOTS.find(s => s.id === a) ?? SLOTS.find(s => s.part === a); if (s) openSlot(s); }
     if (t === 'cables' && runRows[a]) { showRun(a); runRows[a].show.closest('.run').scrollIntoView({ block: 'start' }); if (td.pieces.has(b)) { pick(b, a); runRows[a].btns.find(x => x[0] === b)?.[1].scrollIntoView({ block: 'center' }); } }
   }
   touched = true;
@@ -242,7 +245,7 @@ let sel = null, alone = false, stepAt = -1; const jobRows = {};
 const lit = new Map();
 function select(id) {
   for (const [m, base] of lit) { m.material.dispose(); m.material = base; } lit.clear();
-  sel = id;
+  sel = id; slot = id ? slotOf(id) : null;
   if (id) td.pieces.get(id).g.traverse(m => { if (m.isMesh) { const c = m.material.clone(); c.emissive = new THREE.Color(0x2f6fff); c.emissiveIntensity = 0.28; lit.set(m, m.material); m.material = c; } });
   jobsUi(); draw();
 }
@@ -275,6 +278,7 @@ function buildJobs() {
   $('#tnext').onclick = () => step(1); $('#tback').onclick = () => step(-1); $('#twhole').onclick = whole;
   $('#sclose').onclick = () => { if (alone) isolate(false); select(null); };
   $('#slook').onclick = () => (alone ? isolate(false) : closer());
+  $('#sup').onclick = () => { tab('upgrades'); fold(false); $('#pbody').scrollTop = 0; };
   $('#soff').onclick = () => { const o = td.opFor(sel); if (o) { stepAt = td.ops.indexOf(o); run(o, o.goal ? 0 : 1); } };
   let down = null; const c = renderer.domElement, ray = new THREE.Raycaster(), at = new THREE.Vector2();
   c.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
@@ -296,7 +300,42 @@ function jobsUi() {
   $('#sel').hidden = !sel; const L = sel && linkOf(sel, via); $('#selrun').hidden = !L;
   if (L) { const { run, i } = L, a = run.items[i - 1], b = run.items[i + 1]; $('#runpos').textContent = `${run.name}, ${i + 1} of ${run.items.length}`; for (const [q, t, w] of [['#prev', a, '‹ '], ['#next', b, ' ›']]) { $(q).hidden = !t; if (t) { $(q).textContent = q === '#prev' ? w + t[1] : t[1] + w; $(q).onclick = () => pick(t[0], run.id); } } }
   if (runRows.F) runsUi();
-  if (sel) { const [a, b] = describe(sel), op = td.opFor(sel); $('#selt').textContent = a; $('#sels').textContent = b; $('#slook').textContent = alone ? 'Show the whole bike' : 'Look closely'; $('#soff').hidden = !op; if (op) act($('#soff'), !!op.goal, word(op)); }
+  upgradesUi();
+  if (sel) { const [a, b] = describe(sel), op = td.opFor(sel); $('#selt').textContent = a; $('#sels').textContent = b; $('#slook').textContent = alone ? 'Show the whole bike' : 'Look closely'; $('#soff').hidden = !op; $('#sup').hidden = !slot || !$('#p-upgrades').hidden; if (op) act($('#soff'), !!op.goal, word(op)); }
+}
+
+/* ---------- upgrades ---------- */
+let slot = null;
+const shown = id => { let on = false; td.pieces.get(id)?.g.traverse(m => { if (m.isMesh && m.visible) on = true; }); return on; };
+function openSlot(s) { // from the list: find the part on the bike too, unless it is switched off
+  const id = td && [...td.pieces.keys()].find(k => s.match.test(k) && shown(k));
+  if (id) pick(id, null); else if (sel) select(null);
+  slot = s; upgradesUi(); $('#pbody').scrollTop = 0;
+  $('#upall').focus({ preventScroll: true });
+}
+function upgradesUi() {
+  const box = $('#uplist'); if (!box) return;
+  $('#upall').hidden = !slot; $('#uplead').hidden = !!slot;
+  $('#uplead').textContent = sel ? `Nothing listed for this piece: ${low(describe(sel)[0])}. Pick a part below.` : 'Tap a part on the bike, or pick one here.';
+  if (!slot) { box.replaceChildren(...SLOTS.map(s => el('button', { type: 'button', className: 'slotrow', onclick: () => openSlot(s) }, el('span', {}, el('b', { textContent: s.name }), el('small', { textContent: s.now }))))); return; }
+  const s = slot, li = (c, t) => el('li', { className: c, textContent: t });
+  box.replaceChildren(
+    el('h2', { textContent: s.name }), el('p', { className: 'lead', textContent: `Fitted now: ${s.now}` }),
+    el('h3', { textContent: 'A new one must match' }), el('ul', { className: 'must' }, ...s.must.map(t => li('', t))),
+    el('h3', { textContent: 'What to look for' }),
+    ...s.options.map(o => el('div', { className: 'opt' },
+      el('a', { href: searchUrl(o.q), target: '_blank', rel: 'noopener noreferrer', className: 'find' }, el('b', { textContent: o.name }), el('span', { textContent: 'Search' })),
+      el('p', { textContent: o.why }), ...(o.check ? [el('p', { className: 'chk', textContent: `Check first: ${o.check}` })] : []),
+      ...(o.src ? [el('a', { href: o.src, target: '_blank', rel: 'noopener noreferrer', className: 'src', textContent: `Details: ${new URL(o.src).hostname.replace(/^www\./, '')}` })] : []))),
+    ...(s.avoid ? [el('p', { className: 'avoid', textContent: `Avoid: ${s.avoid}` })] : []),
+    ...(s.part ? [el('p', {}, el('a', { href: `/rc100/parts/#part-${s.part}`, textContent: 'Open in the parts list' }))] : []));
+}
+function buildUpgrades() {
+  const pickr = $('#eng'), own = $('#own'), p = provider();
+  pickr.append(...PROVIDERS.map(q => el('option', { value: q.id, textContent: q.name }))); pickr.value = p.id; own.value = p.own;
+  const save = () => { setProvider(pickr.value, own.value); $('#ownrow').hidden = pickr.value !== 'own'; $('#ownbad').hidden = !own.value.trim() || okOwn(own.value.trim()); upgradesUi(); };
+  pickr.onchange = () => { save(); if (pickr.value === 'own') own.focus(); }; own.oninput = save; save();
+  $('#upall').onclick = () => { if (alone) isolate(false); select(null); $('#pbody').scrollTop = 0; };
 }
 
 /* ---------- cables ---------- */
@@ -386,8 +425,8 @@ function ui() {
     r.notes.replaceChildren(...(S.on[p.id] && (p.add || p.id === 'clipguard') ? fitFor(p.id).map(n => el('li', { className: n.lvl, textContent: n.t })) : []));
   }
 }
-const TABS = ['look', 'apart', 'cables'];
-function tab(name) { if (name !== 'cables' && route) showRun(null); for (const t of TABS) { $('#p-' + t).hidden = t !== name; $('#t-' + t).setAttribute('aria-selected', String(t === name)); $('#t-' + t).tabIndex = t === name ? 0 : -1; } }
+const TABS = ['look', 'apart', 'cables', 'upgrades'];
+function tab(name) { if (name !== 'cables' && route) showRun(null); for (const t of TABS) { $('#p-' + t).hidden = t !== name; $('#t-' + t).setAttribute('aria-selected', String(t === name)); $('#t-' + t).tabIndex = t === name ? 0 : -1; } $('#sup').hidden = !slot || name === 'upgrades'; }
 for (const t of TABS) { const b = $('#t-' + t); b.onclick = () => { fold(false); if (b.getAttribute('aria-selected') !== 'true') $('#pbody').scrollTop = 0; tab(t); }; b.onkeydown = e => { if (/Arrow(Left|Right)/.test(e.key)) { const o = TABS[(TABS.indexOf(t) + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length]; tab(o); $('#t-' + o).focus(); } }; }
-build(); ui(); paintBg(); look(view);
+build(); buildUpgrades(); ui(); paintBg(); look(view);
 load().catch(e => { console.error(e); fail('The bike model didn’t load. Check the connection and reload the page.'); });
