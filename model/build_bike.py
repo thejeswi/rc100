@@ -272,10 +272,12 @@ for sy in (-1, 1):
     cyl(cr.lerp(cf, 0.016), cr, CS_RR + 0.0009, M_FRAME, 'chainstay_collar', seg=28)
     # contoured dropout plate
     dropout_plate(sy)
-    # recessed axle pocket + real hollow rack/fender eyelet rings
+    # recessed axle pocket + real threaded rack and mudguard holes
     box((RA.x, sy * (DROP_Y + 0.004), RA.z), (0.017, 0.0072, 0.017), M_DMETAL, 'axle_pocket', bevel=0.003)
-    for ex, ez in ((RA.x + 0.012, RA.z - 0.011), (RA.x + 0.007, RA.z + 0.013)):
-        annulus((ex, sy * (DROP_Y + 0.004 + 0.0045), ez), 0.0052, 0.0026, 0.011, M_DMETAL, 'eyelet', seg=16)
+    for ex, ez in ((RA.x - 0.0065, RA.z + 0.0140), (RA.x + 0.0060, RA.z + 0.0270)):      # threaded holes behind and above the axle, photos 04 and 05; ESTIMATE within 5 mm
+        yo = DROP_Y + 0.004 + 0.00275
+        annulus((ex, sy * yo, ez), 0.0036, 0.0025, 0.0008, M_FRAME, 'eyelet', seg=20)
+        cyl((ex, sy * (yo - 0.001), ez), (ex, sy * (yo + 0.00015), ez), 0.0026, M_DMETAL, 'eyelet_hole', seg=16)
     # upper rack eyelet on the outer seatstay (verified in 01-profile-full.jpg)
     ey = join.lerp(drop, 0.17)
     annulus((ey.x, ey.y + sy * 0.0085, ey.z), 0.0050, 0.0026, 0.004, M_STEEL, 'seatstay_eyelet', seg=20)

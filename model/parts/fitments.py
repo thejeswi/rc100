@@ -33,7 +33,7 @@ def rack(M, G):
         tube([(x0, 0, z), (x0, sy * 0.040, z), (x0 - 0.012, sy * 0.056, z), (x0 - 0.05, sy * 0.058, z),
               (x1 + 0.05, sy * 0.058, z), (x1 + 0.012, sy * 0.056, z), (x1, sy * 0.040, z), (x1, 0, z)],
              0.005, M['BLK'], 'fit_rack_rail', spline='NURBS')
-        foot = Vector((RA.x + 0.007, sy * 0.0920, RA.z + 0.013))    # upper eyelet: struts clear the QR
+        foot = Vector((RA.x + 0.006, sy * 0.0920, RA.z + 0.027))    # upper eyelet: struts clear the QR
         for xt in (-0.375, -0.455, -0.530):
             tube([foot, foot + Vector((0.002, sy * 0.004, 0.045)), (xt, sy * 0.072, z - 0.075), (xt, sy * 0.058, z)],
                  0.0045, M['BLK'], 'fit_rack_strut', spline='NURBS')
@@ -85,7 +85,7 @@ def mudguards(M, G):
     R, d = 0.361, math.radians
     for C, th0, th1, stays, yb, eye in (
             (G['FA'], d(48), d(212), (d(196),), 0.0645, Vector((-0.009, 0, 0.010))),
-            (G['RA'], d(4), d(202), (d(150), d(192)), 0.0885, Vector((0.012, 0, -0.011)))):
+            (G['RA'], d(4), d(202), (d(150), d(192)), 0.0885, Vector((-0.0065, 0, 0.014)))):
         tag = 'f' if C is G['FA'] else 'r'
         _fender_blade(C, R, th0, th1, 0.0225, 0.0016, 0.006, M['GRD'], f'fit_mudguards_blade_{tag}', n_arc=72, n_w=13)
         for th in stays:

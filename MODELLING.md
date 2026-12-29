@@ -118,3 +118,5 @@ Pipeline: `build_bike.py -- final`, `inspect.py`, `export_web.py`, `slim_web.py`
 
 `tryon/upgrades.js` holds what is fitted, what a new part must match and what to search for. `tryon/search.js` holds the search sites.
 Link to a web search, not a shop page: shop pages disappear. Never claim a fit that was not measured; set `lvl: 'check'` and say what to measure.
+
+Wheel skewers follow the photos: front lever on the drive side (photo 07), rear nut on the drive side (photos 04, 05). The rear lever's angle is an estimate.

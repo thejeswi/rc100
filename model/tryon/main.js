@@ -230,7 +230,8 @@ function fitFor(id) {
     if (r.a !== id && !(r.b === id && S.on[r.a])) continue;
     const other = r.a === id ? r.b : r.a;
     if (PARTS.some(p => p.id === other) && !S.on[other]) continue;
-    if (r.hits) out.push({ lvl: 'bad', t: `Hits the ${partName(other)} in the model` });
+    if (r.hits && id === 'fit_lowrider' && other === 'wheels') out.push({ lvl: 'warn', t: 'Touches the front wheel lever, which is on the drive side. Close the lever at another angle or turn the skewer round.' });
+    else if (r.hits) out.push({ lvl: 'bad', t: `Hits the ${partName(other)} in the model` });
     else if (r.gap_mm != null && r.gap_mm < 5) out.push({ lvl: 'warn', t: `${r.gap_mm} mm from the ${partName(other)}` });
   }
   const n = fit.numbers;

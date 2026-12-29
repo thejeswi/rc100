@@ -3,7 +3,7 @@
   {
    "a": "fit_rack",
    "b": "wheels",
-   "gap_mm": 4.8,
+   "gap_mm": 11.9,
    "hits": 0
   },
   {
@@ -15,7 +15,7 @@
   {
    "a": "fit_rack",
    "b": "drivetrain",
-   "gap_mm": 9.2,
+   "gap_mm": 18.1,
    "hits": 0
   },
   {
@@ -33,7 +33,7 @@
   {
    "a": "fit_panniers",
    "b": "wheels",
-   "gap_mm": 12.8,
+   "gap_mm": 4.5,
    "hits": 0
   },
   {
@@ -45,7 +45,7 @@
   {
    "a": "fit_panniers",
    "b": "frame",
-   "gap_mm": 17.5,
+   "gap_mm": 20.2,
    "hits": 0
   },
   {
@@ -63,8 +63,8 @@
   {
    "a": "fit_lowrider",
    "b": "wheels",
-   "gap_mm": 3.2,
-   "hits": 0
+   "gap_mm": 0,
+   "hits": 122
   },
   {
    "a": "fit_lowrider",

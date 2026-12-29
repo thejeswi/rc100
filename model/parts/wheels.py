@@ -15,13 +15,13 @@ from mathutils import Vector, Matrix
 try:
     from .common import (
         make_mat, make_materials, bike_geo, link, smooth, cyl, annulus,
-        box, torus, tube, extrude_2d_y, solo_render,
+        box, torus, tube, loft, extrude_2d_y, solo_render,
     )
 except ImportError:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from common import (
         make_mat, make_materials, bike_geo, link, smooth, cyl, annulus,
-        box, torus, tube, extrude_2d_y, solo_render,
+        box, torus, tube, loft, extrude_2d_y, solo_render,
     )
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,48 +38,38 @@ def _get_or_make(name, color, metallic=0.0, rough=0.5):
     return m
 
 
-def _qr_lever(prefix, cx, cz, y_mid, mat):
-    """Curved flat steel QR lever in the XZ plane, ~46 mm long, slight bend."""
-    # centerline from cam outward (forward/down along the dropout)
-    ctrl = [
-        Vector((cx + 0.001, cz + 0.005)),
-        Vector((cx + 0.012, cz + 0.002)),
-        Vector((cx + 0.027, cz - 0.003)),
-        Vector((cx + 0.044, cz - 0.010)),
-    ]
-    # resample with a simple Catmull-Rom for a smooth slight bend
-    pts = []
-    ext = [ctrl[0] + (ctrl[0] - ctrl[1])] + ctrl + [ctrl[-1] + (ctrl[-1] - ctrl[-2])]
-    for i in range(len(ctrl) - 1):
-        p0, p1, p2, p3 = ext[i], ext[i + 1], ext[i + 2], ext[i + 3]
-        for k in range(4):
-            t = k / 4.0
-            t2, t3 = t * t, t * t * t
-            p = 0.5 * ((2 * p1) + (-p0 + p2) * t +
-                       (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 +
-                       (-p0 + 3 * p1 - 3 * p2 + p3) * t3)
-            pts.append(p)
-    pts.append(ctrl[-1])
-    # build flat outline: upper + lower offset along 2D normal, tapering at tip
-    n = len(pts)
-    upper, lower = [], []
-    for i, p in enumerate(pts):
-        if i == 0:
-            dx, dz = pts[1].x - pts[0].x, pts[1].y - pts[0].y
-        elif i == n - 1:
-            dx, dz = pts[-1].x - pts[-2].x, pts[-1].y - pts[-2].y
-        else:
-            dx, dz = pts[i + 1].x - pts[i - 1].x, pts[i + 1].y - pts[i - 1].y
-        dl = math.hypot(dx, dz) or 1.0
-        dx, dz = dx / dl, dz / dl
-        nx, nz = -dz, dx
-        u = i / (n - 1)
-        hw = 0.0050 * (1.0 - 0.25 * u)
-        upper.append((p.x + nx * hw, p.y + nz * hw))
-        lower.append((p.x - nx * hw, p.y - nz * hw))
-    outline = upper + lower[::-1]
-    return extrude_2d_y(outline, y_mid, 0.0055, mat,
-                        f'{prefix}_qr_lever', bevel=0.0012)
+def _turned(prefix, c, y0, side, prof, mat, name, seg=24):
+    """Solid of revolution on the axle: prof = [(mm out from the frame, radius mm)]."""
+    rings = [[(c.x + r * .001 * math.cos(2 * math.pi * k / seg), side * (y0 + o * .001), c.z + r * .001 * math.sin(2 * math.pi * k / seg)) for k in range(seg)] for o, r in prof]
+    return loft(rings, mat, f'{prefix}_{name}', smooth_sides=True)
+
+
+# closed lever from photo 07 (5.2 px/mm): (mm along the arm, mm out from the frame, width, thickness)
+QR_ARM = [(-10.3, 16.5, 7, 5), (-8.8, 16.5, 13, 9.5), (-4.5, 16.5, 17.5, 12.6), (0, 16.5, 18.5, 13), (5, 16.8, 17, 12), (10, 18, 14, 8.6), (16, 19.8, 11.6, 5.8), (24, 20.6, 10.5, 4.6),
+          (32, 20.2, 10.5, 4.2), (40, 18.3, 11, 3.9), (47, 15.3, 11.4, 3.6), (53, 11.8, 10.6, 3.2), (56.4, 9.4, 7.6, 2.6), (57.6, 8.5, 3.4, 1.4)]
+
+
+def _quick_release(M, prefix, c, y0, side, angle):
+    """Skewer with its closed lever on `side` (-1 drive side, 1 left) pointing to `angle` in the side view, and the nut opposite. y0: outer face of the frame."""
+    d = Vector((math.cos(math.radians(angle)), 0, math.sin(math.radians(angle)))); q = Vector((-d.z, 0, d.x)); out = Vector((0, side, 0))
+    at = lambda s, o: Vector((c.x, 0, c.z)) + d * s * .001 + out * (y0 + o * .001)
+    P = []
+    for i in range(len(QR_ARM) - 1):                      # smooth the stations
+        a, b, e, f = (QR_ARM[max(0, min(len(QR_ARM) - 1, i + k))] for k in (-1, 0, 1, 2))
+        for t in (0, .5): P.append([.5 * (2 * b[k] + (e[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * e[k] - f[k]) * t * t + (3 * b[k] - a[k] - 3 * e[k] + f[k]) * t ** 3) for k in range(4)])
+    P.append(list(QR_ARM[-1])); secs = []
+    for i, (s, o, w, h) in enumerate(P):
+        a, b = P[max(0, i - 1)], P[min(len(P) - 1, i + 1)]; ds, do = b[0] - a[0], b[1] - a[1]; L = math.hypot(ds, do); up = (d * -do + out * ds) / L      # square to the arm
+        ring = []
+        for k in range(20):
+            u = 2 * math.pi * k / 20; cu, su = math.cos(u), math.sin(u); e = 2 / 2.7
+            ring.append(at(s, o) + (q * w * .5 * math.copysign(abs(cu) ** e, cu) + up * h * .5 * math.copysign(abs(su) ** e, su)) * .001)
+        secs.append(ring)
+    loft(secs, M['BLACK'], f'{prefix}_qr_lever', smooth_sides=True)
+    cyl(at(0, 16.5) - q * .0098, at(0, 16.5) + q * .0098, .0033, M['STEEL'], f'{prefix}_qr_pin', seg=16)
+    _turned(prefix, c, y0, side, [(0, 9.1), (1.7, 9.2), (1.9, 9.0), (2.1, 8.1), (2.4, 8.0), (9.2, 8.0), (10.6, 7.5), (13, 6.5)], M['DMETAL'], 'qr_housing')
+    _turned(prefix, c, y0, -side, [(0, 8.7), (.3, 9.0), (8.5, 9.0), (11.4, 8.5), (13.2, 7.2), (14.0, 5.2), (14.2, 2.5)], M['BLACK'], 'qr_acorn')
+    cyl(at(0, 11), Vector((c.x, -side * (y0 + .012), c.z)), .0025, M['STEEL'], f'{prefix}_qr_rod', seg=12)
 
 
 def _arc_text(body, loc, radial, normal, size, extrude, mat, name,
@@ -257,20 +247,16 @@ def _build_one_wheel(M, center, is_rear):
                     f'{prefix}_flange_hole_{tag}_{"o" if face_y == sy * 0.0357 else "i"}_{k}',
                     seg=10, smooth_shade=False)
 
-    # ---- QUICK RELEASE (spacing matches fork tips ~|y|=0.057 vs rear dropouts ~|y|=0.074)
-    qr_out = 0.080 if is_rear else 0.064
-    cyl((cx, -qr_out, cz), (cx, qr_out, cz), 0.0030, M['STEEL'],
-        f'{prefix}_qr_rod', seg=12)
-    # drive side (-Y) acorn nut
-    cyl((cx, -qr_out, cz), (cx, -(qr_out + 0.006), cz), 0.0080, M['STEEL'],
-        f'{prefix}_qr_acorn', r2=0.0066, seg=16)
-    # non-drive side (+Y) cam housing + curved lever
-    cam_in = 0.074 if is_rear else 0.057
-    cyl((cx, cam_in, cz), (cx, qr_out, cz), 0.0095, M['DMETAL'],
-        f'{prefix}_qr_cam', seg=20)
-    annulus((cx, qr_out - 0.0002, cz), 0.0088, 0.0045, 0.0018, M['STEEL'],
-            f'{prefix}_qr_cam_ring', seg=18)
-    _qr_lever(prefix, cx, cz, qr_out - 0.0005, M['STEEL'])
+    # ---- axle ends: cone and locknut fill the space up to the frame, so the skewer never shows (the cassette covers the rear drive side)
+    face = 0.0687 if is_rear else 0.0520
+    for sy in ((1,) if is_rear else (-1, 1)):
+        cyl((cx, sy * hl / 2, cz), (cx, sy * (face - 0.005), cz), 0.0070, M['DMETAL'], f'{prefix}_hub_cone_{"p" if sy > 0 else "n"}', seg=20)
+        cyl((cx, sy * (face - 0.005), cz), (cx, sy * face, cz), 0.0085, M['STEEL'], f'{prefix}_hub_locknut_{"p" if sy > 0 else "n"}', seg=6, smooth_shade=False)
+
+    # ---- QUICK RELEASE
+    # photos 04 and 05: rear nut on the drive side. Photo 07: front lever on the drive side, up along the blade. Rear lever angle: ESTIMATE, between the stays, clear of bags
+    if is_rear: _quick_release(M, prefix, Vector((cx, 0, cz)), 0.07425, 1, 24)
+    else: _quick_release(M, prefix, Vector((cx, 0, cz)), 0.0570, -1, 107)
 
     # ---- VALVE: Presta valve at the rim pointing inward
     va = math.radians(-100)

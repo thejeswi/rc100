@@ -44,7 +44,7 @@ function makeOps(rig) {
   const tyre = (p, s, w) => ({ id: `tyre_${p}`, g: 'Wheels', name: `${p === 'f' ? 'Front' : 'Rear'} tyre and tube`, needs: [w], how: 'Unscrew the valve cap and ring and let the air out. Lift one side of the tyre over the rim with levers, then pull the tube.', dur: 1.8,
     do: [[`w${p}_valve_cap`, V(12, 0, 72), { t: 5, at: [0, .3] }], [`w${p}_valve_lockring`, V(8, 0, 44), { t: 5, at: [.1, .4] }], [`w${p}_tyre`, V(0, 155 * s, 0), { at: [.35, .8] }], [`w${p}_tube`, V(0, 80 * s, 0), { at: [.55, 1] }]] });
   const skewer = (p, w) => ({ id: `skewer_${p}`, g: 'Wheels', name: `${p === 'f' ? 'Front' : 'Rear'} quick-release skewer`, needs: [w], how: 'Spin the nut off one end and slide the rod out of the hollow axle.',
-    do: [[`w${p}_acorn`, V(0, -75, 0), { t: 7, at: [0, .55] }], [`w${p}_qr`, V(0, 150, 0), { at: [.5, 1] }]] });
+    do: [[`w${p}_acorn`, V(0, p === 'f' ? 75 : -75, 0), { t: 7, at: [0, .55] }], [`w${p}_qr`, V(0, p === 'f' ? -150 : 150, 0), { at: [.5, 1] }]] }); // the front lever is on the drive side
   // housings: each lifts away, then its ferrules slide off the ends
   const housing = (K, id, name, needs, moves, how) => {
     const hs = rig.cables[K].segs.filter(q => q[0] === 'housing').map(q => q[1].map(p => V(...p))), acts = [];
