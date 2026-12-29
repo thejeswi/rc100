@@ -1,0 +1,123 @@
+{
+ "pairs": [
+  {
+   "a": "fit_rack",
+   "b": "wheels",
+   "gap_mm": 11.9,
+   "hits": 0
+  },
+  {
+   "a": "fit_rack",
+   "b": "brakes",
+   "gap_mm": 3.4,
+   "hits": 0
+  },
+  {
+   "a": "fit_rack",
+   "b": "drivetrain",
+   "gap_mm": 18.1,
+   "hits": 0
+  },
+  {
+   "a": "fit_rack",
+   "b": "saddle",
+   "gap_mm": 57.1,
+   "hits": 0
+  },
+  {
+   "a": "fit_rack",
+   "b": "fit_mudguards",
+   "gap_mm": 19.8,
+   "hits": 0
+  },
+  {
+   "a": "fit_panniers",
+   "b": "wheels",
+   "gap_mm": 4.5,
+   "hits": 0
+  },
+  {
+   "a": "fit_panniers",
+   "b": "drivetrain",
+   "gap_mm": 18.2,
+   "hits": 0
+  },
+  {
+   "a": "fit_panniers",
+   "b": "frame",
+   "gap_mm": 20.2,
+   "hits": 0
+  },
+  {
+   "a": "fit_panniers",
+   "b": "brakes",
+   "gap_mm": null,
+   "hits": 0
+  },
+  {
+   "a": "fit_panniers",
+   "b": "saddle",
+   "gap_mm": null,
+   "hits": 0
+  },
+  {
+   "a": "fit_lowrider",
+   "b": "wheels",
+   "gap_mm": 0,
+   "hits": 122
+  },
+  {
+   "a": "fit_lowrider",
+   "b": "brakes",
+   "gap_mm": null,
+   "hits": 0
+  },
+  {
+   "a": "fit_mudguards",
+   "b": "wheels",
+   "gap_mm": 11.1,
+   "hits": 0
+  },
+  {
+   "a": "fit_mudguards",
+   "b": "brakes",
+   "gap_mm": 0,
+   "hits": 1092
+  },
+  {
+   "a": "fit_mudguards",
+   "b": "frame",
+   "gap_mm": 0,
+   "hits": 66
+  },
+  {
+   "a": "fit_mudguards",
+   "b": "drivetrain",
+   "gap_mm": 33.7,
+   "hits": 0
+  },
+  {
+   "a": "fit_mudguards",
+   "b": "lock",
+   "gap_mm": 35.2,
+   "hits": 0
+  },
+  {
+   "a": "clipguard",
+   "b": "wheels",
+   "gap_mm": 9.3,
+   "hits": 0
+  },
+  {
+   "a": "clipguard",
+   "b": "brakes",
+   "gap_mm": 19.0,
+   "hits": 0
+  }
+ ],
+ "numbers": {
+  "arch_front_mm": 4.0,
+  "arch_rear_mm": 4.9,
+  "heel_gap_mm": 27
+ }
+}

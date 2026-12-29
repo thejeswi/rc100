@@ -1,0 +1,9 @@
+{
+  "default": "rc100",
+  "bikes": [
+    {
+      "id": "rc100",
+      "name": "Triban RC100"
+    }
+  ]
+}

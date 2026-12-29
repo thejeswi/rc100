@@ -1,0 +1,3756 @@
+{
+  "schemaVersion": 1,
+  "bike": {
+    "id": "rc100",
+    "name": "RC100",
+    "brand": "Triban",
+    "model": "Triban RC100",
+    "size": "M",
+    "gearing": "1×7",
+    "tyre": "37-622",
+    "wheelCircumferenceM": 2.155,
+    "gearTableRpm": 85,
+    "hubSpacing": {
+      "front": "100 mm (QR)",
+      "rear": "measure first"
+    },
+    "hubSpacingNote": "Listed as 135 mm at the rear, but never measured. Measure the frame spacing before buying a wheel or hub parts.",
+    "savedKeys": {
+      "tryon": "rc100_tryon_v1",
+      "search": "rc100_search_v1",
+      "workbench": "rc100_workbench_v4_verified"
+    }
+  },
+  "parts": [
+    {
+      "id": "shifters",
+      "sys": "Cockpit",
+      "slot": "Shifters",
+      "name": "microNEW 3×7 (L3 / R7) Brifters",
+      "brand": "microNEW",
+      "origin": "CN",
+      "price": null,
+      "weight": 430,
+      "state": "ok",
+      "sure": "seen",
+      "spec": "R7 indexed · L3 dummy · dual inner paddles",
+      "tags": [
+        "7s",
+        "31.8-bar"
+      ],
+      "kv": {
+        "Pull": "Shimano 7s compatible",
+        "Housing": "Shimano SIS OT41 external",
+        "Paddles": "Dual tiered thumb/finger"
+      },
+      "note": "Left 3 clicks are dummy on 1×7.",
+      "pieces": [
+        "leverR_hood"
+      ],
+      "tries": [],
+      "upgrades": [
+        {
+          "id": "shifters",
+          "name": "Shifters and brake levers",
+          "match": "^lever[LR]_(?:blade|body|hood|paddle)$",
+          "must": [
+            "7-speed Shimano-style indexing",
+            "Short-pull road caliper brakes",
+            "Drop bar lever clamp",
+            "No front shifting needed"
+          ],
+          "options": [
+            {
+              "name": "7-speed road lever pair",
+              "q": "7 speed Shimano compatible integrated drop bar levers short pull rim caliper",
+              "why": "Replaces worn ratchets or damaged hoods while keeping seven rear gears.",
+              "lvl": "check",
+              "check": "Confirm RD-M310 indexing, caliper cable pull and bar clamp size with the maker.",
+              "src": null
+            }
+          ],
+          "avoid": "Do not buy by gear count alone; cable pull must match both gears and brakes."
+        }
+      ]
+    },
+    {
+      "id": "rd",
+      "sys": "Drivetrain",
+      "slot": "Rear Derailleur",
+      "name": "Shimano Altus RD-M310",
+      "brand": "Shimano",
+      "origin": "JP",
+      "price": 23.99,
+      "weight": 310,
+      "state": "ok",
+      "sure": "seen",
+      "spec": "7/8s · Max 34T · 43T cap · 13T/15T SmartCage",
+      "tags": [
+        "7s",
+        "hg"
+      ],
+      "kv": {
+        "Speed": "7/8-speed",
+        "Max Cog": "34T",
+        "Pulleys": "13T guide / 15T tension",
+        "Tip": "Add cable end-cap crimp (frayed wire)"
+      },
+      "note": "Minor maintenance: inner cable tail is frayed — crimp an end-cap.",
+      "pieces": [
+        "rd_body"
+      ],
+      "tries": [],
+      "upgrades": [
+        {
+          "id": "rd",
+          "name": "Rear derailleur",
+          "match": "^rd_(?:body|cage_in|cage_out|guide|tension|adj)$",
+          "must": [
+            "7/8-speed Shimano-style pull",
+            "Current largest cog: 32T",
+            "34T maximum; 43T capacity",
+            "Conventional hanger mount"
+          ],
+          "options": [
+            {
+              "name": "Shimano Altus RD-M310",
+              "q": "Shimano Altus RD-M310 7 8 speed rear derailleur hanger mount",
+              "why": "Replaces worn pivots while keeping the current 7-speed cable pull.",
+              "lvl": "ok",
+              "src": "https://wiki.bike/c/shimano/altus-rd-m310"
+            }
+          ],
+          "avoid": "A larger speed number does not mean the derailleur will match these levers."
+        }
+      ]
+    },
+    {
+      "id": "cassette",
+      "sys": "Drivetrain",
+      "slot": "Cassette",
+      "name": "Shimano CS-HG200-7 (12–32T)",
+      "brand": "Shimano",
+      "origin": "JP",
+      "price": 16.99,
+      "weight": 292,
+      "state": "ok",
+      "sure": "seen",
+      "spec": "12-14-16-18-21-26-32T · HG spline · black",
+      "cogs": [
+        12,
+        14,
+        16,
+        18,
+        21,
+        26,
+        32
+      ],
+      "tags": [
+        "7s",
+        "hg"
+      ],
+      "kv": {
+        "Steps": "12-14-16-18-21-26-32",
+        "Freehub": "Shimano HG 7s",
+        "Finish": "Black phosphate"
+      },
+      "note": "Retail price 16.99 €.",
+      "pieces": [
+        "cog6"
+      ],
+      "tries": [
+        {
+          "key": "cass28",
+          "name": "Shimano CS-HG200-7 (12–28T)",
+          "brand": "Shimano",
+          "origin": "JP",
+          "price": 15.99,
+          "weight": 268,
+          "spec": "12-14-16-18-21-24-28T · tighter steps",
+          "cogs": [
+            12,
+            14,
+            16,
+            18,
+            21,
+            24,
+            28
+          ],
+          "kv": {
+            "Model": "CS-HG200-7",
+            "Steps": "12-14-16-18-21-24-28",
+            "Freehub": "Shimano HG 7s",
+            "Finish": "Black phosphate"
+          },
+          "checks": [
+            {
+              "lvl": "ok",
+              "rule": "hg-7s",
+              "msg": "Direct swap on 7s HG hub; tighter climbs (-24 g, harder 28T low gear)."
+            }
+          ]
+        },
+        {
+          "key": "cass32",
+          "name": "Shimano CS-HG200-7 (12–32T)",
+          "brand": "Shimano",
+          "origin": "JP",
+          "price": 16.99,
+          "weight": 292,
+          "spec": "12-14-16-18-21-26-32T · wide climbing range",
+          "cogs": [
+            12,
+            14,
+            16,
+            18,
+            21,
+            26,
+            32
+          ],
+          "kv": {
+            "Model": "CS-HG200-7",
+            "Steps": "12-14-16-18-21-26-32",
+            "Freehub": "Shimano HG 7s",
+            "Finish": "Black phosphate"
+          },
+          "checks": [
+            {
+              "lvl": "ok",
+              "rule": "hg-7s",
+              "msg": "Matches Altus RD-M310 34T max cog rating cleanly."
+            }
+          ]
+        }
+      ],
+      "upgrades": [
+        {
+          "id": "cassette",
+          "name": "Cassette",
+          "match": "^(?:cog[0-7]|casslock)$",
+          "must": [
+            "7-speed HG cassette",
+            "Not a screw-on freewheel",
+            "Largest cog no more than 34T",
+            "Match hub spacers and lockring"
+          ],
+          "options": [
+            {
+              "name": "7-speed 12-32T HG cassette",
+              "q": "7 speed 12-32T Shimano HG compatible cassette",
+              "why": "Replaces worn teeth without changing the current climbing gears.",
+              "lvl": "check",
+              "check": "Confirm the exact range and HG fit; inspect chain wear and retain correct spacers.",
+              "src": "https://www.sheldonbrown.com/speeds.html"
+            }
+          ],
+          "avoid": "A screw-on freewheel will not fit this cassette hub."
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "sys": "Drivetrain",
+      "slot": "Chain",
+      "name": "Shimano CN-HG71",
+      "brand": "Shimano",
+      "origin": "JP",
+      "price": 18.99,
+      "weight": 324,
+      "state": "ok",
+      "sure": "seen",
+      "spec": "6/7/8s HyperGlide · 116L · silver",
+      "tags": [
+        "7s",
+        "hg"
+      ],
+      "kv": {
+        "Speed": "6/7/8-speed",
+        "Links": "116L",
+        "Pitch": "12.7mm (1/2\")"
+      },
+      "note": "Retail price 18.99 €.",
+      "pieces": [
+        "chain"
+      ],
+      "tries": [
+        {
+          "key": "chain9",
+          "name": "9-speed chain (KMC X9 / HG53)",
+          "brand": "KMC",
+          "origin": "CN",
+          "price": 17.5,
+          "weight": 288,
+          "spec": "9s · 6.6mm pin width",
+          "kv": {
+            "Speed": "9-speed",
+            "Pin": "6.6mm (too narrow)"
+          },
+          "checks": [
+            {
+              "lvl": "fail",
+              "rule": "chain-speed",
+              "msg": "Too narrow for 7-speed cog spacing — risks skating between cogs. Use 6/7/8s (7.1–7.3mm)."
+            }
+          ]
+        }
+      ],
+      "upgrades": [
+        {
+          "id": "chain",
+          "name": "Chain",
+          "match": "^chain$",
+          "must": [
+            "6/7/8-speed derailleur chain",
+            "Size length for this gearing",
+            "Use a matching joining link"
+          ],
+          "options": [
+            {
+              "name": "6/7/8-speed chain with link",
+              "q": "6 7 8 speed derailleur chain matching joining link",
+              "why": "Replacing a worn chain helps protect the cassette and chainring.",
+              "lvl": "check",
+              "check": "Size the chain correctly and check for worn teeth before fitting it.",
+              "src": null
+            }
+          ],
+          "avoid": "Skip 9-speed or narrower chains and wide single-speed chains for this build."
+        }
+      ]
+    },
+    {
+      "id": "crank",
+      "sys": "Drivetrain",
+      "slot": "Crankset + Ring",
+      "name": "BUCKLOS TRX + SNAIL 38T NW",
+      "brand": "BUCKLOS / SNAIL",
+      "origin": "CN",
+      "price": null,
+      "weight": 710,
+      "state": "ok",
+      "thumb": "crankset",
+      "sure": "seen",
+      "spec": "24mm HT-II · 104 BCD · 38T 7075-T6 NW",
+      "ring": 38,
+      "tags": [
+        "bsa68",
+        "ht2",
+        "104bcd"
+      ],
+      "kv": {
+        "Crank": "BUCKLOS TRX (24mm hollow)",
+        "BCD": "104 BCD 4-bolt",
+        "Chainring": "SNAIL 38T 7075-T6 narrow-wide",
+        "Guard": "None (NW retains chain)"
+      },
+      "note": "38T, 104 BCD. Loaded climbing ratios 1.19–3.17.",
+      "pieces": [
+        "crankR"
+      ],
+      "tries": [
+        {
+          "key": "crank44",
+          "name": "BUCKLOS TRX + SNAIL 44T 104 BCD NW",
+          "brand": "SNAIL / CN",
+          "origin": "CN",
+          "price": 11.5,
+          "weight": 735,
+          "spec": "24mm HT-II · 104 BCD · 44T NW ring",
+          "ring": 44,
+          "kv": {
+            "Spindle": "24mm Hollowtech II",
+            "BCD": "104 BCD 4-bolt",
+            "Chainring": "44T narrow-wide",
+            "Benefit": "+16% higher top speed on flats"
+          },
+          "checks": [
+            {
+              "lvl": "ok",
+              "rule": "104-bcd",
+              "msg": "Direct bolt-on to the BUCKLOS TRX 104 BCD spider; trades climbing ease for higher top speed."
+            }
+          ]
+        },
+        {
+          "key": "crank34",
+          "name": "BUCKLOS TRX + SNAIL 34T 104 BCD NW",
+          "brand": "SNAIL / CN",
+          "origin": "CN",
+          "price": 10.9,
+          "weight": 695,
+          "spec": "24mm HT-II · 104 BCD · 34T NW ring",
+          "ring": 34,
+          "kv": {
+            "Spindle": "24mm Hollowtech II",
+            "BCD": "104 BCD 4-bolt",
+            "Chainring": "34T narrow-wide",
+            "Benefit": "Steep hill climbing with heavy panniers"
+          },
+          "checks": [
+            {
+              "lvl": "ok",
+              "rule": "104-bcd",
+              "msg": "Direct 104 BCD swap; drops low gear to 1.06 ratio (2.29 m dev) for steep loaded climbs."
+            }
+          ]
+        },
+        {
+          "key": "sqcrank",
+          "name": "Stock Square-Taper Crankset (44T)",
+          "brand": "Triban",
+          "origin": "Stock",
+          "price": 0,
+          "weight": 890,
+          "spec": "JIS square taper · 170mm",
+          "ring": 44,
+          "kv": {
+            "Spindle": "JIS square taper",
+            "Weight": "890 g (+150 g)"
+          },
+          "checks": [
+            {
+              "lvl": "fail",
+              "rule": "hollowtech-bb",
+              "msg": "Incompatible with fitted Hollowtech II external BB cups — requires swapping BB back to cartridge JIS."
+            }
+          ]
+        }
+      ],
+      "upgrades": [
+        {
+          "id": "chainring",
+          "name": "Chainring",
+          "match": "^ring$",
+          "now": "SNAIL 38T narrow-wide, 104 BCD",
+          "must": [
+            "104 mm BCD, symmetric 4-bolt",
+            "Narrow-wide for a single ring",
+            "6/7/8-speed chain compatible",
+            "Match offset and bolt seating"
+          ],
+          "options": [
+            {
+              "name": "38T 104 BCD narrow-wide ring",
+              "q": "38T 104 BCD symmetric 4 bolt narrow wide chainring 7 8 speed",
+              "why": "Replaces worn teeth while keeping the current gear range.",
+              "lvl": "check",
+              "check": "Compare ring offset and bolt seats, and confirm compatibility with the wide chain.",
+              "src": null
+            },
+            {
+              "name": "34T 104 BCD narrow-wide ring",
+              "q": "34T 104 BCD symmetric 4 bolt narrow wide chainring 7 8 speed",
+              "why": "Gives easier climbing with luggage, at the cost of a lower top gear.",
+              "lvl": "check",
+              "check": "Confirm chain width, offset and bolt seating; resize the chain for the smaller ring.",
+              "src": null
+            }
+          ],
+          "avoid": "Asymmetric 4-bolt and direct-mount rings do not match the 104 BCD spider."
+        },
+        {
+          "id": "crankset",
+          "name": "Crankset",
+          "match": "^crank[LR]$",
+          "now": "BUCKLOS, 24 mm axle, 104 BCD",
+          "must": [
+            "24 mm axle with correct length",
+            "BSA 68 mm cup system",
+            "104 BCD to reuse this ring",
+            "Match chainline and arm length"
+          ],
+          "options": [
+            {
+              "name": "24 mm axle 1x crankset",
+              "q": "24 mm axle 104 BCD 1x crankset BSA 68 mm external bottom bracket",
+              "why": "Replaces damaged arms while allowing the current ring size to be retained.",
+              "lvl": "check",
+              "check": "Confirm axle length, cup spacers, chainline, arm length and frame clearance.",
+              "src": null
+            }
+          ],
+          "avoid": "A 24 mm axle is not enough to prove fit; road and MTB axle lengths can differ."
+        }
+      ]
+    },
+    {
+      "id": "bb",
+      "sys": "Drivetrain",
+      "slot": "Bottom Bracket",
+      "name": "BSA 68 External Hollowtech II",
+      "brand": "BUCKLOS / CN",
+      "origin": "CN",
+      "price": null,
+      "weight": 95,
+      "state": "ok",
+      "sure": "seen",
+      "spec": "1.37\"×24 TPI · 68mm shell · 24mm ID",
+      "tags": [
+        "bsa68",
+        "ht2"
+      ],
+      "kv": {
+        "Thread": "BSA 1.37\"×24 TPI",
+        "Shell": "68mm",
+        "Bearing": "24mm Hollowtech II",
+        "Tool": "16-notch 44mm"
+      },
+      "note": "External Hollowtech II cups on a BUCKLOS TRX hollow spindle.",
+      "pieces": [
+        "cupR"
+      ],
+      "tries": [],
+      "upgrades": [
+        {
+          "id": "bb",
+          "name": "Bottom bracket",
+          "match": "^cup[LR]$",
+          "now": "BSA 68 mm external cups, 24 mm axle",
+          "must": [
+            "BSA 68 mm threaded shell",
+            "24 mm crank axle",
+            "Match axle length and spacers",
+            "External bearing cups"
+          ],
+          "options": [
+            {
+              "name": "Shimano SM-BB52",
+              "q": "Shimano SM-BB52 BSA 68 73 mm 24 mm bottom bracket",
+              "why": "Replaces rough bearings while retaining a 24 mm axle system.",
+              "lvl": "check",
+              "check": "Confirm BUCKLOS axle fit and spacers with its maker; choose the 68/73 mm version.",
+              "src": "https://wiki.bike/c/shimano/sm-bb52"
+            },
+            {
+              "name": "Crank-matched BSA external cups",
+              "q": "BSA 68 mm external bottom bracket cups BUCKLOS 24 mm crank compatibility",
+              "why": "A crank-matched set avoids guessing the required bearing spacing.",
+              "lvl": "check",
+              "check": "Ask the crank maker to confirm the exact cups and spacer layout for a 68 mm shell.",
+              "src": null
+            }
+          ],
+          "avoid": "Do not buy press-fit cups or assume every 24 mm crank uses the same spacers."
+        }
+      ]
+    },
+    {
+      "id": "pedals",
+      "sys": "Drivetrain",
+      "slot": "Pedals",
+      "name": "Shimano PD-EF202 family Flat Pedal (rubber pads)",
+      "brand": "Shimano",
+      "origin": "JP",
+      "price": null,
+      "weight": 360,
+      "state": "ok",
+      "sure": "seen",
+      "spec": "9/16\"×20 TPI · silver alloy + rubber pad",
+      "tags": [
+        "9/16"
+      ],
+      "kv": {
+        "Thread": "9/16\" standard",
+        "Body": "Silver alloy + diamond rubber pad",
+        "Reflectors": "Integrated side"
+      },
+      "pieces": [
+        "pedalR"
+      ],
+      "tries": [],
+      "upgrades": [
+        {
+          "id": "pedals",
+          "name": "Pedals",
+          "match": "^pedal[LR]$",
+          "must": [
+            "9/16 inch x 20 TPI threads",
+            "Left and right pedal pair",
+            "Grip suited to everyday shoes"
+          ],
+          "options": [
+            {
+              "name": "Rubber-grip flat pedals",
+              "q": "9/16 inch rubber grip flat bicycle pedals everyday shoes",
+              "why": "Fresh tread replaces worn rubber for everyday shoes.",
+              "lvl": "check",
+              "check": "Confirm the thread size and a platform that supports everyday shoes.",
+              "src": null
+            }
+          ],
+          "avoid": "Do not buy 1/2 inch threads; the left pedal has a left-hand thread."
+        }
+      ]
+    },
+    {
+      "id": "fd",
+      "sys": "Drivetrain",
+      "slot": "Front Derailleur",
+      "name": "None — 1× narrow-wide setup",
+      "brand": "—",
+      "origin": "Stock",
+      "price": null,
+      "weight": 0,
+      "state": "none",
+      "muted": true,
+      "sure": "seen",
+      "spec": "31.8mm seat tube · SNAIL 38T NW",
+      "tags": [
+        "7s"
+      ],
+      "kv": {
+        "Setup": "1× (SNAIL 38T narrow-wide)",
+        "Left": "microNEW L3 dummy clicks"
+      },
+      "note": "Narrow-wide 38T ring keeps chain on without a front mech or chainguard.",
+      "pieces": [],
+      "tries": [
+        {
+          "key": "fd-ty500",
+          "name": "Shimano Tourney FD-TY500 (2×/3×)",
+          "brand": "Shimano",
+          "origin": "JP",
+          "price": 12.9,
+          "weight": 175,
+          "spec": "31.8mm band · dual-pull",
+          "kv": {
+            "Clamp": "31.8mm",
+            "Needs": "2×/3× crankset + down-tube cable stop"
+          },
+          "checks": [
+            {
+              "lvl": "warn",
+              "rule": "front-mech",
+              "msg": "Current crankset is 1× and frame needs a cable stop/routing to use the left 3s shifter."
+            }
+          ]
+        }
+      ],
+      "upgrades": []
+    },
+    {
+      "id": "brakes",
+      "sys": "Brakes",
+      "slot": "Rim Brakes",
+      "name": "Black Dual-Pivot Road Calipers",
+      "brand": "Triban / Promax",
+      "origin": "Stock",
+      "price": null,
+      "weight": 360,
+      "state": "ok",
+      "sure": "seen",
+      "spec": "Long-reach road caliper · front and rear",
+      "tags": [
+        "rim-brake"
+      ],
+      "kv": {
+        "Type": "Dual-pivot rim caliper",
+        "Finish": "Matte black alloy",
+        "Pads": "Road caliper pads (not V-brake)",
+        "Warning": "V-brake shoes do not fit"
+      },
+      "note": "Black dual-pivot road calipers on the fork crown and seatstay bridge.",
+      "pieces": [
+        "bf_carm"
+      ],
+      "tries": [
+        {
+          "key": "caliper-pads",
+          "name": "Kool-Stop Salmon Road Cartridge Pads",
+          "brand": "Kool-Stop",
+          "origin": "DE",
+          "price": 14.9,
+          "weight": 42,
+          "spec": "55mm road cartridge · wet-weather compound",
+          "kv": {
+            "Type": "Road caliper cartridge",
+            "Fit": "For Shimano/Tektro road shoe holders; check the holders first"
+          },
+          "checks": [
+            {
+              "lvl": "warn",
+              "rule": "rim-caliper",
+              "msg": "Road cartridge pads for road caliper shoes; compare the shoe bolt and washers first, or fit complete shoes."
+            }
+          ]
+        },
+        {
+          "key": "vbrake",
+          "name": "Shimano V-Brake Shoes",
+          "brand": "Shimano",
+          "origin": "JP",
+          "price": 5.99,
+          "weight": 60,
+          "spec": "70mm threaded post · V-brake only",
+          "kv": {
+            "Type": "V-brake threaded stud",
+            "Conflict": "Too long & wrong stud for road calipers"
+          },
+          "checks": [
+            {
+              "lvl": "fail",
+              "rule": "rim-brakes",
+              "msg": "V-brake shoes do not fit dual-pivot road caliper slots."
+            }
+          ]
+        }
+      ],
+      "upgrades": [
+        {
+          "id": "brake-pads",
+          "name": "Brake pads",
+          "match": "^b[fr]_shoe[LR]$",
+          "now": "Road caliper shoes on alloy rims",
+          "must": [
+            "Road caliper mounting",
+            "Compound for alloy rims",
+            "Match shoe bolt and washers"
+          ],
+          "options": [
+            {
+              "name": "Complete road brake shoes",
+              "q": "road caliper complete brake shoes alloy rims wet weather",
+              "why": "Fresh pads can restore braking when the old rubber is worn or hard.",
+              "lvl": "check",
+              "check": "Compare the mounting bolt and washers; buy complete shoes if holders are unknown.",
+              "src": "https://www.parktool.com/en-us/blog/repair-help/brake-pad-replacement-rim-brakes"
+            }
+          ],
+          "avoid": "Do not buy V-brake pads or loose inserts without matching cartridge holders."
+        },
+        {
+          "id": "brakes",
+          "name": "Brake calipers",
+          "match": "^b[fr]_(?:carm|yarm|adj|qr|spring)$",
+          "must": [
+            "Measure reach, about 47-60 mm",
+            "Match road lever cable pull",
+            "Match recessed nut and bolt",
+            "Keep tyre clearance"
+          ],
+          "options": [
+            {
+              "name": "Measured-reach road calipers",
+              "q": "dual pivot road rim brake calipers long reach recessed nut",
+              "why": "Fresh pivots may reduce play; try new cables and pads first.",
+              "lvl": "check",
+              "check": "Measure bolt centre to pad centre, nut length and tyre clearance at both ends.",
+              "src": "https://www.sheldonbrown.com/calipers.html"
+            }
+          ],
+          "avoid": "Do not assume a 57 mm maximum is enough; the model is only an estimate."
+        }
+      ]
+    },
+    {
+      "id": "wheels",
+      "sys": "Wheels",
+      "slot": "Wheelset + Tyres",
+      "name": "700c QR Alloy · Schwalbe 37-622 Cream/Tan",
+      "brand": "Triban / Schwalbe",
+      "origin": "DE",
+      "price": null,
+      "weight": 2280,
+      "state": "ok",
+      "sure": "seen",
+      "spec": "QR 5×100 F / rear width: measure first · black CNC rim · Schwalbe tan",
+      "tags": [
+        "qr",
+        "rim-brake"
+      ],
+      "kv": {
+        "Axles": "QR 5×100 F / rear: listed 135 mm, never measured — measure first",
+        "Rims": "Black alloy w/ CNC silver brake track",
+        "Tyres": "Schwalbe 37-622, cream/tan (“Urban Cruise”, probably Road Cruiser)",
+        "Valve": "Presta SV"
+      },
+      "note": "Black rims with silver machined tracks and cream/tan Schwalbe commuter tyres.",
+      "pieces": [
+        "wf_tyre"
+      ],
+      "tries": [],
+      "upgrades": [
+        {
+          "id": "tyres",
+          "name": "Tyres",
+          "match": "^w[fr]_tyre$",
+          "now": "Schwalbe 37-622, cream sidewalls",
+          "must": [
+            "622 mm bead diameter",
+            "Do not go wider than 37 mm",
+            "Match rim width and pressure",
+            "Only about 4-5 mm gap in the model"
+          ],
+          "options": [
+            {
+              "name": "37-622 puncture-protected tyre",
+              "q": "37-622 puncture protection city touring bicycle tyre",
+              "why": "A puncture-protection layer can reduce flats on everyday rides.",
+              "lvl": "check",
+              "check": "Measure inflated width and height; even another 37-622 tyre may sit taller.",
+              "src": null
+            }
+          ],
+          "avoid": "Do not buy wider tyres from the 3D estimate; measure real caliper clearance first."
+        },
+        {
+          "id": "tubes",
+          "name": "Inner tubes",
+          "match": "^w[fr]_tube$",
+          "now": "700c tubes, Presta valves",
+          "must": [
+            "Size range includes 37-622",
+            "Presta valve",
+            "Valve long enough for the rim"
+          ],
+          "options": [
+            {
+              "name": "Butyl tube for 37-622",
+              "q": "butyl inner tube 37-622 Presta valve 700c",
+              "why": "A matching spare makes roadside puncture repairs simpler.",
+              "lvl": "check",
+              "check": "Read the size range on the box and match the current valve length.",
+              "src": null
+            }
+          ],
+          "avoid": "Narrow road tubes may not cover 37 mm; do not buy by 700c alone."
+        },
+        {
+          "id": "wheels",
+          "name": "Wheels",
+          "match": "^w[fr]_rim$",
+          "now": "700c alloy rim-brake wheels, QR",
+          "must": [
+            "622 mm rims with brake tracks",
+            "Quick-release axles",
+            "Measure front and rear spacing",
+            "HG hub for the 7-speed cassette"
+          ],
+          "options": [
+            {
+              "name": "QR rim-brake touring wheels",
+              "q": "700c quick release alloy rim brake touring wheelset HG 7 speed 32 36 spokes",
+              "why": "A wheelset rated for the total load is useful when carrying luggage.",
+              "lvl": "check",
+              "check": "Measure hub spacing, rear 130 or 135 mm; confirm front, rim width, load and HG spacers.",
+              "src": "https://www.sheldonbrown.com/speeds.html"
+            }
+          ],
+          "avoid": "Do not trust the listed 135 mm rear spacing; measure before ordering."
+        }
+      ]
+    },
+    {
+      "id": "cockpit-stem",
+      "sys": "Cockpit",
+      "slot": "Stem + Bar + Tape",
+      "name": "Triban 100mm Stem · White/Black Tape",
+      "brand": "Triban",
+      "origin": "Stock",
+      "price": null,
+      "weight": 475,
+      "state": "ok",
+      "thumb": "stem",
+      "sure": "seen",
+      "spec": "100mm stem · 31.8mm · white foam + black top tape",
+      "tags": [
+        "31.8-bar"
+      ],
+      "kv": {
+        "Stem": "Triban 100mm (stamped on faceplate)",
+        "Steerer": "1-1/8\" threadless",
+        "Tape": "White drops / black-wrapped tops",
+        "Accessories": "GUB CNC phone mount + FUXON light"
+      },
+      "note": "100 mm stem, GUB aluminium phone mount centred, FUXON headlight zip-tied on the left.",
+      "pieces": [
+        "stem"
+      ],
+      "tries": [],
+      "upgrades": [
+        {
+          "id": "stem",
+          "name": "Stem",
+          "match": "^(?:stem|faceplate)$",
+          "now": "100 mm, 31.8 mm clamp, 1-1/8 inch",
+          "must": [
+            "31.8 mm handlebar clamp",
+            "1-1/8 inch threadless steerer",
+            "Match steerer clamp height",
+            "Choose length and rise for fit"
+          ],
+          "options": [
+            {
+              "name": "Shorter 31.8 mm stem",
+              "q": "80 90 mm stem 31.8 handlebar 1 1/8 threadless steerer",
+              "why": "A shorter stem brings the hoods closer if the current reach feels too long.",
+              "lvl": "check",
+              "check": "Check riding fit, steerer overlap, clamp height and cable slack before choosing length.",
+              "src": null
+            }
+          ],
+          "avoid": "Do not buy a quill stem or a 25.4 mm handlebar clamp."
+        },
+        {
+          "id": "handlebar",
+          "name": "Handlebar",
+          "match": "^bar$",
+          "now": "Drop bar with 31.8 mm centre clamp",
+          "must": [
+            "31.8 mm centre clamp",
+            "Road lever clamp area",
+            "Choose width, reach and drop",
+            "Room for cables and mounts"
+          ],
+          "options": [
+            {
+              "name": "Compact alloy drop bar",
+              "q": "31.8 mm compact alloy drop handlebar short reach shallow drop",
+              "why": "A shorter reach and shallower drop may make more hand positions usable.",
+              "lvl": "check",
+              "check": "Measure current width and reach; confirm lever clamps and cable length.",
+              "src": null
+            }
+          ],
+          "avoid": "A flat bar needs different controls; it is not a simple bar-only swap."
+        },
+        {
+          "id": "bar-tape",
+          "name": "Bar tape",
+          "match": "^tape[LR](?:_.*)?$",
+          "now": "White drop tape and black top tape",
+          "must": [
+            "Pair of drop-bar rolls",
+            "Enough length for the whole bar",
+            "Secure bar end plugs"
+          ],
+          "options": [
+            {
+              "name": "Cushioned drop-bar tape",
+              "q": "drop handlebar cushioned bar tape pair rolls end plugs",
+              "why": "Fresh tape restores grip and adds padding for longer rides.",
+              "lvl": "ok",
+              "src": null
+            }
+          ],
+          "avoid": "Very thick tape can make the bar harder to hold with smaller hands."
+        }
+      ]
+    },
+    {
+      "id": "saddle",
+      "sys": "Cockpit",
+      "slot": "Saddle + Post",
+      "name": "FISCHER R.E.Med Saddle, MTB version",
+      "brand": "FISCHER",
+      "origin": "DE",
+      "price": null,
+      "weight": 760,
+      "state": "ok",
+      "sure": "listed",
+      "spec": "28 × 14 cm · memory foam · 27.2mm post (confirm)",
+      "tags": [
+        "seatpost"
+      ],
+      "kv": {
+        "Model": "R.E.Med Memory Foam MTB (EAN 4008153856778)",
+        "Features": "Central decompression cutout",
+        "Post": "27.2mm matte black alloy (confirm)",
+        "Light": "Clip-on red LED tail light on post"
+      },
+      "note": "Prints and shape match the FISCHER R.E.Med listing.",
+      "pieces": [
+        "saddle"
+      ],
+      "tries": [],
+      "upgrades": [
+        {
+          "id": "saddle",
+          "name": "Saddle",
+          "match": "^saddle$",
+          "must": [
+            "7 mm round rails",
+            "Width suited to the rider's sit bones",
+            "Enough usable rail length"
+          ],
+          "options": [
+            {
+              "name": "Fit-matched saddle, round rails",
+              "q": "bicycle saddle 7 mm round rails sit bone width pressure relief",
+              "why": "A better-fitting shape may reduce pressure on longer rides.",
+              "lvl": "check",
+              "check": "Measure sit-bone width and confirm rail fit; comfort needs a riding trial.",
+              "src": null
+            }
+          ],
+          "avoid": "Oval carbon rails may not fit this clamp; extra padding does not guarantee comfort."
+        },
+        {
+          "id": "seatpost",
+          "name": "Seatpost",
+          "match": "^(?:post|rocker)$",
+          "now": "27.2 mm post, single bolt assumed",
+          "must": [
+            "27.2 mm diameter: confirm",
+            "Clamp for 7 mm round rails",
+            "Enough safe insertion length",
+            "Match setback and saddle height"
+          ],
+          "options": [
+            {
+              "name": "27.2 mm two-bolt alloy post",
+              "q": "27.2 mm alloy seatpost two bolt clamp 7 mm round saddle rails",
+              "why": "A two-bolt clamp allows finer saddle tilt adjustment.",
+              "lvl": "check",
+              "check": "Read or measure post diameter; match length, setback, rail clamp and insertion marks.",
+              "src": null
+            }
+          ],
+          "avoid": "Do not force an oversized post or guess the length from the exposed section."
+        }
+      ]
+    },
+    {
+      "id": "accessories",
+      "sys": "Cargo",
+      "slot": "Fitted Accessories",
+      "name": "ABUS Bordo + Cage + GUB + FUXON + Fender",
+      "brand": "ABUS / GUB / FUXON",
+      "origin": "DE",
+      "price": null,
+      "weight": 1380,
+      "state": "ok",
+      "thumb": "lock",
+      "sure": "seen",
+      "spec": "Seat-tube lock · DT cage · front clip-on fender",
+      "tags": [
+        "eyelets",
+        "31.8-bar"
+      ],
+      "kv": {
+        "Lock": "ABUS Bordo folding lock (seat tube bosses)",
+        "Bottle": "Half wire, half plastic bottle cage (down tube bosses)",
+        "Cockpit": "GUB CNC phone clamp + FUXON LED headlight",
+        "Fender": "Short black clip-on front crown guard"
+      },
+      "pieces": [
+        "lock"
+      ],
+      "tries": [],
+      "upgrades": [
+        {
+          "id": "bottle-cage",
+          "name": "Bottle cage",
+          "match": "^cage$",
+          "now": "Wire and plastic down-tube cage",
+          "must": [
+            "Match two bottle bosses",
+            "Fit the bottle diameter",
+            "Room to remove bottle on size M"
+          ],
+          "options": [
+            {
+              "name": "Side-entry bottle cage",
+              "q": "side entry bicycle bottle cage two bolt mount",
+              "why": "Side entry can make the bottle easier to remove inside a smaller frame.",
+              "lvl": "check",
+              "check": "Measure bolt spacing and bottle clearance; choose the correct entry side.",
+              "src": null
+            }
+          ],
+          "avoid": "A taller bottle may still hit the frame or the folding lock."
+        },
+        {
+          "id": "lock",
+          "name": "Lock and holder",
+          "match": "^(?:lock|lockunit)$",
+          "now": "ABUS Bordo folding lock and holder",
+          "must": [
+            "Reach frame and fixed anchor",
+            "Rating suited to the insurer's requirements",
+            "Holder fits free mounting space"
+          ],
+          "options": [
+            {
+              "name": "Independently rated U-lock",
+              "q": "bicycle U lock independent security rating frame mounting bracket",
+              "why": "A rated alternative lets you choose security for where the bike is parked.",
+              "lvl": "check",
+              "check": "Check the exact model rating, shackle size, weight and holder clearance.",
+              "src": null
+            }
+          ],
+          "avoid": "Do not assume a new lock fits the existing folding-lock holder."
+        },
+        {
+          "id": "front-light",
+          "name": "Front light",
+          "match": "^headlight$",
+          "now": "FUXON handlebar light",
+          "must": [
+            "White front light",
+            "Mount fits free bar space",
+            "Road approval for local use",
+            "Beam clear of bags and cables"
+          ],
+          "options": [
+            {
+              "name": "Road-approved rechargeable light",
+              "q": "StVZO approved rechargeable bicycle front light handlebar clamp",
+              "why": "A controlled road beam helps light the route without dazzling others.",
+              "lvl": "check",
+              "check": "Check approval, runtime and clamp diameter; aim the beam below oncoming eyes.",
+              "src": null
+            }
+          ],
+          "avoid": "Do not choose by lumen count alone or let a handlebar bag block the beam."
+        },
+        {
+          "id": "rear-light",
+          "name": "Rear light",
+          "match": "^taillight$",
+          "now": "Red strap-mounted seatpost light",
+          "must": [
+            "Red rear light",
+            "Clamp fits a 27.2 mm post",
+            "Visible with luggage fitted",
+            "Road approval for local use"
+          ],
+          "options": [
+            {
+              "name": "Road-approved rear light",
+              "q": "StVZO approved rechargeable bicycle rear light 27.2 mm seatpost",
+              "why": "A secure mount keeps the light aimed rearward over bumps.",
+              "lvl": "check",
+              "check": "Check approval, runtime and strap size; test visibility with panniers and bags on.",
+              "src": null
+            }
+          ],
+          "avoid": "A seat bag can hide a post light; do not rely on visibility without checking."
+        },
+        {
+          "id": "phone-mount",
+          "name": "Phone mount",
+          "match": "^phone$",
+          "now": "GUB handlebar phone clamp",
+          "must": [
+            "Fit phone with its case",
+            "Clamp fits mounting position",
+            "Clear levers and cables",
+            "Secure retention over bumps"
+          ],
+          "options": [
+            {
+              "name": "Phone mount with safety tether",
+              "q": "bicycle handlebar phone mount 31.8 mm safety tether case compatible",
+              "why": "A backup tether can catch the phone if the main grip opens.",
+              "lvl": "check",
+              "check": "Measure phone and bar at the mount; check camera vibration advice from the phone maker.",
+              "src": null
+            }
+          ],
+          "avoid": "Do not assume a rigid mount protects a phone camera from road vibration."
+        },
+        {
+          "id": "mudguard",
+          "name": "Mudguard",
+          "match": "^clipguard$",
+          "now": "Short front clip-on mudguard",
+          "must": [
+            "Clear the 37-622 tyre",
+            "No forced gap under calipers",
+            "Secure mount outside tyre path",
+            "Clear luggage and brake cables"
+          ],
+          "options": [
+            {
+              "name": "Front clip-on splash guard",
+              "q": "bicycle front clip on splash guard road fork 37 mm tyre",
+              "why": "A longer splash shield may keep more road spray off the rider.",
+              "lvl": "check",
+              "check": "Confirm the fork attachment and clearance through full steering and wheel rotation.",
+              "src": null
+            },
+            {
+              "name": "Seatpost rear splash guard",
+              "q": "rear seatpost mudguard 27.2 mm 700c 37 mm tyre",
+              "why": "Adds rear spray protection without passing beneath the rear caliper.",
+              "lvl": "check",
+              "check": "Confirm a 27.2 mm clamp and tyre clearance; keep the rear light and luggage clear.",
+              "src": null
+            }
+          ],
+          "avoid": "Do not fit full guards into the estimated 4-5 mm gap under the calipers."
+        }
+      ]
+    },
+    {
+      "id": "rear-rack",
+      "sys": "Cargo",
+      "slot": "Rear Rack",
+      "name": "Rear Luggage Carrier (owned)",
+      "brand": "Aftermarket",
+      "origin": "CN",
+      "price": null,
+      "weight": 650,
+      "state": "ok",
+      "sure": "seen",
+      "spec": "M5 dropout and seatstay eyelets",
+      "tags": [
+        "eyelets"
+      ],
+      "kv": {
+        "Mount": "Rear M5 dropout and seatstay eyelets",
+        "Status": "Currently off the bike"
+      },
+      "note": "Lower dropout eyelets and upper seatstay eyelets are present on the frame.",
+      "pieces": [],
+      "tries": [],
+      "upgrades": []
+    },
+    {
+      "id": "front-rack",
+      "sys": "Cargo",
+      "slot": "Front Carrier / Pannier Mount",
+      "name": "Front Side-Pannier Mount (owned)",
+      "brand": "Aftermarket",
+      "origin": "CN",
+      "price": null,
+      "weight": 520,
+      "state": "ok",
+      "sure": "seen",
+      "spec": "Mid-fork and fork dropout eyelets",
+      "tags": [
+        "eyelets"
+      ],
+      "kv": {
+        "Mount": "Mid-fork blade eyelets and fork dropout eyelets",
+        "Role": "Mounts side pannier bags on front fork"
+      },
+      "note": "M5 eyelets on the middle of the fork blades and at the fork dropouts.",
+      "pieces": [],
+      "tries": [],
+      "upgrades": []
+    },
+    {
+      "id": "pannier",
+      "sys": "Cargo",
+      "slot": "Rear Pannier Rails",
+      "name": "Not fitted",
+      "brand": "—",
+      "origin": "Stock",
+      "price": null,
+      "weight": 0,
+      "state": "gap",
+      "muted": true,
+      "sure": "seen",
+      "spec": "Needs side-frame rails (eyelets present)",
+      "tags": [
+        "eyelets"
+      ],
+      "kv": {
+        "Gap": "Rear rack lacks side dog-leg bag rails",
+        "Eyelets": "Rear dropout and seatstay M5 eyelets"
+      },
+      "note": "The frame has all needed M5 eyelets; a side-frame rear rack bolts straight on.",
+      "ask": "Try fitting the side-frame rack below to close this gap.",
+      "pieces": [],
+      "tries": [
+        {
+          "key": "pannier-rails",
+          "name": "Tubus / Alloy Side-Frame Rear Rack",
+          "brand": "Aftermarket",
+          "origin": "DE",
+          "price": 49,
+          "weight": 580,
+          "spec": "Side dog-leg rails · 25 kg · M5 eyelets",
+          "kv": {
+            "Load": "25 kg max",
+            "Mount": "Rear M5 dropout + seatstay eyelets",
+            "Bags": "Ortlieb / standard pannier hooks"
+          },
+          "checks": [
+            {
+              "lvl": "ok",
+              "rule": "pannier-mount",
+              "msg": "Closes the rear pannier gap — side bags clip on without hitting spokes."
+            }
+          ]
+        }
+      ],
+      "upgrades": []
+    }
+  ],
+  "pieces": [
+    {
+      "id": "bar",
+      "name": "Handlebar",
+      "slot": "handlebar"
+    },
+    {
+      "id": "bf_adj",
+      "name": "Barrel adjuster"
+    },
+    {
+      "id": "bf_bolt",
+      "name": "Caliper centre bolt"
+    },
+    {
+      "id": "bf_carm",
+      "name": "Side-pull caliper arm"
+    },
+    {
+      "id": "bf_pinch",
+      "name": "Pinch bolt",
+      "part": "brakes",
+      "sub": "Clamps the brake cable"
+    },
+    {
+      "id": "bf_pivot",
+      "name": "Outer pivot bolt"
+    },
+    {
+      "id": "bf_qr",
+      "name": "Brake quick release"
+    },
+    {
+      "id": "bf_sboltL",
+      "name": "Brake shoe bolt"
+    },
+    {
+      "id": "bf_sboltR",
+      "name": "Brake shoe bolt"
+    },
+    {
+      "id": "bf_shoeL",
+      "name": "Brake shoe"
+    },
+    {
+      "id": "bf_shoeR",
+      "name": "Brake shoe"
+    },
+    {
+      "id": "bf_spring",
+      "name": "Return spring"
+    },
+    {
+      "id": "bf_yarm",
+      "name": "Center-pull caliper arm"
+    },
+    {
+      "id": "br_adj",
+      "name": "Barrel adjuster"
+    },
+    {
+      "id": "br_bolt",
+      "name": "Caliper centre bolt"
+    },
+    {
+      "id": "br_carm",
+      "name": "Side-pull caliper arm"
+    },
+    {
+      "id": "br_pinch",
+      "name": "Pinch bolt",
+      "part": "brakes",
+      "sub": "Clamps the brake cable"
+    },
+    {
+      "id": "br_pivot",
+      "name": "Outer pivot bolt"
+    },
+    {
+      "id": "br_qr",
+      "name": "Brake quick release"
+    },
+    {
+      "id": "br_sboltL",
+      "name": "Brake shoe bolt"
+    },
+    {
+      "id": "br_sboltR",
+      "name": "Brake shoe bolt"
+    },
+    {
+      "id": "br_shoeL",
+      "name": "Brake shoe"
+    },
+    {
+      "id": "br_shoeR",
+      "name": "Brake shoe"
+    },
+    {
+      "id": "br_spring",
+      "name": "Return spring"
+    },
+    {
+      "id": "br_yarm",
+      "name": "Center-pull caliper arm"
+    },
+    {
+      "id": "cableF_cable",
+      "name": "Brake cable",
+      "slot": "cables",
+      "sub": "Mushroom-shaped head, for drop bar levers"
+    },
+    {
+      "id": "cableF_cap",
+      "name": "Cable end cap",
+      "slot": "cables",
+      "sub": "Crimped on. Stops the strands fraying."
+    },
+    {
+      "id": "cableF_ferrule1",
+      "name": "Ferrule",
+      "slot": "cables",
+      "sub": "Also called a housing end cap. Seats the housing square in its stop."
+    },
+    {
+      "id": "cableF_ferrule2",
+      "name": "Ferrule",
+      "slot": "cables",
+      "sub": "Also called a housing end cap. Seats the housing square in its stop."
+    },
+    {
+      "id": "cableF_housing1",
+      "name": "Brake housing",
+      "slot": "cables",
+      "sub": "5 mm, wound like a spring. Runs under the bar tape."
+    },
+    {
+      "id": "cableR_cable",
+      "name": "Brake cable",
+      "slot": "cables",
+      "sub": "Mushroom-shaped head, for drop bar levers"
+    },
+    {
+      "id": "cableR_cap",
+      "name": "Cable end cap",
+      "slot": "cables",
+      "sub": "Crimped on. Stops the strands fraying."
+    },
+    {
+      "id": "cableR_ferrule1",
+      "name": "Ferrule",
+      "slot": "cables",
+      "sub": "Also called a housing end cap. Seats the housing square in its stop."
+    },
+    {
+      "id": "cableR_ferrule2",
+      "name": "Ferrule",
+      "slot": "cables",
+      "sub": "Also called a housing end cap. Seats the housing square in its stop."
+    },
+    {
+      "id": "cableR_ferrule3",
+      "name": "Ferrule",
+      "slot": "cables",
+      "sub": "Also called a housing end cap. Seats the housing square in its stop."
+    },
+    {
+      "id": "cableR_ferrule4",
+      "name": "Ferrule",
+      "slot": "cables",
+      "sub": "Also called a housing end cap. Seats the housing square in its stop."
+    },
+    {
+      "id": "cableR_housing1",
+      "name": "Brake housing, front",
+      "slot": "cables",
+      "sub": "5 mm wound. Under the tape, then left of the head tube."
+    },
+    {
+      "id": "cableR_housing2",
+      "name": "Brake housing, rear",
+      "slot": "cables",
+      "sub": "Short loop past the seat tube"
+    },
+    {
+      "id": "cableR_sleeve",
+      "name": "Rubber sleeve",
+      "slot": "cables",
+      "sub": "Keeps the housing from rubbing the head tube"
+    },
+    {
+      "id": "cableS_cable",
+      "name": "Shift cable",
+      "slot": "cables",
+      "sub": "Thinner than a brake cable, with a small round head"
+    },
+    {
+      "id": "cableS_cap",
+      "name": "Cable end cap",
+      "slot": "cables",
+      "sub": "Crimped on. Stops the strands fraying."
+    },
+    {
+      "id": "cableS_ferrule1",
+      "name": "Ferrule",
+      "slot": "cables",
+      "sub": "Also called a housing end cap. Seats the housing square in its stop."
+    },
+    {
+      "id": "cableS_ferrule2",
+      "name": "Ferrule",
+      "slot": "cables",
+      "sub": "Also called a housing end cap. Seats the housing square in its stop."
+    },
+    {
+      "id": "cableS_ferrule3",
+      "name": "Ferrule",
+      "slot": "cables",
+      "sub": "Also called a housing end cap. Seats the housing square in its stop."
+    },
+    {
+      "id": "cableS_ferrule4",
+      "name": "Ferrule",
+      "slot": "cables",
+      "sub": "Also called a housing end cap. Seats the housing square in its stop."
+    },
+    {
+      "id": "cableS_housing1",
+      "name": "Shift housing, front",
+      "slot": "cables",
+      "sub": "4 mm compressionless. Never use it for a brake."
+    },
+    {
+      "id": "cableS_housing2",
+      "name": "Shift housing, rear loop",
+      "slot": "cables",
+      "sub": "Must enter the derailleur straight"
+    },
+    {
+      "id": "cableS_sleeve",
+      "name": "Rubber sleeve",
+      "slot": "cables",
+      "sub": "Keeps the housing from rubbing the head tube"
+    },
+    {
+      "id": "cage",
+      "name": "Bottle cage",
+      "slot": "bottle-cage"
+    },
+    {
+      "id": "cagebolta",
+      "name": "Bottle cage screw",
+      "slot": "bottle-cage",
+      "sub": "One of two"
+    },
+    {
+      "id": "cageboltb",
+      "name": "Bottle cage screw",
+      "slot": "bottle-cage",
+      "sub": "One of two"
+    },
+    {
+      "id": "capbolt",
+      "name": "Top cap bolt"
+    },
+    {
+      "id": "casslock",
+      "name": "Cassette lockring and axle"
+    },
+    {
+      "id": "chain",
+      "name": "Chain",
+      "part": "chain"
+    },
+    {
+      "id": "clipguard",
+      "name": "Clip-on mudguard"
+    },
+    {
+      "id": "cog0",
+      "name": "Cassette lockring and axle"
+    },
+    {
+      "id": "cog1",
+      "name": "12-tooth cog",
+      "part": "cassette"
+    },
+    {
+      "id": "cog2",
+      "name": "14-tooth cog",
+      "part": "cassette"
+    },
+    {
+      "id": "cog3",
+      "name": "16-tooth cog",
+      "part": "cassette"
+    },
+    {
+      "id": "cog4",
+      "name": "18-tooth cog",
+      "part": "cassette"
+    },
+    {
+      "id": "cog5",
+      "name": "21-tooth cog",
+      "part": "cassette"
+    },
+    {
+      "id": "cog6",
+      "name": "26-tooth cog",
+      "part": "cassette"
+    },
+    {
+      "id": "cog7",
+      "name": "32-tooth cog",
+      "part": "cassette"
+    },
+    {
+      "id": "cogspacer0",
+      "name": "Cassette spacer"
+    },
+    {
+      "id": "cogspacer1",
+      "name": "Cassette spacer"
+    },
+    {
+      "id": "cogspacer2",
+      "name": "Cassette spacer"
+    },
+    {
+      "id": "cogspacer3",
+      "name": "Cassette spacer"
+    },
+    {
+      "id": "cogspacer4",
+      "name": "Cassette spacer"
+    },
+    {
+      "id": "cogspacer5",
+      "name": "Cassette spacer"
+    },
+    {
+      "id": "collar",
+      "name": "Seat collar"
+    },
+    {
+      "id": "collarbolt",
+      "name": "Seat collar bolt"
+    },
+    {
+      "id": "collarnut",
+      "name": "Seat collar nut"
+    },
+    {
+      "id": "crankL",
+      "name": "Left crank arm",
+      "slot": "crankset"
+    },
+    {
+      "id": "crankR",
+      "name": "Right crank and axle",
+      "slot": "crankset"
+    },
+    {
+      "id": "crankcap",
+      "name": "Preload cap"
+    },
+    {
+      "id": "cupL",
+      "name": "Bottom bracket cup",
+      "part": "bb"
+    },
+    {
+      "id": "cupLo",
+      "name": "Lower headset cup"
+    },
+    {
+      "id": "cupR",
+      "name": "Bottom bracket cup",
+      "part": "bb"
+    },
+    {
+      "id": "cupUp",
+      "name": "Upper headset cup"
+    },
+    {
+      "id": "dork",
+      "name": "Spoke protector"
+    },
+    {
+      "id": "facebolt0",
+      "name": "Faceplate bolt"
+    },
+    {
+      "id": "facebolt1",
+      "name": "Faceplate bolt"
+    },
+    {
+      "id": "facebolt2",
+      "name": "Faceplate bolt"
+    },
+    {
+      "id": "facebolt3",
+      "name": "Faceplate bolt"
+    },
+    {
+      "id": "faceplate",
+      "name": "Stem faceplate"
+    },
+    {
+      "id": "finishL",
+      "name": "Finishing tape"
+    },
+    {
+      "id": "finishR",
+      "name": "Finishing tape"
+    },
+    {
+      "id": "fit_lowrider",
+      "name": "Front low-rider",
+      "sub": "Mid-fork + fork tip eyelets"
+    },
+    {
+      "id": "fit_mudguards",
+      "name": "Full mudguards",
+      "sub": "45 mm wide, eyelet stays"
+    },
+    {
+      "id": "fit_panniers",
+      "name": "Rear panniers",
+      "sub": "About 20 L each, needs the rack"
+    },
+    {
+      "id": "fit_rack",
+      "name": "Rear rack",
+      "sub": "Dropout + seatstay eyelets"
+    },
+    {
+      "id": "fork",
+      "name": "Fork"
+    },
+    {
+      "id": "frame",
+      "name": "Frame",
+      "sub": "Triban RC100, size M"
+    },
+    {
+      "id": "headlight",
+      "name": "Headlight",
+      "slot": "front-light"
+    },
+    {
+      "id": "leverL_blade",
+      "name": "Brake lever",
+      "part": "shifters"
+    },
+    {
+      "id": "leverL_body",
+      "name": "Left shifter body",
+      "part": "shifters",
+      "sub": "L3, not connected"
+    },
+    {
+      "id": "leverL_bolt",
+      "name": "Clamp bolt"
+    },
+    {
+      "id": "leverL_clamp",
+      "name": "Clamp band"
+    },
+    {
+      "id": "leverL_hood",
+      "name": "Rubber hood",
+      "part": "shifters"
+    },
+    {
+      "id": "leverL_paddle",
+      "name": "Shift paddles",
+      "part": "shifters"
+    },
+    {
+      "id": "leverR_blade",
+      "name": "Brake lever",
+      "part": "shifters"
+    },
+    {
+      "id": "leverR_body",
+      "name": "Right shifter body",
+      "part": "shifters"
+    },
+    {
+      "id": "leverR_bolt",
+      "name": "Clamp bolt"
+    },
+    {
+      "id": "leverR_clamp",
+      "name": "Clamp band"
+    },
+    {
+      "id": "leverR_hood",
+      "name": "Rubber hood",
+      "part": "shifters"
+    },
+    {
+      "id": "leverR_paddle",
+      "name": "Shift paddles",
+      "part": "shifters"
+    },
+    {
+      "id": "lock",
+      "name": "Lock holder",
+      "slot": "lock",
+      "sub": "with rubber strap"
+    },
+    {
+      "id": "lockframebolt0",
+      "name": "Lock holder screw",
+      "slot": "lock",
+      "sub": "One of two"
+    },
+    {
+      "id": "lockframebolt1",
+      "name": "Lock holder screw",
+      "slot": "lock",
+      "sub": "One of two"
+    },
+    {
+      "id": "lockunit",
+      "name": "Folding lock",
+      "slot": "lock"
+    },
+    {
+      "id": "pedalL",
+      "name": "Left pedal",
+      "part": "pedals",
+      "sub": "left-hand thread"
+    },
+    {
+      "id": "pedalR",
+      "name": "Right pedal",
+      "part": "pedals"
+    },
+    {
+      "id": "phone",
+      "name": "Phone mount",
+      "slot": "phone-mount"
+    },
+    {
+      "id": "pinchL1",
+      "name": "Pinch bolt"
+    },
+    {
+      "id": "pinchL2",
+      "name": "Pinch bolt"
+    },
+    {
+      "id": "plugL",
+      "name": "Bar end plug"
+    },
+    {
+      "id": "plugR",
+      "name": "Bar end plug"
+    },
+    {
+      "id": "post",
+      "name": "Seatpost",
+      "slot": "seatpost"
+    },
+    {
+      "id": "rd_adj",
+      "name": "Barrel adjuster",
+      "part": "rd",
+      "sub": "On the rear derailleur"
+    },
+    {
+      "id": "rd_body",
+      "name": "Rear derailleur",
+      "part": "rd"
+    },
+    {
+      "id": "rd_bolt",
+      "name": "Derailleur mounting bolt"
+    },
+    {
+      "id": "rd_cage_in",
+      "name": "Inner cage plate"
+    },
+    {
+      "id": "rd_cage_out",
+      "name": "Outer cage plate"
+    },
+    {
+      "id": "rd_guide",
+      "name": "Guide pulley",
+      "part": "rd"
+    },
+    {
+      "id": "rd_pbolt0",
+      "name": "Pulley bolt"
+    },
+    {
+      "id": "rd_pbolt1",
+      "name": "Pulley bolt"
+    },
+    {
+      "id": "rd_pinch",
+      "name": "Pinch bolt",
+      "part": "rd",
+      "sub": "Clamps the shift cable"
+    },
+    {
+      "id": "rd_tension",
+      "name": "Tension pulley",
+      "part": "rd"
+    },
+    {
+      "id": "ring",
+      "name": "Chainring",
+      "slot": "chainring"
+    },
+    {
+      "id": "ringbolt0",
+      "name": "Chainring bolt"
+    },
+    {
+      "id": "ringbolt1",
+      "name": "Chainring bolt"
+    },
+    {
+      "id": "ringbolt2",
+      "name": "Chainring bolt"
+    },
+    {
+      "id": "ringbolt3",
+      "name": "Chainring bolt"
+    },
+    {
+      "id": "rocker",
+      "name": "Seatpost cradle"
+    },
+    {
+      "id": "saddle",
+      "name": "Saddle",
+      "part": "saddle"
+    },
+    {
+      "id": "saddlebolt0",
+      "name": "Saddle clamp bolt"
+    },
+    {
+      "id": "saddleclamp",
+      "name": "Rail clamp"
+    },
+    {
+      "id": "spacers",
+      "name": "Headset spacers"
+    },
+    {
+      "id": "stem",
+      "name": "Stem",
+      "slot": "stem"
+    },
+    {
+      "id": "stembolt0",
+      "name": "Stem clamp bolt"
+    },
+    {
+      "id": "stembolt1",
+      "name": "Stem clamp bolt"
+    },
+    {
+      "id": "stop_bbguide",
+      "name": "Bottom bracket cable guide",
+      "slot": "cables",
+      "sub": "Turns the bare cable under the frame. Position assumed."
+    },
+    {
+      "id": "stop_chainstay",
+      "name": "Housing stop, chainstay",
+      "slot": "cables",
+      "sub": "Housing starts again here"
+    },
+    {
+      "id": "stop_dtleft",
+      "name": "Housing stop, left",
+      "sub": "For a front derailleur. Not used."
+    },
+    {
+      "id": "stop_dtright",
+      "name": "Housing stop, down tube",
+      "slot": "cables",
+      "sub": "The left one beside it is for a front derailleur, so it’s empty"
+    },
+    {
+      "id": "stop_ttfront",
+      "name": "Housing stop, front",
+      "slot": "cables",
+      "sub": "Welded under the top tube. Housing ends, bare cable starts."
+    },
+    {
+      "id": "stop_ttrear",
+      "name": "Housing stop, rear",
+      "slot": "cables",
+      "sub": "Housing starts again here"
+    },
+    {
+      "id": "taillight",
+      "name": "Tail light"
+    },
+    {
+      "id": "tapeL",
+      "name": "Bar tape"
+    },
+    {
+      "id": "tapeR",
+      "name": "Bar tape"
+    },
+    {
+      "id": "topcap",
+      "name": "Top cap"
+    },
+    {
+      "id": "wf_acorn",
+      "name": "Skewer nut"
+    },
+    {
+      "id": "wf_qr",
+      "name": "Quick-release skewer"
+    },
+    {
+      "id": "wf_rim",
+      "name": "Wheel: rim, spokes and hub"
+    },
+    {
+      "id": "wf_tube",
+      "name": "Inner tube",
+      "slot": "tubes"
+    },
+    {
+      "id": "wf_tyre",
+      "name": "Front tyre",
+      "slot": "tyres"
+    },
+    {
+      "id": "wf_valve_cap",
+      "name": "Valve cap"
+    },
+    {
+      "id": "wf_valve_lockring",
+      "name": "Valve ring"
+    },
+    {
+      "id": "wr_acorn",
+      "name": "Skewer nut"
+    },
+    {
+      "id": "wr_qr",
+      "name": "Quick-release skewer"
+    },
+    {
+      "id": "wr_rim",
+      "name": "Wheel: rim, spokes and hub"
+    },
+    {
+      "id": "wr_tube",
+      "name": "Inner tube",
+      "slot": "tubes"
+    },
+    {
+      "id": "wr_tyre",
+      "name": "Rear tyre",
+      "slot": "tyres"
+    },
+    {
+      "id": "wr_valve_cap",
+      "name": "Valve cap"
+    },
+    {
+      "id": "wr_valve_lockring",
+      "name": "Valve ring"
+    }
+  ],
+  "groups": [
+    "Wheels",
+    "Chain and gears",
+    "Cranks",
+    "Cables",
+    "Brakes",
+    "Shifters",
+    "Handlebar",
+    "Saddle",
+    "Fork",
+    "Accessories"
+  ],
+  "groupIcons": {
+    "Wheels": "wheel",
+    "Chain and gears": "links",
+    "Cranks": "crankarm",
+    "Cables": "hose",
+    "Brakes": "caliper",
+    "Shifters": "shifter",
+    "Handlebar": "bars",
+    "Saddle": "seat",
+    "Fork": "legs",
+    "Accessories": "accessory"
+  },
+  "jobs": [
+    {
+      "id": "release_f",
+      "group": "Wheels",
+      "name": "Open the front brake",
+      "how": "Flip the small quick-release lever on the caliper. The arms spread so the tyre fits past the pads.",
+      "needs": [],
+      "guide": {
+        "title": "Wheel removal and installation",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/wheel-removal-and-installation"
+      },
+      "words": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "wheel_f",
+      "group": "Wheels",
+      "name": "Take the front wheel out",
+      "how": "Open the quick release, give the nut a few turns to clear the fork tips, and drop the wheel out.",
+      "needs": [
+        "release_f"
+      ],
+      "guide": {
+        "title": "Wheel removal and installation",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/wheel-removal-and-installation"
+      }
+    },
+    {
+      "id": "skewer_f",
+      "group": "Wheels",
+      "name": "Front quick-release skewer",
+      "how": "Spin the nut off one end and slide the rod out of the hollow axle.",
+      "needs": [
+        "wheel_f"
+      ],
+      "guide": {
+        "title": "Wheel removal and installation",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/wheel-removal-and-installation"
+      }
+    },
+    {
+      "id": "tyre_f",
+      "group": "Wheels",
+      "name": "Front tyre and tube",
+      "how": "Unscrew the valve cap and ring and let the air out. Lift one side of the tyre over the rim with levers, then pull the tube.",
+      "needs": [
+        "wheel_f"
+      ],
+      "guide": {
+        "title": "Tire and tube removal",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/tire-and-tube-removal-and-installation"
+      }
+    },
+    {
+      "id": "slack",
+      "group": "Chain and gears",
+      "name": "Slacken the derailleur",
+      "how": "Push the lower cage forward against its spring. The bottom run of chain goes loose, so it can be opened safely.",
+      "needs": [],
+      "guide": {
+        "title": "Chain replacement, derailleur bikes",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/chain-replacement-derailleur-bikes"
+      },
+      "words": [
+        "Slacken",
+        "Tension"
+      ]
+    },
+    {
+      "id": "chain_open",
+      "group": "Chain and gears",
+      "name": "Open the chain",
+      "how": "Open the quick link with pliers. No quick link? Push one pin out with a chain tool.",
+      "needs": [
+        "slack"
+      ],
+      "guide": {
+        "title": "Chain replacement, derailleur bikes",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/chain-replacement-derailleur-bikes"
+      },
+      "words": [
+        "Open",
+        "Join"
+      ]
+    },
+    {
+      "id": "chain_out",
+      "group": "Chain and gears",
+      "name": "Pull the chain out",
+      "how": "Pull it out by the lower end. The crank, cassette and both pulleys turn backwards with it until the end lets go.",
+      "needs": [
+        "chain_open"
+      ],
+      "guide": {
+        "title": "Chain replacement, derailleur bikes",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/chain-replacement-derailleur-bikes"
+      }
+    },
+    {
+      "id": "rd_off",
+      "group": "Chain and gears",
+      "name": "Take the derailleur off",
+      "how": "One hex bolt into the hanger.",
+      "needs": [
+        "chain_out",
+        "cable_s"
+      ],
+      "guide": {
+        "title": "Rear derailleur removal",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/rear-derailleur-removal-and-installation"
+      }
+    },
+    {
+      "id": "rd_apart",
+      "group": "Chain and gears",
+      "name": "Split the derailleur cage",
+      "how": "Two small bolts hold the cage plates and pulleys. The guide and tension pulleys are different, so keep them apart.",
+      "needs": [
+        "rd_off"
+      ],
+      "guide": {
+        "title": "Rear derailleur overhaul",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/rear-derailleur-overhaul"
+      },
+      "words": [
+        "Split",
+        "Join"
+      ]
+    },
+    {
+      "id": "release_r",
+      "group": "Wheels",
+      "name": "Open the rear brake",
+      "how": "Flip the small quick-release lever on the caliper. The arms spread so the tyre fits past the pads.",
+      "needs": [],
+      "guide": {
+        "title": "Wheel removal and installation",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/wheel-removal-and-installation"
+      },
+      "words": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "wheel_r",
+      "group": "Wheels",
+      "name": "Take the rear wheel out",
+      "how": "Open the quick release and drop the wheel out of the frame, cassette first.",
+      "needs": [
+        "release_r",
+        "chain_out"
+      ],
+      "guide": {
+        "title": "Wheel removal and installation",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/wheel-removal-and-installation"
+      }
+    },
+    {
+      "id": "skewer_r",
+      "group": "Wheels",
+      "name": "Rear quick-release skewer",
+      "how": "Spin the nut off one end and slide the rod out of the hollow axle.",
+      "needs": [
+        "wheel_r"
+      ],
+      "guide": {
+        "title": "Wheel removal and installation",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/wheel-removal-and-installation"
+      }
+    },
+    {
+      "id": "tyre_r",
+      "group": "Wheels",
+      "name": "Rear tyre and tube",
+      "how": "Unscrew the valve cap and ring and let the air out. Lift one side of the tyre over the rim with levers, then pull the tube.",
+      "needs": [
+        "wheel_r"
+      ],
+      "guide": {
+        "title": "Tire and tube removal",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/tire-and-tube-removal-and-installation"
+      }
+    },
+    {
+      "id": "cassette",
+      "group": "Chain and gears",
+      "name": "Pull the cassette",
+      "how": "Hold the cogs with a chain whip and undo the lockring with the splined tool. The cogs then slide off the freehub.",
+      "needs": [
+        "wheel_r",
+        "skewer_r"
+      ],
+      "guide": {
+        "title": "Cassette removal",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/cassette-removal-and-installation"
+      }
+    },
+    {
+      "id": "pedal_r",
+      "group": "Cranks",
+      "name": "Right pedal",
+      "how": "Normal thread: turn it anticlockwise.",
+      "needs": [],
+      "guide": {
+        "title": "Pedal removal",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/pedal-installation-and-removal"
+      }
+    },
+    {
+      "id": "pedal_l",
+      "group": "Cranks",
+      "name": "Left pedal",
+      "how": "Left-hand thread: turn it clockwise to undo.",
+      "needs": [],
+      "guide": {
+        "title": "Pedal removal",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/pedal-installation-and-removal"
+      }
+    },
+    {
+      "id": "crank_l",
+      "group": "Cranks",
+      "name": "Left crank arm",
+      "how": "Loosen both pinch bolts, unscrew the plastic preload cap, then slide the arm off the axle.",
+      "needs": [],
+      "guide": {
+        "title": "Two-piece crank removal",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/crank-removal-and-installation-two-piece-compression-slotted"
+      }
+    },
+    {
+      "id": "crank_r",
+      "group": "Cranks",
+      "name": "Right crank and axle",
+      "how": "The axle is fixed to the right arm. Tap it through from the left and pull it out.",
+      "needs": [
+        "crank_l",
+        "chain_out"
+      ],
+      "guide": {
+        "title": "Two-piece crank removal",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/crank-removal-and-installation-two-piece-compression-slotted"
+      }
+    },
+    {
+      "id": "ring",
+      "group": "Cranks",
+      "name": "Chainring",
+      "how": "Four bolts on a 104 mm bolt circle. Undo them a little at a time, in a cross pattern.",
+      "needs": [
+        "crank_r"
+      ],
+      "guide": null
+    },
+    {
+      "id": "cups",
+      "group": "Cranks",
+      "name": "Bottom bracket cups",
+      "how": "The drive-side cup has a left-hand thread: turn it clockwise. The other side is normal.",
+      "needs": [
+        "crank_r"
+      ],
+      "guide": {
+        "title": "Threaded bottom bracket",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/bottom-bracket-removal-installation-threaded"
+      }
+    },
+    {
+      "id": "cable_f",
+      "group": "Cables",
+      "name": "Draw out the front brake cable",
+      "how": "Cut the end cap off and loosen the pinch bolt. Then squeeze the lever and push the cable out, head first.",
+      "needs": [],
+      "guide": {
+        "title": "Brake housing and cable, drop bars",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/brake-housing-cable-installation-drop-bars"
+      },
+      "words": [
+        "Draw out",
+        "Thread in"
+      ]
+    },
+    {
+      "id": "cable_r",
+      "group": "Cables",
+      "name": "Draw out the rear brake cable",
+      "how": "Cut the end cap off and loosen the pinch bolt. Then squeeze the lever and push the cable out, head first.",
+      "needs": [],
+      "guide": {
+        "title": "Brake housing and cable, drop bars",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/brake-housing-cable-installation-drop-bars"
+      },
+      "words": [
+        "Draw out",
+        "Thread in"
+      ]
+    },
+    {
+      "id": "cable_s",
+      "group": "Cables",
+      "name": "Draw out the shift cable",
+      "how": "Shift to the smallest cog. Cut the end cap off, loosen the pinch bolt on the derailleur, then push the cable out of the shifter, head first.",
+      "needs": [],
+      "guide": {
+        "title": "Shift cable replacement, drop bars",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/shift-cable-replacement-drop-bars"
+      },
+      "words": [
+        "Draw out",
+        "Thread in"
+      ]
+    },
+    {
+      "id": "housing_f",
+      "group": "Cables",
+      "name": "Front brake housing",
+      "how": "It is taped to the bar, so the bar tape comes off first. Check both ends for bent ferrules.",
+      "needs": [
+        "cable_f",
+        "tape_R"
+      ],
+      "guide": {
+        "title": "Sizing and installing cable housing",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/cutting-and-sizing-cable-housing"
+      }
+    },
+    {
+      "id": "housing_r",
+      "group": "Cables",
+      "name": "Rear brake housing, two pieces",
+      "how": "Pull each piece out of its housing stop. Keep them as templates for cutting the new ones.",
+      "needs": [
+        "cable_r",
+        "tape_L"
+      ],
+      "guide": {
+        "title": "Sizing and installing cable housing",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/cutting-and-sizing-cable-housing"
+      }
+    },
+    {
+      "id": "housing_s",
+      "group": "Cables",
+      "name": "Shift housing, two pieces",
+      "how": "Pull each piece out of its housing stop. The rear loop wears first.",
+      "needs": [
+        "cable_s"
+      ],
+      "guide": {
+        "title": "Sizing and installing cable housing",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/cutting-and-sizing-cable-housing"
+      }
+    },
+    {
+      "id": "inside_b",
+      "group": "Cables",
+      "name": "Look inside brake housing",
+      "how": "Black jacket, then steel wire wound like a spring, then a plastic liner. It is strong under brake load but squashes a little, so it is wrong for gears.",
+      "needs": [
+        "housing_r"
+      ],
+      "guide": {
+        "title": "Sizing and installing cable housing",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/cutting-and-sizing-cable-housing"
+      },
+      "words": [
+        "Look",
+        "Close"
+      ]
+    },
+    {
+      "id": "inside_s",
+      "group": "Cables",
+      "name": "Look inside shift housing",
+      "how": "The steel wires run lengthwise, so it hardly shortens and the gears stay in tune. Brake load can burst it, so never use it for a brake.",
+      "needs": [
+        "housing_s"
+      ],
+      "guide": {
+        "title": "Sizing and installing cable housing",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/cutting-and-sizing-cable-housing"
+      },
+      "words": [
+        "Look",
+        "Close"
+      ]
+    },
+    {
+      "id": "pads_f",
+      "group": "Brakes",
+      "name": "Front brake pads",
+      "how": "One hex bolt per shoe. Note the washer order: it sets the pad angle.",
+      "needs": [
+        "wheel_f"
+      ],
+      "guide": {
+        "title": "Brake pad replacement, rim brakes",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/brake-pad-replacement-rim-brakes"
+      }
+    },
+    {
+      "id": "caliper_f",
+      "group": "Brakes",
+      "name": "Take the front caliper off",
+      "how": "One recessed nut behind the frame holds the caliper on its centre bolt.",
+      "needs": [
+        "cable_f",
+        "wheel_f"
+      ],
+      "guide": {
+        "title": "Dual pivot brake service",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/dual-pivot-brake-service"
+      }
+    },
+    {
+      "id": "apart_f",
+      "group": "Brakes",
+      "name": "Split the front caliper",
+      "how": "Undo the outer pivot and the two arms separate. The return spring sits behind them.",
+      "needs": [
+        "caliper_f"
+      ],
+      "guide": {
+        "title": "Dual pivot brake service",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/dual-pivot-brake-service"
+      },
+      "words": [
+        "Split",
+        "Join"
+      ]
+    },
+    {
+      "id": "pads_r",
+      "group": "Brakes",
+      "name": "Rear brake pads",
+      "how": "One hex bolt per shoe. Note the washer order: it sets the pad angle.",
+      "needs": [
+        "wheel_r"
+      ],
+      "guide": {
+        "title": "Brake pad replacement, rim brakes",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/brake-pad-replacement-rim-brakes"
+      }
+    },
+    {
+      "id": "caliper_r",
+      "group": "Brakes",
+      "name": "Take the rear caliper off",
+      "how": "One recessed nut behind the frame holds the caliper on its centre bolt.",
+      "needs": [
+        "cable_r",
+        "wheel_r"
+      ],
+      "guide": {
+        "title": "Dual pivot brake service",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/dual-pivot-brake-service"
+      }
+    },
+    {
+      "id": "apart_r",
+      "group": "Brakes",
+      "name": "Split the rear caliper",
+      "how": "Undo the outer pivot and the two arms separate. The return spring sits behind them.",
+      "needs": [
+        "caliper_r"
+      ],
+      "guide": {
+        "title": "Dual pivot brake service",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/dual-pivot-brake-service"
+      },
+      "words": [
+        "Split",
+        "Join"
+      ]
+    },
+    {
+      "id": "phone",
+      "group": "Handlebar",
+      "name": "Phone mount",
+      "how": "Loosen the clamp and lift it off the bar.",
+      "needs": [],
+      "guide": null
+    },
+    {
+      "id": "headlight",
+      "group": "Handlebar",
+      "name": "Headlight",
+      "how": "It is held by a clamp and zip ties.",
+      "needs": [],
+      "guide": null
+    },
+    {
+      "id": "tape_R",
+      "group": "Handlebar",
+      "name": "Unwind the right bar tape",
+      "how": "Pull the end plug, peel the finishing tape by the stem, then unwind towards the bar end. Old tape rarely goes back on neatly.",
+      "needs": [],
+      "guide": {
+        "title": "Handlebar tape, drop bars",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/handlebar-tape-installation-drop-bars"
+      },
+      "words": [
+        "Unwind",
+        "Wrap"
+      ]
+    },
+    {
+      "id": "tape_L",
+      "group": "Handlebar",
+      "name": "Unwind the left bar tape",
+      "how": "Pull the end plug, peel the finishing tape by the stem, then unwind towards the bar end. Old tape rarely goes back on neatly.",
+      "needs": [],
+      "guide": {
+        "title": "Handlebar tape, drop bars",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/handlebar-tape-installation-drop-bars"
+      },
+      "words": [
+        "Unwind",
+        "Wrap"
+      ]
+    },
+    {
+      "id": "lever_R",
+      "group": "Shifters",
+      "name": "Right microNEW shifter (R7)",
+      "how": "The clamp bolt hides under the rubber hood, so peel the hood forward to find it. Loosen it a few turns and slide the whole lever off the bar.",
+      "needs": [
+        "tape_R",
+        "housing_f",
+        "housing_s"
+      ],
+      "guide": {
+        "title": "Mounting drop bar levers",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/brake-lever-mounting-positioning-drop-bars"
+      }
+    },
+    {
+      "id": "lever_L",
+      "group": "Shifters",
+      "name": "Left microNEW shifter (L3)",
+      "how": "The clamp bolt hides under the rubber hood, so peel the hood forward to find it. Loosen it a few turns and slide the whole lever off the bar.",
+      "needs": [
+        "tape_L",
+        "housing_r"
+      ],
+      "guide": {
+        "title": "Mounting drop bar levers",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/brake-lever-mounting-positioning-drop-bars"
+      }
+    },
+    {
+      "id": "strip_R",
+      "group": "Shifters",
+      "name": "Split the right shifter",
+      "how": "The hood slides off, the clamp band lifts out, and the lever hangs on one pivot pin. Leave the ratchet inside closed: its springs are hard to refit.",
+      "needs": [
+        "lever_R"
+      ],
+      "guide": {
+        "title": "Shift levers",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/shift-levers-shifters"
+      },
+      "words": [
+        "Split",
+        "Join"
+      ]
+    },
+    {
+      "id": "strip_L",
+      "group": "Shifters",
+      "name": "Split the left shifter",
+      "how": "The hood slides off, the clamp band lifts out, and the lever hangs on one pivot pin. Leave the ratchet inside closed: its springs are hard to refit.",
+      "needs": [
+        "lever_L"
+      ],
+      "guide": {
+        "title": "Shift levers",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/shift-levers-shifters"
+      },
+      "words": [
+        "Split",
+        "Join"
+      ]
+    },
+    {
+      "id": "bar",
+      "group": "Handlebar",
+      "name": "Handlebar",
+      "how": "Four faceplate bolts. Hold the bar as the last one comes out.",
+      "needs": [
+        "housing_f",
+        "housing_r",
+        "housing_s"
+      ],
+      "guide": {
+        "title": "Drop handlebar removal",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/handlebar-removal-installation-drop-bars"
+      }
+    },
+    {
+      "id": "stem",
+      "group": "Handlebar",
+      "name": "Stem",
+      "how": "Undo the top cap, then the two side bolts. The fork is loose from here on, so hold it.",
+      "needs": [
+        "bar"
+      ],
+      "guide": {
+        "title": "Threadless stem removal",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/stem-removal-installation-threadless"
+      }
+    },
+    {
+      "id": "clipguard",
+      "group": "Accessories",
+      "name": "Front mudguard",
+      "how": "It unclips from behind the fork crown.",
+      "needs": [],
+      "guide": null
+    },
+    {
+      "id": "fork",
+      "group": "Fork",
+      "name": "Fork and headset",
+      "how": "With the stem off, the fork slides out below. Keep the bearings and spacers in order.",
+      "needs": [
+        "wheel_f",
+        "caliper_f",
+        "stem",
+        "clipguard"
+      ],
+      "guide": {
+        "title": "Threadless headset service",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/threadless-headset-service"
+      }
+    },
+    {
+      "id": "taillight",
+      "group": "Accessories",
+      "name": "Tail light",
+      "how": "Stretch the rubber strap off its hook.",
+      "needs": [],
+      "guide": null
+    },
+    {
+      "id": "saddle",
+      "group": "Saddle",
+      "name": "Saddle",
+      "how": "One bolt from below is assumed to clamp the rails (not confirmed). Note where the clamp sits on the printed scale first.",
+      "needs": [],
+      "guide": {
+        "title": "Saddle removal",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/how-to-remove-and-install-a-bike-saddle"
+      }
+    },
+    {
+      "id": "post",
+      "group": "Saddle",
+      "name": "Seatpost",
+      "how": "Mark the height with tape first, then loosen the collar bolt and twist the post out.",
+      "needs": [],
+      "guide": {
+        "title": "Seatpost removal",
+        "url": "https://www.parktool.com/en-us/blog/repair-help/how-to-remove-and-install-a-seatpost"
+      }
+    },
+    {
+      "id": "lock_out",
+      "group": "Accessories",
+      "name": "Folding lock",
+      "how": "Pull the rubber strap off its stud and slide the lock up and out.",
+      "needs": [],
+      "guide": null,
+      "words": [
+        "Slide out",
+        "Slide in"
+      ]
+    },
+    {
+      "id": "lock",
+      "group": "Accessories",
+      "name": "Lock holder",
+      "how": "Two screws at the back of the holder go into the threads on the seat tube. With the lock out you can see them.",
+      "needs": [
+        "lock_out"
+      ],
+      "guide": null
+    },
+    {
+      "id": "cage",
+      "group": "Accessories",
+      "name": "Bottle cage",
+      "how": "Two screws, sunk into the plastic spine, go into the threads on the down tube.",
+      "needs": [],
+      "guide": null
+    }
+  ],
+  "cables": {
+    "runs": [
+      {
+        "id": "F",
+        "name": "Front brake cable",
+        "type": "Full housing: one piece, lever to caliper",
+        "guides": [
+          {
+            "title": "Brake housing and cable, drop bars",
+            "url": "https://www.parktool.com/en-us/blog/repair-help/brake-housing-cable-installation-drop-bars"
+          },
+          {
+            "title": "Dual pivot brake service",
+            "url": "https://www.parktool.com/en-us/blog/repair-help/dual-pivot-brake-service"
+          }
+        ],
+        "items": [
+          {
+            "piece": "leverR_body",
+            "name": "Cable anchor",
+            "note": "In the right lever. Holds the cable head."
+          },
+          {
+            "piece": "cableF_cable",
+            "name": "Brake cable",
+            "note": "Mushroom-shaped head, for drop bar levers"
+          },
+          {
+            "piece": "cableF_ferrule1",
+            "name": "Ferrule",
+            "note": "Also called a housing end cap. Seats the housing square in its stop."
+          },
+          {
+            "piece": "cableF_housing1",
+            "name": "Brake housing",
+            "note": "5 mm, wound like a spring. Runs under the bar tape."
+          },
+          {
+            "piece": "cableF_ferrule2",
+            "name": "Ferrule",
+            "note": "Also called a housing end cap. Seats the housing square in its stop."
+          },
+          {
+            "piece": "bf_adj",
+            "name": "Barrel adjuster",
+            "note": "Turn anticlockwise to bring the pads closer to the rim"
+          },
+          {
+            "piece": "bf_pinch",
+            "name": "Pinch bolt",
+            "note": "Clamps the cable to the caliper arm. Typically 5 Nm."
+          },
+          {
+            "piece": "cableF_cap",
+            "name": "Cable end cap",
+            "note": "Crimped on. Stops the strands fraying."
+          }
+        ]
+      },
+      {
+        "id": "R",
+        "name": "Rear brake cable",
+        "type": "Segmented housing: bare cable under the top tube",
+        "guides": [
+          {
+            "title": "Brake housing and cable, drop bars",
+            "url": "https://www.parktool.com/en-us/blog/repair-help/brake-housing-cable-installation-drop-bars"
+          },
+          {
+            "title": "Sizing and installing cable housing",
+            "url": "https://www.parktool.com/en-us/blog/repair-help/cutting-and-sizing-cable-housing"
+          }
+        ],
+        "items": [
+          {
+            "piece": "leverL_body",
+            "name": "Cable anchor",
+            "note": "In the left lever. Holds the cable head."
+          },
+          {
+            "piece": "cableR_cable",
+            "name": "Brake cable",
+            "note": "Mushroom-shaped head, for drop bar levers"
+          },
+          {
+            "piece": "cableR_ferrule1",
+            "name": "Ferrule",
+            "note": "Also called a housing end cap. Seats the housing square in its stop."
+          },
+          {
+            "piece": "cableR_housing1",
+            "name": "Brake housing, front",
+            "note": "5 mm wound. Under the tape, then left of the head tube."
+          },
+          {
+            "piece": "cableR_sleeve",
+            "name": "Rubber sleeve",
+            "note": "Keeps the housing from rubbing the head tube"
+          },
+          {
+            "piece": "cableR_ferrule2",
+            "name": "Ferrule",
+            "note": "Also called a housing end cap. Seats the housing square in its stop."
+          },
+          {
+            "piece": "stop_ttfront",
+            "name": "Housing stop, front",
+            "note": "Welded under the top tube. Housing ends, bare cable starts."
+          },
+          {
+            "piece": "stop_ttrear",
+            "name": "Housing stop, rear",
+            "note": "Housing starts again here"
+          },
+          {
+            "piece": "cableR_ferrule3",
+            "name": "Ferrule",
+            "note": "Also called a housing end cap. Seats the housing square in its stop."
+          },
+          {
+            "piece": "cableR_housing2",
+            "name": "Brake housing, rear",
+            "note": "Short loop past the seat tube"
+          },
+          {
+            "piece": "cableR_ferrule4",
+            "name": "Ferrule",
+            "note": "Also called a housing end cap. Seats the housing square in its stop."
+          },
+          {
+            "piece": "br_adj",
+            "name": "Barrel adjuster",
+            "note": "Turn anticlockwise to bring the pads closer to the rim"
+          },
+          {
+            "piece": "br_pinch",
+            "name": "Pinch bolt",
+            "note": "Clamps the cable to the caliper arm. Typically 5 Nm."
+          },
+          {
+            "piece": "cableR_cap",
+            "name": "Cable end cap",
+            "note": "Crimped on. Stops the strands fraying."
+          }
+        ]
+      },
+      {
+        "id": "S",
+        "name": "Rear shift cable",
+        "type": "Segmented housing: bare cable under the down tube and chainstay",
+        "guides": [
+          {
+            "title": "Shift cable replacement, drop bars",
+            "url": "https://www.parktool.com/en-us/blog/repair-help/shift-cable-replacement-drop-bars"
+          },
+          {
+            "title": "Sizing and installing cable housing",
+            "url": "https://www.parktool.com/en-us/blog/repair-help/cutting-and-sizing-cable-housing"
+          },
+          {
+            "title": "Rear derailleur adjustment",
+            "url": "https://www.parktool.com/en-us/blog/repair-help/rear-derailleur-adjustment"
+          }
+        ],
+        "items": [
+          {
+            "piece": "leverR_body",
+            "name": "Cable anchor",
+            "note": "In the ratchet of the R7 shifter. Holds the cable head."
+          },
+          {
+            "piece": "cableS_cable",
+            "name": "Shift cable",
+            "note": "Thinner than a brake cable, with a small round head"
+          },
+          {
+            "piece": "cableS_ferrule1",
+            "name": "Ferrule",
+            "note": "Also called a housing end cap. Seats the housing square in its stop."
+          },
+          {
+            "piece": "cableS_housing1",
+            "name": "Shift housing, front",
+            "note": "4 mm compressionless. Never use it for a brake."
+          },
+          {
+            "piece": "cableS_sleeve",
+            "name": "Rubber sleeve",
+            "note": "Keeps the housing from rubbing the head tube"
+          },
+          {
+            "piece": "cableS_ferrule2",
+            "name": "Ferrule",
+            "note": "Also called a housing end cap. Seats the housing square in its stop."
+          },
+          {
+            "piece": "stop_dtright",
+            "name": "Housing stop, down tube",
+            "note": "The left one beside it is for a front derailleur, so it’s empty"
+          },
+          {
+            "piece": "stop_bbguide",
+            "name": "Bottom bracket cable guide",
+            "note": "Turns the bare cable under the frame. Position assumed."
+          },
+          {
+            "piece": "stop_chainstay",
+            "name": "Housing stop, chainstay",
+            "note": "Housing starts again here"
+          },
+          {
+            "piece": "cableS_ferrule3",
+            "name": "Ferrule",
+            "note": "Also called a housing end cap. Seats the housing square in its stop."
+          },
+          {
+            "piece": "cableS_housing2",
+            "name": "Shift housing, rear loop",
+            "note": "Must enter the derailleur straight"
+          },
+          {
+            "piece": "cableS_ferrule4",
+            "name": "Ferrule",
+            "note": "Also called a housing end cap. Seats the housing square in its stop."
+          },
+          {
+            "piece": "rd_adj",
+            "name": "Barrel adjuster",
+            "note": "Fine-tunes the gear indexing"
+          },
+          {
+            "piece": "rd_pinch",
+            "name": "Pinch bolt",
+            "note": "Clamps the cable to the derailleur. Typically about 5 Nm."
+          },
+          {
+            "piece": "cableS_cap",
+            "name": "Cable end cap",
+            "note": "Crimped on. Stops the strands fraying."
+          }
+        ]
+      }
+    ],
+    "upgrade": {
+      "id": "cables",
+      "name": "Cables and housing",
+      "match": "^(?:cable|cable[FRS]_(?:cable|housing\\d+|sleeve)|stop_(?:ttfront|ttrear|dtright|bbguide|chainstay))$",
+      "now": "Cable brakes and indexed rear shifting",
+      "must": [
+        "Brake wire: road mushroom head",
+        "Brake-rated housing for brakes",
+        "Shift wire: match shifter head",
+        "Indexed shift housing for gears"
+      ],
+      "options": [
+        {
+          "name": "Road brake wire and housing set",
+          "q": "road brake stainless inner cables lined wound brake housing set",
+          "why": "New wires and sound housing can help the spongy brakes feel firmer.",
+          "lvl": "check",
+          "check": "Match cable heads, housing ends and lengths; leave room to turn the bars fully.",
+          "src": "https://www.parktool.com/en-us/blog/repair-help/brake-housing-cable-installation-drop-bars"
+        },
+        {
+          "name": "Brake-rated low-flex housing",
+          "q": "road brake rated reinforced compressionless brake cable housing kit",
+          "why": "Reinforced brake housing flexes less and can give a firmer lever feel.",
+          "lvl": "check",
+          "check": "It must be rated for brakes; confirm the end fittings fit the levers and stops.",
+          "src": "https://www.parktool.com/en-us/blog/repair-help/brake-housing-cable-installation-drop-bars"
+        },
+        {
+          "name": "Shift wire and housing set",
+          "q": "Shimano compatible stainless shift inner wire 4 mm indexed gear housing set",
+          "why": "Fresh shift wires and housing can reduce drag and missed shifts.",
+          "lvl": "check",
+          "check": "Match the microNEW cable head, housing ends and rear loop length.",
+          "src": "https://www.parktool.com/en-us/blog/repair-help/shift-cable-replacement-drop-bars"
+        }
+      ],
+      "avoid": "Never put ordinary shift housing on a brake, even if its ends seem to fit."
+    }
+  },
+  "mounts": [
+    {
+      "id": "bar-clamp",
+      "area": "Cockpit",
+      "name": "Handlebar clamp",
+      "spec": "31.8 mm · Triban 100mm stem",
+      "state": "ok",
+      "sure": "seen",
+      "fits": "Out-front computer mounts, bar clamps, lights, bells",
+      "check": "31.8 mm is stamped on the Triban stem faceplate."
+    },
+    {
+      "id": "steerer-top-cap",
+      "area": "Cockpit",
+      "name": "Steerer top cap",
+      "spec": "1-1/8\" threadless · M6",
+      "state": "ok",
+      "sure": "seen",
+      "fits": "Top-cap Garmin / Wahoo / GUB adapters",
+      "check": "Visible on top of the steerer."
+    },
+    {
+      "id": "bar-space",
+      "area": "Cockpit",
+      "name": "Free bar space",
+      "spec": "Occupied: FUXON light + GUB + right bracket",
+      "state": "unknown",
+      "sure": "seen",
+      "fits": "Lights, bell, computer mount beside stem",
+      "check": "Tight with the zip-tied light and right bracket; tidy mounts free space."
+    },
+    {
+      "id": "rear-dropout-eyelets",
+      "area": "Frame",
+      "name": "Rear dropout eyelets",
+      "spec": "2× M5×0.8",
+      "state": "ok",
+      "sure": "seen",
+      "fits": "Rear rack lower struts, full mudguard stays",
+      "check": "Visible at the rear dropouts."
+    },
+    {
+      "id": "seatstay-eyelets",
+      "area": "Frame",
+      "name": "Seatstay eyelets",
+      "spec": "2× M5 outer bosses",
+      "state": "ok",
+      "sure": "seen",
+      "fits": "Rear rack upper arms, mudguards",
+      "check": "Visible on both outer seatstays."
+    },
+    {
+      "id": "brake-bridge",
+      "area": "Frame",
+      "name": "Brake bridge hole",
+      "spec": "1× M6 recessed",
+      "state": "ok",
+      "sure": "seen",
+      "fits": "Rear caliper, mudguard L-bracket",
+      "check": "Holds the black rear caliper."
+    },
+    {
+      "id": "chainstay-bridge",
+      "area": "Frame",
+      "name": "Chainstay bridge",
+      "spec": "Present behind BB",
+      "state": "ok",
+      "sure": "seen",
+      "fits": "Rear mudguard lower bolt",
+      "check": "Visible behind the bottom bracket shell."
+    },
+    {
+      "id": "front-dropout-eyelets",
+      "area": "Frame",
+      "name": "Fork dropout eyelets",
+      "spec": "2× M5",
+      "state": "ok",
+      "sure": "seen",
+      "fits": "Front mudguard, low-rider front racks",
+      "check": "Visible at the fork tips."
+    },
+    {
+      "id": "mid-fork-bosses",
+      "area": "Frame",
+      "name": "Mid-fork bosses",
+      "spec": "2× M5 eyelets on the middle of the fork blades",
+      "state": "ok",
+      "sure": "seen",
+      "fits": "Low-rider front racks, side pannier carriers, cargo cages",
+      "check": "Visible on both steel fork blades."
+    },
+    {
+      "id": "bottle-bosses",
+      "area": "Frame",
+      "name": "Bottle bosses",
+      "spec": "2 sets × M5 (DT: cage · ST: ABUS Bordo)",
+      "state": "ok",
+      "sure": "seen",
+      "fits": "Bottle cages, folding lock holster, mini pumps",
+      "check": "Both sets occupied: down tube and seat tube."
+    },
+    {
+      "id": "seatpost",
+      "area": "Seat",
+      "name": "Seatpost OD",
+      "spec": "27.2 mm matte black alloy (not measured)",
+      "state": "ok",
+      "sure": "listed",
+      "fits": "Clip-on mudguards, rear LED light (fitted), seatpost racks",
+      "check": "Listed as 27.2 mm; read or measure the post diameter to confirm."
+    },
+    {
+      "id": "saddle-rails",
+      "area": "Seat",
+      "name": "Saddle rails",
+      "spec": "7 mm round steel (FISCHER R.E.Med saddle)",
+      "state": "ok",
+      "sure": "seen",
+      "fits": "Saddle bags, rail-mount lights",
+      "check": "Visible under the FISCHER saddle."
+    },
+    {
+      "id": "axle",
+      "area": "Wheels",
+      "name": "Hub axles",
+      "spec": "QR · 5×100 F / rear width: measure first",
+      "state": "ok",
+      "sure": "seen",
+      "fits": "QR axle rack adapters; thru-axle won’t fit",
+      "check": "Quick-release on both wheels."
+    },
+    {
+      "id": "disc-mounts",
+      "area": "Wheels",
+      "name": "Disc mounts",
+      "spec": "none (dual-pivot rim brakes fitted)",
+      "state": "none",
+      "sure": "seen",
+      "fits": "Nothing — rim calipers only",
+      "check": "No disc tabs on frame or fork"
+    }
+  ],
+  "colours": {
+    "zones": [
+      {
+        "id": "frame",
+        "name": "Frame",
+        "mats": {
+          "frame_silver": 1
+        },
+        "sw": [
+          "#c6c9cc",
+          "#1d2023",
+          "#7d1f22",
+          "#1f3f63",
+          "#2f4a3a",
+          "#c9a227",
+          "#d8d2c2"
+        ]
+      },
+      {
+        "id": "fork",
+        "name": "Fork",
+        "mats": {
+          "black_gloss": 1
+        },
+        "shared": true,
+        "sw": [
+          "#1c1c1d",
+          "#c6c9cc",
+          "#7d1f22",
+          "#1f3f63",
+          "#2f4a3a"
+        ]
+      },
+      {
+        "id": "tyre",
+        "name": "Tyres",
+        "mats": {
+          "tyre_cream_tan": 1,
+          "tyre_tread_tan": 1.33
+        },
+        "sw": [
+          "#ad956b",
+          "#1b1b1c",
+          "#e6dcc3",
+          "#7a4a2a",
+          "#8c8f92"
+        ]
+      },
+      {
+        "id": "rim",
+        "name": "Rims",
+        "mats": {
+          "rim_black": 1
+        },
+        "sw": [
+          "#2a2b2f",
+          "#c6c9cc",
+          "#a8842c",
+          "#7d1f22"
+        ]
+      },
+      {
+        "id": "tape",
+        "name": "Bar tape",
+        "cloth": true,
+        "mats": {
+          "bar_tape_white": 1
+        },
+        "sw": [
+          "#e2e1dc",
+          "#1b1b1c",
+          "#7a4a2a",
+          "#b0764a",
+          "#7d1f22",
+          "#1f3f63"
+        ]
+      },
+      {
+        "id": "saddle",
+        "name": "Saddle",
+        "mats": {
+          "black_matte": 1
+        },
+        "shared": true,
+        "sw": [
+          "#1f1f21",
+          "#7a4a2a",
+          "#b0764a",
+          "#e2e1dc"
+        ]
+      },
+      {
+        "id": "ring",
+        "name": "Chainring",
+        "mats": {
+          "anod_black": 1
+        },
+        "shared": true,
+        "sw": [
+          "#26272b",
+          "#c6c9cc",
+          "#7d1f22",
+          "#a8842c",
+          "#1f3f63"
+        ]
+      },
+      {
+        "id": "decal",
+        "name": "Decals",
+        "mats": {
+          "decal_black": 1
+        },
+        "sw": [
+          "#171717",
+          "#f2f2ee",
+          "#c6c9cc",
+          "#c9a227",
+          "#b23e12"
+        ]
+      },
+      {
+        "id": "bags",
+        "name": "Panniers",
+        "mats": {
+          "fit_bag": 1
+        },
+        "needs": "fit_panniers",
+        "sw": [
+          "#26282c",
+          "#7d1f22",
+          "#1f3f63",
+          "#2f4a3a",
+          "#c9a227"
+        ]
+      },
+      {
+        "id": "guards",
+        "name": "Mudguards",
+        "mats": {
+          "fit_guard": 1
+        },
+        "needs": "fit_mudguards",
+        "sw": [
+          "#252527",
+          "#c6c9cc",
+          "#7d1f22",
+          "#1f3f63",
+          "#2f4a3a"
+        ]
+      }
+    ],
+    "dots": [
+      "frame",
+      "fork",
+      "tyre",
+      "tape"
+    ],
+    "presets": [
+      {
+        "name": "Today",
+        "colours": {}
+      },
+      {
+        "name": "Stealth",
+        "colours": {
+          "frame": "#1d2023",
+          "tyre": "#1b1b1c",
+          "tape": "#1b1b1c",
+          "decal": "#4a4d52"
+        }
+      },
+      {
+        "name": "Racing green",
+        "colours": {
+          "frame": "#2f4a3a",
+          "tyre": "#ad956b",
+          "tape": "#7a4a2a",
+          "saddle": "#7a4a2a",
+          "decal": "#e6dcc3",
+          "guards": "#2f4a3a"
+        }
+      },
+      {
+        "name": "Navy",
+        "colours": {
+          "frame": "#1f3f63",
+          "fork": "#1f3f63",
+          "tyre": "#e6dcc3",
+          "tape": "#b0764a",
+          "saddle": "#b0764a",
+          "decal": "#f2f2ee",
+          "guards": "#1f3f63"
+        }
+      }
+    ]
+  },
+  "views": [
+    {
+      "name": "Side",
+      "position": [
+        0.08,
+        0.55,
+        3.1
+      ],
+      "target": [
+        0.08,
+        0.5,
+        0
+      ]
+    },
+    {
+      "name": "Three-quarter",
+      "label": "Angle",
+      "start": true,
+      "position": [
+        1.75,
+        1,
+        2.3
+      ],
+      "target": [
+        0.08,
+        0.47,
+        0
+      ]
+    },
+    {
+      "name": "Rear",
+      "position": [
+        -2.1,
+        1.1,
+        1.7
+      ],
+      "target": [
+        -0.1,
+        0.5,
+        0
+      ]
+    },
+    {
+      "name": "Front brake",
+      "position": [
+        0.98,
+        0.83,
+        0.17
+      ],
+      "target": [
+        0.46,
+        0.655,
+        0
+      ]
+    },
+    {
+      "name": "Rear brake",
+      "position": [
+        -0.72,
+        0.93,
+        0.26
+      ],
+      "target": [
+        -0.22,
+        0.64,
+        0
+      ]
+    },
+    {
+      "name": "Cockpit",
+      "position": [
+        0.95,
+        1.2,
+        0.75
+      ],
+      "target": [
+        0.46,
+        0.86,
+        0
+      ]
+    },
+    {
+      "name": "Drivetrain",
+      "position": [
+        -0.05,
+        0.42,
+        1
+      ],
+      "target": [
+        -0.17,
+        0.3,
+        0
+      ]
+    }
+  ],
+  "spares": [
+    {
+      "name": "Square-taper crankset + BB",
+      "sub": "stock take-off",
+      "origin": "Stock",
+      "weight": 980,
+      "price": null,
+      "note": "Original RC100 crankset & BB."
+    },
+    {
+      "name": "Shimano Tourney RD",
+      "sub": "stock take-off",
+      "origin": "JP",
+      "weight": 315,
+      "price": null,
+      "note": "Replaced by Altus RD-M310."
+    },
+    {
+      "name": "Shimano V-brake shoes ×2",
+      "sub": "5.99 € each · mismatched",
+      "origin": "JP",
+      "weight": 120,
+      "price": 11.98,
+      "note": "Threaded V-brake posts — do not fit road calipers."
+    },
+    {
+      "name": "Schwalbe 700c SV tubes ×2",
+      "sub": "consumable spares",
+      "origin": "DE",
+      "weight": 210,
+      "price": null,
+      "note": "Presta valve 28\"/700c."
+    }
+  ],
+  "wish": [
+    {
+      "name": "Garmin / Wahoo Out-Front Mount",
+      "sub": "Cockpit · bar clamp",
+      "price": 19,
+      "note": "Clamps beside stem on 31.8mm section. Stem-cap alternative uses steerer bolt.",
+      "reqs": [
+        {
+          "label": "31.8 mm handlebar clamp",
+          "mount": "bar-clamp"
+        },
+        {
+          "label": "free bar space beside stem",
+          "mount": "bar-space"
+        }
+      ]
+    },
+    {
+      "name": "Rear Side-Frame Pannier Rack",
+      "sub": "Cargo · closes pannier gap",
+      "price": 49,
+      "note": "Try fitting it directly on the Rear Pannier Rails slot in Build.",
+      "reqs": [
+        {
+          "label": "rear side-frame rails fitted",
+          "part": "pannier",
+          "state": "ok"
+        },
+        {
+          "label": "rear dropout eyelets (2× M5)",
+          "mount": "rear-dropout-eyelets"
+        },
+        {
+          "label": "seatstay eyelets (2× M5)",
+          "mount": "seatstay-eyelets"
+        }
+      ]
+    },
+    {
+      "name": "Full Mudguards 700×35 (SKS Bluemels)",
+      "sub": "Frame · eyelet-mounted",
+      "price": 34,
+      "note": "Needs dropout eyelets, bridge mount, and ~8 mm clearance above 37 mm tyres.",
+      "reqs": [
+        {
+          "label": "rear dropout eyelets",
+          "mount": "rear-dropout-eyelets"
+        },
+        {
+          "label": "fork dropout eyelets",
+          "mount": "front-dropout-eyelets"
+        },
+        {
+          "label": "brake bridge mount",
+          "mount": "brake-bridge"
+        },
+        {
+          "label": "gap between tyre and caliper: about 4 mm front, 4.9 mm rear in the 3D model, measure it",
+          "unknown": true
+        }
+      ]
+    },
+    {
+      "name": "Clip-On Seatpost Mudguard",
+      "sub": "Seat · zero eyelets needed",
+      "price": 14,
+      "note": "Clamps straight to 27.2mm post.",
+      "reqs": [
+        {
+          "label": "27.2 mm seatpost",
+          "mount": "seatpost"
+        }
+      ]
+    },
+    {
+      "name": "2× Front Drivetrain Conversion",
+      "sub": "Drivetrain · activates left 3s shifter",
+      "price": 55,
+      "note": "Needs 2× rings, front mech, and a down-tube/BB cable stop.",
+      "reqs": [
+        {
+          "label": "front derailleur cable stop & BB guide",
+          "unknown": true
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "id": "fit_rack",
+      "name": "Rear rack",
+      "sub": "Dropout + seatstay eyelets",
+      "icon": "rack",
+      "add": true
+    },
+    {
+      "id": "fit_panniers",
+      "name": "Rear panniers",
+      "sub": "About 20 L each, needs the rack",
+      "icon": "bag",
+      "add": true,
+      "req": "fit_rack"
+    },
+    {
+      "id": "fit_lowrider",
+      "name": "Front low-rider",
+      "sub": "Mid-fork + fork tip eyelets",
+      "icon": "lowrider",
+      "add": true
+    },
+    {
+      "id": "fit_mudguards",
+      "name": "Full mudguards",
+      "sub": "45 mm wide, eyelet stays",
+      "icon": "fender",
+      "add": true,
+      "not": "clipguard"
+    },
+    {
+      "id": "clipguard",
+      "name": "Clip-on front guard",
+      "sub": "Fitted today",
+      "icon": "clipon",
+      "not": "fit_mudguards"
+    },
+    {
+      "id": "lock",
+      "name": "ABUS Bordo lock and holder",
+      "sub": "Fitted today",
+      "icon": "padlock"
+    },
+    {
+      "id": "cage",
+      "name": "Bottle cage",
+      "sub": "Fitted today",
+      "icon": "bottle"
+    },
+    {
+      "id": "phone",
+      "name": "GUB phone mount",
+      "sub": "Fitted today",
+      "icon": "mobile"
+    },
+    {
+      "id": "headlight",
+      "name": "FUXON headlight",
+      "sub": "Fitted today",
+      "icon": "lamp"
+    },
+    {
+      "id": "taillight",
+      "name": "Tail light",
+      "sub": "Fitted today",
+      "icon": "tail-lamp"
+    }
+  ],
+  "upgradeOrder": [
+    "brake-pads",
+    "brakes",
+    "cables",
+    "shifters",
+    "rd",
+    "cassette",
+    "chain",
+    "chainring",
+    "crankset",
+    "bb",
+    "pedals",
+    "tyres",
+    "tubes",
+    "wheels",
+    "stem",
+    "handlebar",
+    "bar-tape",
+    "saddle",
+    "seatpost",
+    "bottle-cage",
+    "lock",
+    "front-light",
+    "rear-light",
+    "phone-mount",
+    "mudguard"
+  ],
+  "fitNames": {
+    "wheels": "wheels",
+    "brakes": "brake calipers",
+    "drivetrain": "drivetrain",
+    "frame": "frame and fork",
+    "saddle": "saddle",
+    "lock": "lock"
+  },
+  "fitNotes": [
+    {
+      "id": "fit_lowrider",
+      "when": {
+        "other": "wheels",
+        "hits": true
+      },
+      "lvl": "warn",
+      "text": "Touches the front wheel lever, which is on the drive side. Close the lever at another angle or turn the skewer round."
+    },
+    {
+      "id": "fit_mudguards",
+      "lvl": "info",
+      "text": "Modelled space between tyre and caliper: {arch_front_mm} mm front, {arch_rear_mm} mm rear. Measure the real bike before you buy."
+    },
+    {
+      "id": "fit_panniers",
+      "lvl": "info",
+      "warnBelow": {
+        "number": "heel_gap_mm",
+        "value": 15
+      },
+      "text": "About {heel_gap_mm} mm between heel and bag, for an EU 43 shoe and 170 mm cranks"
+    }
+  ]
+}
