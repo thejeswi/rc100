@@ -260,7 +260,7 @@ const lit = new Map();
 function select(id) {
   for (const [m, base] of lit) { m.material.dispose(); m.material = base; } lit.clear();
   sel = id; slot = id ? slotOf(id) : null; lastDid = id ? 'pick' : '';
-  if (id) td.pieces.get(id).g.traverse(m => { if (m.isMesh) { const c = m.material.clone(); c.emissive = new THREE.Color(0x2f6fff); c.emissiveIntensity = 0.28; lit.set(m, m.material); m.material = c; } });
+  if (id) td.pieces.get(id).g.traverse(m => { if (m.isMesh) { const c = m.material.clone(); if (c.emissive) { c.emissive.set(0x2f6fff); c.emissiveIntensity = 0.28; } else c.color.set(0x2f6fff); lit.set(m, m.material); m.material = c; } });
   jobsUi(); draw();
 }
 function tint(on) { for (const m of lit.keys()) m.material.emissiveIntensity = on ? 0.28 : 0; }
