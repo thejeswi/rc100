@@ -120,3 +120,8 @@ Pipeline: `build_bike.py -- final`, `inspect.py`, `export_web.py`, `slim_web.py`
 Link to a web search, not a shop page: shop pages disappear. Never claim a fit that was not measured; set `lvl: 'check'` and say what to measure.
 
 Wheel skewers follow the photos: front lever on the drive side (photo 07), rear nut on the drive side (photos 04, 05). The rear lever's angle is an estimate.
+
+## Laid-out view and pictures
+
+"All apart" ends in a flat lay at true relative size. The places are worked out once and shipped in `tryon/sheet.json`; run `node layout.mjs <page address>` again after adding or reshaping parts (`HOME` in `layout.py` says where each group goes).
+`thumbs.mjs` makes the part and view pictures, `demo.mjs` the feature screenshots. Icons in `post-icons.js` come from the Swiss Post Design System (Apache 2.0, see `ICONS-LICENSE.txt`).

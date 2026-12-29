@@ -357,18 +357,30 @@ export class Teardown {
     const o = this.by[id]; if (o.goal === goal) return; o.goal = goal;
     if (goal) for (const n of o.needs) this.set(n, 1); else for (const d of this.ops) if (d.needs.includes(id)) this.set(d.id, 0);
   }
-  all(goal) { for (const o of this.ops) o.goal = goal; }
+  all(goal) { for (const o of this.ops) o.goal = goal; if (!goal) this.laid = false; }
+  // everything off and laid out flat; each piece leaves for its place as soon as its own jobs are done
+  layOut() {
+    if (!this.sheet) {
+      const S = this.rig.sheet, q4 = a => new THREE.Quaternion(...a), v3 = a => V(...a); this.sheet = { box: new THREE.Box3(v3(S.box[0]), v3(S.box[1])) };
+      for (const p of this.pieces.values()) { const s = S.at[p.id] ?? (/^stop_/.test(p.id) ? S.at.frame : null); p.slot = s && { q: q4(s.q), mid: v3(s.mid), at: v3(s.at), w: s.w, h: s.h }; p.jobs = this.ops.filter(o => this.owns(o, p.id)); if (/^(frame$|stop_)/.test(p.id)) p.jobs = this.ops; }
+      for (const o of this.ops) o.mine = [...this.pieces.values()].filter(p => p.slot && p.jobs.includes(o));
+    }
+    this.all(1); this.laid = true; return this.sheet.box;
+  }
+  freeze(fn) { const keep = this.ops.map(o => o.t); for (const o of this.ops) o.t = 1; this.pose(); fn(); this.ops.forEach((o, i) => { o.t = keep[i]; }); this.last = null; this.pose(); } // for layout.mjs
+  toSlot(p) { return this.laid && p.slot && p.jobs.every(o => o.goal) ? 1 : 0; }
   get amount() { return this.ops.reduce((a, o) => Math.max(a, o.t), 0); }
-  get moving() { return this.ops.some(o => o.t !== o.goal); }
+  get moving() { return this.ops.some(o => o.t !== o.goal) || (!!this.sheet && [...this.pieces.values()].some(p => (p.L ?? 0) !== this.toSlot(p))); }
   step(dt) {
-    if (!this.moving) return false;
+    if (!this.moving) return false; if (this.laid) dt *= 1.7;
     for (const o of this.ops) {
       if (o.t < o.goal && o.needs.every(n => this.by[n].t === 1)) o.t = Math.min(1, o.t + dt / o.dur);
-      else if (o.t > o.goal && this.ops.every(d => !d.needs.includes(o.id) || d.t === 0)) o.t = Math.max(0, o.t - dt / o.dur);
+      else if (o.t > o.goal && this.ops.every(d => !d.needs.includes(o.id) || d.t === 0) && !o.mine?.some(p => p.L)) o.t = Math.max(0, o.t - dt / o.dur);
     }
+    if (this.sheet) for (const p of this.pieces.values()) { const g = this.toSlot(p), l = p.L ?? 0; if (g > l && p.jobs.every(o => o.t === 1)) p.L = Math.min(1, l + dt / 1.5); else if (g < l) p.L = Math.max(0, l - dt / .8); }
     this.pose(); return true;
   }
-  finish() { for (let i = 0; i < 40 && this.moving; i++) this.step(1e3); }
+  finish() { for (let i = 0; i < 80 && this.moving; i++) this.step(1e3); }
   matrix(p, tOf = LIVE, out = new THREE.Matrix4()) {
     const pos = V(), R = new THREE.Matrix4(), A = new THREE.Matrix4(), B = new THREE.Matrix4(), rot = (c, ax, ang) => R.premultiply(A.makeTranslation(-c.x, -c.y, -c.z)).premultiply(B.makeRotationAxis(ax, ang)).premultiply(A.makeTranslation(c.x, c.y, c.z));
     const sp = p.spin, th = sp ? this.spinAngle(p, tOf) : 0, Yr = V(0, 0, 1);
@@ -383,7 +395,11 @@ export class Teardown {
     R.copy(out); rot(sp.c, Yr, th); return out.copy(R);
   }
   pose() {
-    for (const p of this.pieces.values()) if (p.acts.length) { this.matrix(p, undefined, p.g.matrix); p.g.matrixWorldNeedsUpdate = true; }
+    for (const p of this.pieces.values()) if (p.acts.length || p.slot) {
+      this.matrix(p, undefined, p.g.matrix);
+      if (p.L) { const u = ease(p.L), s = p.slot, a = V(), q = new THREE.Quaternion(), k = V(), c = s.mid.clone().applyMatrix4(p.g.matrix); p.g.matrix.decompose(a, q, k); q.slerp(s.q, u); c.lerp(s.at, u); c.z += Math.sin(Math.PI * u) * .25; p.g.matrix.compose(c.sub(s.mid.clone().applyQuaternion(q)), q, k); }
+      p.g.matrixWorldNeedsUpdate = true;
+    }
     const key = [this.by.slack.t, this.by.chain_open.t, this.by.chain_out.t].join();
     if (key !== this.last) { this.last = key; this.chain.update(this.by.slack.t, this.by.chain_open.t, this.by.chain_out.t); }
     for (const o of this.ops) { if (o.run) this.runs[o.run].pull(clamp((o.t - .2) / .8)); if (o.strip) this.runs[o.strip[0]].houses[o.strip[1]].set(o.t); }
@@ -395,7 +411,7 @@ export class Teardown {
   // world box of pieces with the given jobs finished
   bounds(ids, done = o => o.t) {
     const b = new THREE.Box3();
-    for (const id of ids) { const p = this.pieces.get(id); if (!p) continue; if (p.run && done(this.ops.find(o => o.run === p.run.id)) > .5) { b.union(p.run.coil); continue; } b.union(p.box ? p.box.clone().applyMatrix4(this.matrix(p, done)) : new THREE.Box3().setFromObject(p.g)); }
+    for (const id of ids) { const p = this.pieces.get(id); if (!p) continue; if (this.toSlot(p)) { b.union(new THREE.Box3().setFromCenterAndSize(p.slot.at, V(p.slot.w, p.slot.h, .04))); continue; } if (p.run && done(this.ops.find(o => o.run === p.run.id)) > .5) { b.union(p.run.coil); continue; } b.union(p.box ? p.box.clone().applyMatrix4(this.matrix(p, done)) : new THREE.Box3().setFromObject(p.g)); }
     return b;
   }
 }

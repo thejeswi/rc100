@@ -98,9 +98,9 @@ const pm = new THREE.PMREMGenerator(renderer);
 scene.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture;
 scene.environmentIntensity = 0.75;
 const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(1.5, 3, 2.5); scene.add(key);
-const cam = new THREE.PerspectiveCamera(28, 1, 0.02, 20);
+const cam = new THREE.PerspectiveCamera(28, 1, 0.02, 30);
 const ctl = new OrbitControls(cam, renderer.domElement);
-Object.assign(ctl, { minDistance: 0.06, maxDistance: 9, maxPolarAngle: Math.PI * 0.56 });
+Object.assign(ctl, { minDistance: 0.06, maxDistance: 17, maxPolarAngle: Math.PI * 0.56 });
 const ground = new THREE.Group(); scene.add(ground);
 { // soft contact shadow
   const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d', { willReadFrequently: true });
@@ -177,7 +177,7 @@ async function load() {
   const [g, f, rig] = await Promise.all([
     loader.loadAsync('rc100-web.glb', e => { $('#msg').textContent = `Loading the bike… ${(e.loaded / 1e6).toFixed(1)} MB`; }),
     fetch('fit.json').then(r => (r.ok ? r.json() : null)).catch(() => null),
-    fetch('rig.json').then(r => r.json())]);
+    Promise.all(['rig.json', 'sheet.json'].map(f => fetch(f).then(r => r.json()))).then(([r, sheet]) => ({ ...r, sheet }))]);
   fit = f;
   const meshes = [], tpl = [], own = {};
   g.scene.updateMatrixWorld(true);
@@ -196,7 +196,7 @@ async function load() {
   const mats = { black: cloth([0.014, 0.014, 0.016], 0.82), white: addZone('tape', 'bar_tape_white', cloth([0.76, 0.75, 0.72], 0.86)) };
   td = new Teardown(rig, meshes, tpl, scene, mats);
   await renderer.compileAsync(scene, cam);            // build all shaders side by side before the first picture
-  $('#msg').hidden = true; window.__td = td; window.__view = { look, cam, ctl, draw, select, closer, run, frameBox, showRun, pick, tab, free, fold };
+  $('#msg').hidden = true; window.__td = td; window.__view = { look, cam, ctl, draw, select, closer, run, frameBox, showRun, pick, tab, free, fold, scene, ground };
   buildJobs(); buildRuns(); runsUi(); apply(); if (goTo) go(goTo);
 }
 /* Links from other pages: #go=look | apart[.job] | cables[.F|R|S[.piece]] | upgrades[.part] | see.piece */
@@ -205,6 +205,7 @@ function go(to) {
   if (t === 'see') { if (td.pieces.has(a)) { tab('apart'); fold(innerWidth < 861); pick(a, null); if (/^b[fr]_/.test(a)) { tween = null; look(a[1] === 'f' ? 'Front brake' : 'Rear brake'); } } }
   else if (TABS.includes(t)) {
     tab(t); fold(false);
+    if (t === 'apart' && a === 'all') spread();
     if (t === 'apart' && td.by[a]) { stepAt = td.ops.indexOf(td.by[a]); run(td.by[a], 1); $('#now').scrollIntoView({ block: 'nearest' }); }
     if (t === 'upgrades') { const s = SLOTS.find(s => s.id === a) ?? SLOTS.find(s => s.part === a); if (s) openSlot(s); }
     if (t === 'cables' && runRows[a]) { showRun(a); runRows[a].show.closest('.run').scrollIntoView({ block: 'start' }); if (td.pieces.has(b)) { pick(b, a); runRows[a].btns.find(x => x[0] === b)?.[1].scrollIntoView({ block: 'center' }); } }
@@ -251,14 +252,17 @@ function select(id) {
   jobsUi(); draw();
 }
 function tint(on) { for (const m of lit.keys()) m.material.emissiveIntensity = on ? 0.28 : 0; }
-function isolate(on) { alone = on; tint(!on); for (const p of td.pieces.values()) p.g.visible = !on || p.id === sel; ground.visible = !on; if (on) frameBox(td.bounds([sel]), 1.25); jobsUi(); draw(); }
+function isolate(on) { alone = on; tint(!on); for (const p of td.pieces.values()) p.g.visible = !on || p.id === sel; ground.visible = !on && !td.laid; if (on) frameBox(td.bounds([sel]), 1.25); jobsUi(); draw(); }
 function closer() { if (alone) frameBox(td.bounds([sel]), 1.25); else isolate(true); }
-function whole() { if (alone) isolate(false); const b = new THREE.Box3(); for (const p of td.pieces.values()) b.union(td.bounds([p.id], o => o.goal)); frameBox(b, 1.06); }
+function spread() { if (route) showRun(null); if (sel) select(null); const b = td.layOut(); ground.visible = false; apply(); jobsUi(); if (!side()) fold(true); // phones: give it the whole screen
+  frameBox(b, 1.05, new THREE.Vector3(0, 0, 1)); } // laid out flat, seen square on
+function whole() { if (td.laid) { frameBox(td.sheet.box, 1.05, new THREE.Vector3(0, 0, 1)); return; } if (alone) isolate(false); const b = new THREE.Box3(); for (const p of td.pieces.values()) b.union(td.bounds([p.id], o => o.goal)); frameBox(b, 1.06); }
 function run(op, goal, focus = true) {
   if (alone) isolate(false); if (route) showRun(null);
   td.set(op.id, goal); apply(); jobsUi();
   if (op.strip && goal) { const [r, h] = op.strip, H = td.runs[r].houses[h], p = td.pieces.get(`cable${r}_housing${h + 1}`), b = new THREE.Box3(), m = td.matrix(p, o => (o === op ? 1 : o.goal)); for (const s of [0, 30, 62, 85]) { const q = H.path.at(s); b.expandByPoint(new THREE.Vector3(q.x, q.z, -q.y).multiplyScalar(0.001).applyMatrix4(m)); } frameBox(b.expandByScalar(0.004), 1.15); }
   else if (focus) { const ids = [...td.pieces.keys()].filter(id => td.owns(op, id)), done = o => (o === op ? 1 : o.goal), b = td.bounds(ids, o => (o === op ? 0 : o.goal)).union(td.bounds(ids, done)); if (op.pull) b.union(new THREE.Box3(new THREE.Vector3(-0.21, 0.06, 0.05), new THREE.Vector3(0.21, 0.48, 0.05))); /* room for the turning crank */ if (!b.isEmpty()) frameBox(b, 1.2); }
+  if (goal && td.ops.every(o => o.goal)) spread(); // the last job done: tidy up
   draw();
 }
 function step(d) {
@@ -274,8 +278,8 @@ function buildJobs() {
     }
     $('#joblist').append(el('h2', { className: 'gh' }, icon(g, 'ic pic'), g), box);
   }
-  $('#tall').onclick = () => { if (alone) isolate(false); stepAt = -1; td.all(1); apply(); jobsUi(); whole(); };
-  $('#tnone').onclick = () => { if (alone) isolate(false); stepAt = -1; td.all(0); jobsUi(); touched = false; glide(...pose('Three-quarter')); };
+  $('#tall').onclick = () => { if (alone) isolate(false); stepAt = -1; spread(); };
+  $('#tnone').onclick = () => { if (alone) isolate(false); stepAt = -1; td.all(0); ground.visible = true; jobsUi(); touched = false; glide(...pose('Three-quarter')); };
   $('#tnext').onclick = () => step(1); $('#tback').onclick = () => step(-1); $('#twhole').onclick = whole;
   $('#sclose').onclick = () => { if (alone) isolate(false); select(null); };
   $('#slook').onclick = () => (alone ? isolate(false) : closer());
@@ -302,7 +306,7 @@ function jobsUi() {
   if (L) { const { run, i } = L, a = run.items[i - 1], b = run.items[i + 1]; $('#runpos').textContent = `${run.name}, ${i + 1} of ${run.items.length}`; for (const [q, t, w] of [['#prev', a, '‹ '], ['#next', b, ' ›']]) { $(q).hidden = !t; if (t) { $(q).textContent = q === '#prev' ? w + t[1] : t[1] + w; $(q).onclick = () => pick(t[0], run.id); } } }
   if (runRows.F) runsUi();
   upgradesUi();
-  if (sel) { const [a, b] = describe(sel), op = td.opFor(sel); $('#selt').textContent = a; $('#sels').textContent = b; $('#slook').textContent = alone ? 'Show the whole bike' : 'Look closely'; $('#soff').hidden = !op; $('#sup').hidden = !slot || !$('#p-upgrades').hidden; if (op) act($('#soff'), !!op.goal, word(op)); }
+  if (sel) { const [a, b] = describe(sel), op = td.opFor(sel); $('#selt').textContent = a; $('#sels').textContent = b; $('#slook').replaceChildren(icon(alone ? 'bike' : 'look'), alone ? 'Whole bike' : 'Look closely'); $('#soff').hidden = !op; $('#sup').hidden = !slot || !$('#p-upgrades').hidden; if (op) act($('#soff'), !!op.goal, word(op)); }
 }
 
 /* ---------- upgrades ---------- */
@@ -318,18 +322,18 @@ function upgradesUi() {
   const box = $('#uplist'); if (!box) return;
   $('#upall').hidden = !slot; $('#uplead').hidden = !!slot;
   $('#uplead').textContent = sel ? `Nothing listed for this piece: ${low(describe(sel)[0])}. Pick a part below.` : 'Tap a part on the bike, or pick one here.';
-  if (!slot) { box.replaceChildren(...SLOTS.map(s => el('button', { type: 'button', className: 'slotrow', onclick: () => openSlot(s) }, el('span', {}, el('b', { textContent: s.name }), el('small', { textContent: s.now }))))); return; }
+  if (!slot) { box.replaceChildren(...SLOTS.map(s => el('button', { type: 'button', className: 'slotrow', onclick: () => openSlot(s) }, pic(s.id), el('b', { textContent: s.name })))); return; }
   const s = slot, li = (c, t) => el('li', { className: c, textContent: t });
+  const find = o => { const a = el('a', { href: searchUrl(o.q), target: '_blank', rel: 'noopener noreferrer', className: 'find', title: `Search: ${o.q}` }, icon('search')); a.setAttribute('aria-label', `Search for ${o.name}`); return a; };
   box.replaceChildren(
-    el('h2', { textContent: s.name }), el('p', { className: 'lead', textContent: `Fitted now: ${s.now}` }),
-    el('h3', { textContent: 'A new one must match' }), el('ul', { className: 'must' }, ...s.must.map(t => li('', t))),
+    el('div', { className: 'hero' }, pic(s.id), el('div', {}, el('h2', { textContent: s.name }), el('p', { className: 'lead', textContent: s.now }))),
+    el('h3', { textContent: 'A new one must match' }), el('ul', { className: 'must' }, ...s.must.map(t => { const l = li('', t); l.prepend(icon('check')); return l; })),
     el('h3', { textContent: 'What to look for' }),
-    ...s.options.map(o => el('div', { className: 'opt' },
-      el('a', { href: searchUrl(o.q), target: '_blank', rel: 'noopener noreferrer', className: 'find' }, el('b', { textContent: o.name }), el('span', { textContent: 'Search' })),
-      el('p', { textContent: o.why }), ...(o.check ? [el('p', { className: 'chk', textContent: `Check first: ${o.check}` })] : []),
-      ...(o.src ? [el('a', { href: o.src, target: '_blank', rel: 'noopener noreferrer', className: 'src', textContent: `Details: ${new URL(o.src).hostname.replace(/^www\./, '')}` })] : []))),
-    ...(s.avoid ? [el('p', { className: 'avoid', textContent: `Avoid: ${s.avoid}` })] : []),
-    ...(s.part ? [el('p', {}, el('a', { href: `/rc100/parts/#part-${s.part}`, textContent: 'Open in the parts list' }))] : []));
+    ...s.options.map(o => el('div', { className: 'opt' }, el('div', {}, el('b', { textContent: o.name }), el('p', { textContent: o.why }),
+      ...(o.check ? [el('p', { className: 'chk' }, icon('warn'), el('span', { textContent: o.check }))] : []),
+      ...(o.src ? [el('a', { href: o.src, target: '_blank', rel: 'noopener noreferrer', className: 'src' }, new URL(o.src).hostname.replace(/^www\./, ''), icon('out'))] : [])), find(o))),
+    ...(s.avoid ? [el('p', { className: 'avoid' }, icon('close'), el('span', { textContent: s.avoid }))] : []),
+    ...(s.part ? [el('a', { className: 'btn', href: `/rc100/parts/#part-${s.part}` }, icon('go'), 'Open in the parts list')] : []));
 }
 function buildUpgrades() {
   const pickr = $('#eng'), own = $('#own'), p = provider();
@@ -343,7 +347,7 @@ function buildUpgrades() {
 let route = null; const ghost = new THREE.MeshBasicMaterial({ color: 0x7d8792, transparent: true, opacity: 0.07, depthWrite: false }), faded = new Map(), runRows = {};
 function showRun(id, fit = true) { // fade everything that is not part of this cable
   const keep = sel; if (sel) select(null);
-  for (const [m, base] of faded) m.material = base; faded.clear(); if (route) td.runs[route].trace(false); route = id; ground.visible = !id; if (id) td.runs[id].trace(true);
+  for (const [m, base] of faded) m.material = base; faded.clear(); if (route) td.runs[route].trace(false); route = id; ground.visible = !id && !td.laid; if (id) td.runs[id].trace(true);
   if (id) {
     if (alone) isolate(false); const own = new Set(RUNS.find(r => r.id === id).items.map(i => i[0]));
     for (const p of td.pieces.values()) if (!own.has(p.id)) p.g.traverse(m => { if (m.isMesh) { faded.set(m, m.material); m.material = ghost; } });
@@ -361,7 +365,7 @@ function buildRuns() {
     runRows[r.id] = { show, btns };
   }
 }
-function runsUi() { for (const r of RUNS) { const w = runRows[r.id]; w.show.textContent = route === r.id ? 'Show the whole bike' : 'Show this cable'; for (const [p, b] of w.btns) b.setAttribute('aria-current', String(route === r.id && p === sel)); } }
+function runsUi() { for (const r of RUNS) { const w = runRows[r.id]; w.show.replaceChildren(icon(route === r.id ? 'bike' : 'look'), route === r.id ? 'Whole bike' : 'Show'); w.show.setAttribute('aria-label', route === r.id ? 'Show the whole bike' : `Show the ${low(r.name)} on the bike`); for (const [p, b] of w.btns) b.setAttribute('aria-current', String(route === r.id && p === sel)); } }
 function pick(p, run) { via = run; select(p); const b = td.bounds([p], o => o.goal); if (!b.isEmpty()) frameBox(b, Math.max(1.3, 0.12 / Math.max(0.02, b.getSize(new THREE.Vector3()).length()))); }
 let via = null;
 
@@ -378,9 +382,11 @@ function setPart(p, on) {
   apply();
 }
 const rows = {};
+for (const b of document.querySelectorAll('[data-ic]')) b.prepend(icon(b.dataset.ic));
+const pic = (id, cls = 'tp') => { const i = el('img', { src: `thumbs/${id}.webp`, alt: '', loading: 'lazy', decoding: 'async', className: cls, width: 240, height: 180 }); i.onerror = () => { i.style.visibility = 'hidden'; }; return i; };
 function build() {
-  for (const p of PRESETS) $('#presets').append(el('button', { type: 'button', className: 'btn', textContent: p.name, onclick: () => { S.c = { ...p.c }; apply(); } }));
-  for (const v of Object.keys(VIEWS)) $('#views').append(el('button', { type: 'button', className: 'btn', textContent: v, onclick: () => { if (alone) isolate(false); tween = null; look(v); touched = false; } }));
+  for (const p of PRESETS) $('#presets').append(el('button', { type: 'button', className: 'btn', onclick: () => { S.c = { ...p.c }; apply(); } }, el('span', { className: 'dots' }, ...['frame', 'fork', 'tyre', 'tape'].map(z => { const d = el('i'); d.style.background = p.c[z] ?? ZONES.find(q => q.id === z).sw[0]; return d; })), p.name));
+  for (const v of Object.keys(VIEWS)) $('#views').append(el('button', { type: 'button', className: 'view', onclick: () => { if (alone) isolate(false); tween = null; look(v); touched = false; } }, pic('view-' + v.toLowerCase().replace(' ', '-')), el('span', { textContent: v === 'Three-quarter' ? 'Angle' : v })));
   for (const z of ZONES) {
     const sw = el('div', { className: 'sws' });
     const btns = z.sw.map(h => { const b = el('button', { type: 'button', className: 'sw', title: h, onclick: () => setColour(z, h) }); b.style.setProperty('--c', h); b.setAttribute('aria-label', `${z.name} ${h}`); sw.append(b); return [h, b]; });

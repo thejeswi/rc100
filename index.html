@@ -4,14 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>RC100</title>
+<title>Triban RC100 in 3D</title>
+<meta property="og:title" content="Triban RC100 in 3D">
+<meta property="og:description" content="Turn a real bike in 3D, take it apart, change its colours and find parts that fit.">
+<meta property="og:image" content="https://thejeswi.github.io/rc100/shared/demo/preview.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/rc100/shared/nav.css">
 <link rel="stylesheet" href="/rc100/shared/page.css">
 <style>
-  .bike { display: block; margin: 16px 0 8px; } .bike img { display: block; width: 100%; height: auto; border-radius: 6px; }
-  @media (min-width: 960px) { main { max-width: 1100px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 48px; } .top { position: sticky; top: 72px; align-self: start; } .jobs h2:first-child { margin-top: 4px; } }
+  main { max-width: 1100px; } .top { display: grid; gap: 4px; } .bike { display: block; margin: 12px 0 0; } .bike img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .all { margin-top: 40px; }
+  .open { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; margin-top: 16px; border-radius: 26px; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; justify-self: start; } .open:hover { background: var(--link); color: var(--bg); }
+  .demo { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 14px; } .demo a { display: block; color: var(--ink); text-decoration: none; } .demo img { display: block; width: 100%; height: auto; aspect-ratio: 412 / 640; object-fit: cover; object-position: top; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); } .demo a:hover img, .demo a:focus-visible img { box-shadow: 0 0 0 3px var(--ink); }
+  .demo b { display: block; margin-top: 10px; line-height: 1.25; } .demo span { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+  @media (min-width: 700px) { .demo { grid-template-columns: repeat(4, 1fr); gap: 32px 24px; } .top { grid-template-columns: 1fr 1.2fr; gap: 0 48px; align-items: center; } }
 </style>
+<script>if (/^#s\d\d$/.test(location.hash)) location.replace('/rc100/plan/' + location.hash);</script>
 </head>
 <body>
 <!-- nav: made by shared/nav.py -->
@@ -19,19 +29,23 @@
 <!-- /nav -->
 <main>
   <div class="top">
-    <h1>Triban RC100</h1>
-    <p class="lead">Size M, one chainring, seven gears, 37 mm tyres.</p>
-    <a class="bike" href="/rc100/tryon/"><img src="/rc100/shared/bike.webp" width="1200" height="800" alt="Open the 3D bike"></a>
+    <div><h1>Triban RC100</h1>
+    <p class="lead">One real bike, rebuilt in 3D. Turn it, take it apart, and find parts that fit.</p>
+    <a class="open" href="/rc100/tryon/">Open the 3D bike</a></div>
+    <a class="bike" href="/rc100/tryon/" tabindex="-1" aria-hidden="true"><img src="/rc100/shared/bike.webp" width="1200" height="800" alt=""></a>
   </div>
   <div class="jobs">
-    <h2>What do you want to do?</h2>
-    <ul class="go">
-      <li><a href="/rc100/care/#spongy-brakes">Fix spongy brakes <small>Care</small></a></li>
-      <li><a href="/rc100/tryon/#go=cables">Follow or change a cable <small>3D bike</small></a></li>
-      <li><a href="/rc100/tryon/#go=apart">Take something apart <small>3D bike</small></a></li>
-      <li><a href="/rc100/tryon/#go=look">Try colours and add-ons <small>3D bike</small></a></li>
-      <li><a href="/rc100/parts/">See what’s fitted <small>Parts</small></a></li>
-      <li><a href="/rc100/parts/#mounts">Find where a part can bolt on <small>Parts</small></a></li>
+    <a class="bike all" href="/rc100/tryon/#go=apart.all"><img src="/rc100/shared/demo/components.webp" width="1400" height="1198" loading="lazy" decoding="async" alt="All 155 pieces of the bike laid out. Open the take-apart view."></a>
+    <h2>What you can do</h2>
+    <ul class="demo">
+      <li><a href="/rc100/tryon/#go=look"><img src="/rc100/shared/demo/colours.webp" width="480" height="932" loading="lazy" decoding="async" alt=""><b>Try new colours</b><span>Share the result as a link.</span></a></li>
+      <li><a href="/rc100/tryon/#go=apart"><img src="/rc100/shared/demo/apart.webp" width="480" height="932" loading="lazy" decoding="async" alt=""><b>Take the bike apart</b><span>52 jobs in the right order.</span></a></li>
+      <li><a href="/rc100/tryon/#go=see.rd_body"><img src="/rc100/shared/demo/closer.webp" width="480" height="932" loading="lazy" decoding="async" alt=""><b>Tap any part</b><span>See it alone or take it off.</span></a></li>
+      <li><a href="/rc100/tryon/#go=cables"><img src="/rc100/shared/demo/cables.webp" width="480" height="932" loading="lazy" decoding="async" alt=""><b>Follow every cable</b><span>From the lever to the end cap.</span></a></li>
+      <li><a href="/rc100/tryon/#go=upgrades"><img src="/rc100/shared/demo/upgrades.webp" width="480" height="932" loading="lazy" decoding="async" alt=""><b>Find upgrades that fit</b><span>What to match, check and search for.</span></a></li>
+      <li><a href="/rc100/tryon/#go=look"><img src="/rc100/shared/demo/fit.webp" width="480" height="932" loading="lazy" decoding="async" alt=""><b>Check if luggage fits</b><span>Racks, bags and mudguards.</span></a></li>
+      <li><a href="/rc100/care/#spongy-brakes"><img src="/rc100/shared/demo/care.webp" width="480" height="932" loading="lazy" decoding="async" alt=""><b>Fix spongy brakes</b><span>Step by step, linked to the 3D part.</span></a></li>
+      <li><a href="/rc100/parts/"><img src="/rc100/shared/demo/parts.webp" width="480" height="932" loading="lazy" decoding="async" alt=""><b>See every part</b><span>What is fitted, and where more can bolt on.</span></a></li>
     </ul>
     <h2>About this workshop</h2>
     <p class="lead" style="font-size:14px">An inventory of every part on the bike (fitted, spares, wishlist) with a mount map of the frame, so I can try combinations — check a candidate part against the current build before buying or bolting it on — and see it all on a photo-matched 3D model.</p>

@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Triban RC100 in 3D">
+<meta property="og:description" content="Turn a real bike in 3D, take it apart, change its colours and find parts that fit.">
+<meta property="og:image" content="https://thejeswi.github.io/rc100/shared/demo/preview.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <title>3D bike — RC100</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/rc100/shared/nav.css">
@@ -27,7 +32,7 @@
   #msg { position: absolute; inset: 0 calc(var(--pw) + 12px) 0 0; display: grid; place-items: center; text-align: center; padding: 24px; font-weight: 600; pointer-events: none; }
   /* floating cards over the 3D view */
   :root { --pw: min(360px, 46vw); --gap: 12px; }
-  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 2px 10px rgb(0 0 0 / .16); }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 2px 10px rgb(0 0 0 / .16); }
   .sitenav.card { position: fixed; z-index: 3; top: var(--gap); left: var(--gap); max-width: calc(100vw - var(--pw) - 3 * var(--gap)); padding: 0; border-bottom: 1px solid var(--line); overflow: hidden; } .sitenav.card .in { padding: 0 4px; }
   #panel { position: fixed; z-index: 3; top: var(--gap); right: var(--gap); width: var(--pw); max-height: calc(100% - 2 * var(--gap)); display: flex; flex-direction: column; }
   .ph { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 10px 14px 0; } .ph .tabs { grid-column: 1 / -1; }
@@ -36,9 +41,11 @@
   #pbody { overflow-y: auto; overscroll-behavior: contain; padding: 12px 14px 16px; min-height: 0; } .folded #pbody { display: none; } .folded .tabs { border-bottom: 0; }
   #dock { position: fixed; z-index: 2; left: var(--gap); bottom: var(--gap); width: calc(100% - var(--pw) - 3 * var(--gap)); display: grid; gap: 8px; justify-items: start; pointer-events: none; } #dock > * { pointer-events: auto; }
   .row { display: flex; flex-wrap: wrap; gap: 6px; }
-  #views .btn { box-shadow: 0 1px 4px rgb(0 0 0 / .14); }
-  .btn { min-height: 38px; padding: 0 12px; background: var(--surf); border: 1px solid var(--line2); border-radius: 4px; cursor: pointer; white-space: nowrap; }
-  .btn:hover { border-color: var(--sel); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px 0 14px; background: var(--surf); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 22px; cursor: pointer; white-space: nowrap; font-weight: 600; text-decoration: none; }
+  .btn .ic { width: 18px; height: 18px; } .btn.round { width: 44px; padding: 0; } .fill { fill: currentColor; stroke: none; }
+  .btn:hover { background: var(--surf2); }
+  .view { flex: none; display: grid; justify-items: center; gap: 1px; width: 84px; padding: 3px 3px 5px; background: var(--surf); border: 0; border-radius: 8px; box-shadow: 0 1px 4px rgb(0 0 0 / .18); cursor: pointer; font-size: 12px; font-weight: 600; } .view:hover, .slotrow:hover { box-shadow: 0 0 0 2px var(--ink); } .view .tp { border-radius: 6px; height: 50px; }
+  .tp { display: block; width: 100%; height: auto; object-fit: cover; background: #e8ebef; } .dots { display: inline-flex; } .dots i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--surf); box-shadow: 0 0 0 1px var(--line2); } .dots i + i { margin-left: -5px; }
   h1 { font-size: 17px; margin: 0 0 2px; } h2 { font-size: 14px; margin: 22px 0 8px; } .lead { margin: 0; color: var(--muted); }
   .zone { padding: 9px 0; border-top: 1px solid var(--line); } #presets { margin-bottom: 10px; }
   .zh { display: flex; justify-content: space-between; align-items: center; min-height: 24px; font-weight: 600; }
@@ -59,22 +66,26 @@
   .notes { list-style: none; margin: 0 0 8px; padding: 0 0 0 36px; font-size: 13px; } .notes:empty { display: none; }
   .notes .ok { color: var(--ok); } .notes .warn { color: var(--warn); } .notes .bad { color: var(--bad); font-weight: 600; } .notes .info { color: var(--muted); }
   .hint { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
-  .tabs { display: grid; grid-template-columns: repeat(4, auto); border-bottom: 1px solid var(--line2); }
-  .tabs button { min-height: 44px; background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; color: var(--muted); } .tabs [aria-selected="true"] { color: var(--ink); font-weight: 600; border-color: var(--sel); }
-  .tools { margin: 12px 0; } .btn:disabled { opacity: .5; cursor: default; border-color: var(--line); } .btn.main { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 0 8px; border-bottom: 1px solid var(--line); }
+  .tabs button { display: grid; justify-items: center; gap: 3px; min-height: 52px; padding: 7px 2px 5px; background: none; border: 0; border-radius: 8px; cursor: pointer; color: var(--muted); font-size: 12.5px; font-weight: 600; white-space: nowrap; } .tabs button:hover { background: var(--surf2); } .tabs .ic { width: 22px; height: 22px; } .tabs [aria-selected="true"], .tabs [aria-selected="true"]:hover { background: var(--ink); color: var(--bg); }
+  .tools { margin: 12px 0; } .btn:disabled { opacity: .5; cursor: default; border-color: var(--line); } .btn.main { background: var(--ink); color: var(--bg); } .btn:disabled { border-color: var(--line2); }
   #now { background: var(--surf); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; } #now p { margin: 3px 0 0; } #nown { color: var(--muted); } #nown:empty { display: none; }
-  .job, .slotrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 2px; background: none; border: 0; border-top: 1px solid var(--line); text-align: left; cursor: pointer; }
-  .job[aria-pressed="true"] span { color: var(--muted); } .job.now span { font-weight: 600; } .job:hover span, .slotrow:hover b { text-decoration: underline; }
+  .job { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 2px; background: none; border: 0; border-top: 1px solid var(--line); text-align: left; cursor: pointer; }
+  .job[aria-pressed="true"] span { color: var(--muted); } .job.now span { font-weight: 600; } .job:hover span { text-decoration: underline; }
   #sel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; width: min(560px, 100%); } #sel small { display: block; color: var(--muted); font-size: 13px; }
+  #sel { position: relative; } #sel > div:first-child { padding-right: 44px; } #sclose { position: absolute; top: 4px; right: 4px; border-color: transparent; background: none; }
   #selrun { flex: 1 0 100%; border-top: 1px solid var(--line); padding-top: 8px; } #selrun .row { margin-top: 4px; } #next { margin-left: auto; } #now a, .links2 a { color: var(--sel); display: inline-block; padding: 4px 0; }
   .run { margin-top: 20px; } .run h2 { margin: 0; } .run .zh { gap: 10px; } .run .lead { margin: 4px 0 8px; } .links2 { margin: 6px 0 0; display: grid; }
   .chainlist { list-style: none; margin: 0; padding: 0; } .chainlist li { position: relative; padding-left: 24px; } .chainlist li::before { content: ""; position: absolute; left: 4px; top: 13px; width: 10px; height: 10px; border: 2px solid var(--line2); border-radius: 50%; background: var(--bg); z-index: 1; }
   .chainlist li:not(:last-child)::after { content: ""; position: absolute; left: 10px; top: 18px; bottom: -14px; width: 2px; background: var(--line2); }
   .chainlist button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 7px 4px; min-height: 44px; cursor: pointer; } .chainlist b { display: block; font-weight: 600; } .chainlist small { color: var(--muted); font-size: 13px; } .chainlist button:hover b { text-decoration: underline; } .chainlist [aria-current="true"] b { color: var(--sel); }
-  #p-upgrades h2 { margin: 12px 0 2px; font-size: 16px; } #p-upgrades h3 { font-size: 14px; margin: 16px 0 4px; } #p-upgrades p { margin: 3px 0 0; } #uplist > p { margin-top: 14px; } #p-upgrades a { color: var(--sel); }
-  #uplist .slotrow b, #uplist .slotrow small { display: block; } #uplist .slotrow b { font-weight: 600; } #uplist .slotrow small { color: var(--muted); font-size: 13px; } #uplead:not([hidden]) + #uplist { margin-top: 10px; }
-  .must { margin: 0; padding-left: 18px; } .opt { border-top: 1px solid var(--line); padding: 4px 0 10px; } #p-upgrades .find { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); text-decoration: none; } .find span { color: var(--sel); text-decoration: underline; } .find:hover b { text-decoration: underline; }
-  .src { display: inline-block; font-size: 13px; padding: 5px 0; } .chk { color: var(--warn); } .avoid { color: var(--bad); }
+  #p-upgrades h2 { margin: 0; font-size: 18px; } #p-upgrades h3 { font-size: 14px; margin: 18px 0 6px; } #p-upgrades p { margin: 3px 0 0; } #p-upgrades .btn { margin-bottom: 10px; } #uplist > .btn { margin-top: 16px; }
+  #uplist:has(.slotrow) { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-top: 10px; } .slotrow { display: flex; flex-direction: column; padding: 0; text-align: left; background: var(--surf); border: 0; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); cursor: pointer; } .slotrow b { font-size: 13px; line-height: 1.25; font-weight: 600; padding: 7px 8px 9px; }
+  .hero { display: grid; grid-template-columns: 128px 1fr; gap: 14px; align-items: center; } .hero .tp { border-radius: 8px; }
+  .must { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; } .must li { display: flex; gap: 8px; } .must .ic { width: 20px; height: 20px; color: var(--ok); }
+  .opt { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; background: var(--surf); border-radius: 8px; box-shadow: 0 0 0 1px var(--line); padding: 12px; margin-top: 8px; } .find { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--bg); } .find:hover { background: var(--sel); } .find .ic { width: 22px; height: 22px; }
+  .chk, .avoid { display: flex; gap: 8px; } .chk .ic, .avoid .ic { width: 18px; height: 18px; margin-top: 1px; } #uplist > .avoid { margin-top: 14px; } .src { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px 0 2px; color: var(--sel); } .src .ic { width: 13px; height: 13px; } .chk { color: var(--warn); } .avoid { color: var(--bad); }
+  .eng label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; } .eng .ic { width: 18px; height: 18px; }
   .eng { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line2); } .eng select { flex: 1; } .eng select, #own { min-width: 0; min-height: 44px; padding: 0 10px; font: inherit; color: inherit; background: var(--surf); border: 1px solid var(--line2); border-radius: 4px; } #ownrow { margin-top: 8px; } #own { width: 100%; margin-top: 4px; }
   #toast { position: fixed; z-index: 5; left: 50%; bottom: 18px; transform: translate(-50%, 12px); max-width: calc(100vw - 32px); background: var(--ink); color: var(--bg); padding: 9px 14px; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
   #toast.on { opacity: 1; transform: translate(-50%, 0); } @media (prefers-reduced-motion: reduce) { #toast, #fold svg { transition: none; } }
@@ -84,9 +95,10 @@
     .sitenav.card { right: var(--gap); max-width: none; }
     #panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 46%; max-height: none; border-width: 1px 0 0; border-radius: 10px 10px 0 0; box-shadow: 0 -2px 12px rgb(0 0 0 / .18); } #panel.folded { height: auto; }
     .ph { padding: 4px 6px 0 8px; } .ph h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .ph .tabs { grid-column: 1; grid-row: 1; border-bottom: 0; } #fold { grid-column: 2; margin: 0; width: 44px; height: 44px; } #fold svg { transform: rotate(90deg); } .folded #fold svg { transform: rotate(-90deg); }
+    .ph .tabs { grid-column: 1; grid-row: 1; border-bottom: 0; } #fold { grid-column: 2; margin: 0; width: 40px; height: 44px; } .ph { align-items: center; } .ph .tabs { padding: 4px 0 6px; gap: 2px; } #fold svg { transform: rotate(90deg); } .folded #fold svg { transform: rotate(-90deg); }
     #pbody { border-top: 1px solid var(--line2); padding-bottom: 24px; }
-    #dock { left: 0; width: 100%; bottom: calc(46% + 8px); } #dock.low { bottom: 60px; } #sel { margin: 0 8px; width: calc(100% - 16px); } #sel:not([hidden]) + #views { display: none; }
+    #dock { left: 0; width: 100%; bottom: calc(46% + 8px); } #dock.low { bottom: 78px; } #sel { margin: 0 8px; width: calc(100% - 16px); } #sel:not([hidden]) + #views { display: none; }
+    #sel .row { flex-wrap: nowrap; } #sel .row .btn:not(.round) { flex: 1 1 auto; padding: 0 10px; gap: 6px; font-size: 13px; }
     #views { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding: 2px 8px 4px; scrollbar-width: none; } .sw, .pick { width: 40px; height: 40px; }
   }
 </style>
@@ -98,7 +110,7 @@
 <div id="stage"><div id="msg" role="status">Loading the bike…</div></div>
     <div id="dock">
       <div id="sel" class="card" hidden><div><b id="selt"></b><small id="sels"></small></div>
-        <div class="row"><button class="btn" type="button" id="slook">Look closely</button><button class="btn" type="button" id="sup" hidden>Upgrades</button><button class="btn" type="button" id="soff">Take off</button><button class="btn" type="button" id="sclose" aria-label="Clear selection">Close</button></div>
+        <div class="row"><button class="btn" type="button" id="slook" data-ic="look">Look closely</button><button class="btn" type="button" id="sup" hidden data-ic="upgrades">Upgrades</button><button class="btn" type="button" id="soff">Take off</button><button class="btn round" type="button" id="sclose" title="Close" aria-label="Clear selection" data-ic="close"></button></div>
         <div id="selrun" hidden><small id="runpos"></small><div class="row"><button class="btn" type="button" id="prev"></button><button class="btn" type="button" id="next"></button></div></div></div>
       <div class="row" id="views" role="group" aria-label="Camera views"></div>
     </div>
@@ -107,18 +119,18 @@
       <h1>Triban RC100</h1>
       <button type="button" id="fold" aria-expanded="true" aria-controls="pbody"></button>
       <div class="tabs" role="tablist" aria-label="What to do">
-        <button type="button" role="tab" id="t-look" aria-controls="p-look" aria-selected="true">Colours</button>
-        <button type="button" role="tab" id="t-apart" aria-controls="p-apart" aria-selected="false" tabindex="-1">Take apart</button>
-        <button type="button" role="tab" id="t-cables" aria-controls="p-cables" aria-selected="false" tabindex="-1">Cables</button>
-        <button type="button" role="tab" id="t-upgrades" aria-controls="p-upgrades" aria-selected="false" tabindex="-1">Upgrades</button>
+        <button type="button" role="tab" id="t-look" aria-controls="p-look" aria-selected="true" data-ic="colours">Colours</button>
+        <button type="button" role="tab" id="t-apart" aria-controls="p-apart" aria-selected="false" tabindex="-1" data-ic="apart">Take apart</button>
+        <button type="button" role="tab" id="t-cables" aria-controls="p-cables" aria-selected="false" tabindex="-1" data-ic="Cables">Cables</button>
+        <button type="button" role="tab" id="t-upgrades" aria-controls="p-upgrades" aria-selected="false" tabindex="-1" data-ic="upgrades">Upgrades</button>
       </div>
       </header>
       <div id="pbody">
       <section id="p-apart" role="tabpanel" aria-labelledby="t-apart" hidden>
         <p class="lead">Each job first does whatever has to come off before it. Tap a part on the bike to pick it.</p>
         <div class="row tools">
-          <button class="btn main" type="button" id="tnext">Next step</button><button class="btn" type="button" id="tback">Step back</button>
-          <button class="btn" type="button" id="tall">Take it all apart</button><button class="btn" type="button" id="tnone">Rebuild</button><button class="btn" type="button" id="twhole">Fit in view</button>
+          <button class="btn main" type="button" id="tnext" data-ic="next">Next step</button><button class="btn" type="button" id="tback" data-ic="back">Back</button>
+          <button class="btn" type="button" id="tall" data-ic="layers">All apart</button><button class="btn" type="button" id="tnone" data-ic="bike">Rebuild</button><button class="btn" type="button" id="twhole" data-ic="fit">Fit</button>
         </div>
         <div id="now" role="status" hidden><b id="nowt"></b><p id="nowh"></p><p id="nown"></p><a id="nowg" target="_blank" rel="noopener" hidden></a></div>
         <div id="joblist"></div>
@@ -130,10 +142,10 @@
         <p class="hint">Names follow Park Tool. Lengths come from the 3D model, so use your old housing as the template.</p>
       </section>
       <section id="p-upgrades" role="tabpanel" aria-labelledby="t-upgrades" hidden>
-        <button class="btn" type="button" id="upall" hidden>All parts</button>
+        <button class="btn" type="button" id="upall" hidden data-ic="back">All parts</button>
         <p class="lead" id="uplead"></p>
         <div id="uplist"></div>
-        <div class="eng"><label for="eng">Search with</label><select id="eng"></select></div>
+        <div class="eng"><label for="eng" data-ic="search">Search with</label><select id="eng"></select></div>
         <div id="ownrow" hidden><label for="own">Search address, with %s where the words go</label><input id="own" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://shop.example/search?q=%s"><p class="chk" id="ownbad" hidden>Needs to start with https:// and contain %s. Using Google until then.</p></div>
         <p class="hint">Suggestions for this bike, not a guarantee. Measure the old part before you buy.</p>
       </section>
@@ -149,10 +161,10 @@
       <div id="fitted"></div>
       <h2>Keep it</h2>
       <div class="row">
-        <button class="btn" type="button" id="link">Copy link</button>
-        <button class="btn" type="button" id="shot">Save picture</button>
-        <button class="btn" type="button" id="pal">Save palette.json</button>
-        <button class="btn" type="button" id="reset">Reset all</button>
+        <button class="btn" type="button" id="link" data-ic="link">Copy link</button>
+        <button class="btn" type="button" id="shot" data-ic="photo">Save picture</button>
+        <button class="btn" type="button" id="pal" data-ic="save">Palette for Blender</button>
+        <button class="btn" type="button" id="reset" data-ic="reset">Reset</button>
       </div>
       <p class="hint">Put palette.json next to build_bike.py to render the same colours in Blender.</p>
       </section>
