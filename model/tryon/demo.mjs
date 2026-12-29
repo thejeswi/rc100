@@ -26,7 +26,7 @@ if (big) {
   { // every component laid out, nothing else in the picture
     const p = await b.newPage({ viewport: { width: 1350, height: 1150 }, deviceScaleFactor: 2.4, colorScheme: 'light' }); await p.goto(base + 'tryon/'); await p.waitForFunction(() => window.__td, null, { timeout: 60000 });
     await p.addStyleTag({ content: '.card, #dock, #toast { opacity: 0 !important; } :root { --stage: #e8ebef !important; }' }); await p.evaluate(() => { __view.fold(true); document.querySelector('#tall').click(); __td.finish(); document.querySelector('#twhole').click(); }); await wait(p, 9000); await p.screenshot({ path: `${big}/rc100-all-components.png` }); await p.close();
-    execFileSync('convert', [`${big}/rc100-all-components.png`, '-fuzz', '2%', '-trim', '+repage', '-bordercolor', '#e8ebef', '-border', '130', `${big}/rc100-all-components.png`]);
+    execFileSync('convert', [`${big}/rc100-all-components.png`, '-fuzz', '2%', '-trim', '+repage', '-bordercolor', '#DFE3E8', '-border', '130', `${big}/rc100-all-components.png`]);
     execFileSync('convert', [`${big}/rc100-all-components.png`, '-resize', '1400x', '-quality', '86', `${out}/components.webp`]);
   }
   const p = await b.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light' }); await p.goto(base + 'tryon/'); await p.waitForFunction(() => window.__td, null, { timeout: 60000 }); // link preview in chats

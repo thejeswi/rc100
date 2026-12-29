@@ -29,10 +29,14 @@ guessing compatibility.
 
 ## Screenshots
 
-![Home](screenshots/home.png)
-![3D bike](screenshots/tryon.png)
-![Parts inventory](screenshots/parts.png)
-![Care](screenshots/care.png)
+Every piece of the bike at its true relative size:
+
+![All pieces of the bike laid out](screenshots/rc100-all-components.png)
+
+<table>
+<tr><td width="25%"><img src="screenshots/rc100-try-colours.png" alt="Try new colours"><br>Try new colours</td><td width="25%"><img src="screenshots/rc100-take-apart.png" alt="Take the bike apart"><br>Take the bike apart</td><td width="25%"><img src="screenshots/rc100-inspect-a-part.png" alt="Look at one part"><br>Look at one part</td><td width="25%"><img src="screenshots/rc100-follow-a-cable.png" alt="Follow a cable"><br>Follow a cable</td></tr>
+<tr><td width="25%"><img src="screenshots/rc100-find-upgrades.png" alt="Find upgrades that fit"><br>Find upgrades that fit</td><td width="25%"><img src="screenshots/rc100-check-luggage-fit.png" alt="Check if luggage fits"><br>Check if luggage fits</td><td width="25%"><img src="screenshots/rc100-parts-list.png" alt="See every part"><br>See every part</td><td width="25%"><img src="screenshots/rc100-repair-guide.png" alt="Fix spongy brakes"><br>Fix spongy brakes</td></tr>
+</table>
 
 ## Pages
 
