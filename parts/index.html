@@ -461,7 +461,7 @@
         <span>The bike today</span>
         <a href="/rc100/model/" style="color:var(--gz);text-decoration:none">How it’s built →</a>
       </div>
-      <img class="hero-img" src="/rc100/model/rc100_hero.png" loading="lazy" decoding="async" alt="Triban RC100 3D OptiX render">
+      <img class="hero-img" src="/rc100/model/pics/rc100_hero.webp" loading="lazy" decoding="async" alt="Triban RC100 3D OptiX render">
     </div>
     <div class="panel">
       <div class="panel-h">
@@ -553,21 +553,21 @@
 
   const DEFAULT_BUILD = [
     { id: 'shifters', sys: 'Cockpit', slot: 'Shifters', name: 'microNEW 3×7 (L3 / R7) Brifters', brand: 'microNEW', origin: 'CN',
-      price: null, weight: 430, state: 'ok', thumb: '/rc100/model/crops/01-cockpit.png', photo: '/rc100/model/crops/01-cockpit.png',
+      price: null, weight: 430, state: 'ok', thumb: '/rc100/model/pics/01-cockpit.webp', photo: '/rc100/model/pics/01-cockpit.webp',
       spec: 'R7 indexed · L3 dummy · dual inner paddles',
       tags: ['7s', '31.8-bar'],
       kv: { Model: 'microNEW L3 / R7 (3×7)', Pull: 'Shimano 7s compatible', Housing: 'Shimano SIS OT41 external', Paddles: 'Dual tiered thumb/finger' },
       note: 'Verified from AliExpress product shot & cockpit photo. Left 3 clicks are dummy on 1×7.' },
 
     { id: 'rd', sys: 'Drivetrain', slot: 'Rear Derailleur', name: 'Shimano Altus RD-M310', brand: 'Shimano', origin: 'JP',
-      price: 23.99, weight: 310, state: 'ok', thumb: '/rc100/model/crops/03-rear-derailleur.png', photo: '/rc100/model/crops/03-rear-derailleur.png',
+      price: 23.99, weight: 310, state: 'ok', thumb: '/rc100/model/pics/03-rear-derailleur.webp', photo: '/rc100/model/pics/03-rear-derailleur.webp',
       spec: '7/8s · Max 34T · 43T cap · 13T/15T SmartCage',
       tags: ['7s', 'hg'],
       kv: { Model: 'RD-M310 SmartCage', Speed: '7/8-speed', 'Max Cog': '34T', Pulleys: '13T guide / 15T tension', Tip: 'Add cable end-cap crimp (frayed wire)' },
       note: 'Verified mounted on bike. Minor maintenance: inner cable tail is frayed — crimp an end-cap.' },
 
     { id: 'cassette', sys: 'Drivetrain', slot: 'Cassette', name: 'Shimano CS-HG200-7 (12–32T)', brand: 'Shimano', origin: 'JP',
-      price: 16.99, weight: 292, state: 'ok', thumb: '/rc100/model/crops/06-rear-hub.png', photo: '/rc100/model/crops/03-rear-derailleur.png',
+      price: 16.99, weight: 292, state: 'ok', thumb: '/rc100/model/pics/06-rear-hub.webp', photo: '/rc100/model/pics/03-rear-derailleur.webp',
       spec: '12-14-16-18-21-26-32T · HG spline · black',
       cogs: [12, 14, 16, 18, 21, 26, 32],
       tags: ['7s', 'hg'],
@@ -575,14 +575,14 @@
       note: 'Confirmed 12–32T from retail box & rear-wheel photos (16.99 €).' },
 
     { id: 'chain', sys: 'Drivetrain', slot: 'Chain', name: 'Shimano CN-HG71', brand: 'Shimano', origin: 'JP',
-      price: 18.99, weight: 324, state: 'ok', thumb: '/rc100/model/crops/03-rear-derailleur.png', photo: '/rc100/model/crops/03-rear-derailleur.png',
+      price: 18.99, weight: 324, state: 'ok', thumb: '/rc100/model/pics/03-rear-derailleur.webp', photo: '/rc100/model/pics/03-rear-derailleur.webp',
       spec: '6/7/8s HyperGlide · 116L · silver',
       tags: ['7s', 'hg'],
       kv: { Model: 'CN-HG71', Speed: '6/7/8-speed', Links: '116L', Pitch: '12.7mm (1/2")' },
       note: 'Confirmed from retail box & bike photos (18.99 €).' },
 
     { id: 'crank', sys: 'Drivetrain', slot: 'Crankset + Ring', name: 'BUCKLOS TRX + SNAIL 38T NW', brand: 'BUCKLOS / SNAIL', origin: 'CN',
-      price: null, weight: 710, state: 'ok', thumb: '/rc100/model/crops/02-crankset.png', photo: '/rc100/model/crops/02-crankset.png',
+      price: null, weight: 710, state: 'ok', thumb: '/rc100/model/pics/02-crankset.webp', photo: '/rc100/model/pics/02-crankset.webp',
       spec: '24mm HT-II · 104 BCD · 38T 7075-T6 NW',
       ring: 38,
       tags: ['bsa68', 'ht2', '104bcd'],
@@ -590,14 +590,14 @@
       note: 'Verified directly from photo! 38T 104 BCD gives great loaded climbing ratios (1.19–3.17).' },
 
     { id: 'bb', sys: 'Drivetrain', slot: 'Bottom Bracket', name: 'BSA 68 External Hollowtech II', brand: 'BUCKLOS / CN', origin: 'CN',
-      price: null, weight: 95, state: 'ok', thumb: '/rc100/model/crops/02-crankset.png', photo: '/rc100/model/crops/02-crankset.png',
+      price: null, weight: 95, state: 'ok', thumb: '/rc100/model/pics/02-crankset.webp', photo: '/rc100/model/pics/02-crankset.webp',
       spec: '1.37"×24 TPI · 68mm shell · 24mm ID',
       tags: ['bsa68', 'ht2'],
       kv: { Thread: 'BSA 1.37"×24 TPI', Shell: '68mm', Bearing: '24mm Hollowtech II (verified)', Tool: '16-notch 44mm' },
       note: 'Verified external Hollowtech II cups fitted with BUCKLOS TRX hollow spindle.' },
 
     { id: 'pedals', sys: 'Drivetrain', slot: 'Pedals', name: 'Shimano PD-EF202 Flat Pedal (rubber pads)', brand: 'Shimano', origin: 'JP',
-      price: null, weight: 360, state: 'ok', thumb: '/rc100/model/crops/02-crankset.png', photo: '/rc100/model/crops/02-crankset.png',
+      price: null, weight: 360, state: 'ok', thumb: '/rc100/model/pics/02-crankset.webp', photo: '/rc100/model/pics/02-crankset.webp',
       spec: '9/16"×20 TPI · silver alloy + rubber pad',
       tags: ['9/16'],
       kv: { Thread: '9/16" standard', Body: 'Silver alloy + diamond rubber pad', Reflectors: 'Integrated side' },
@@ -611,35 +611,35 @@
       note: 'Narrow-wide 38T ring keeps chain on without a front mech or chainguard.' },
 
     { id: 'brakes', sys: 'Brakes', slot: 'Rim Brakes', name: 'Black Dual-Pivot Road Calipers', brand: 'Triban / Promax', origin: 'Stock',
-      price: null, weight: 360, state: 'ok', thumb: '/rc100/model/crops/04-front-brake.png', photo: '/rc100/model/crops/04-front-brake.png',
+      price: null, weight: 360, state: 'ok', thumb: '/rc100/model/pics/04-front-brake.webp', photo: '/rc100/model/pics/04-front-brake.webp',
       spec: 'Long-reach road caliper · front & rear verified',
       tags: ['rim-brake'],
       kv: { Type: 'Dual-pivot rim caliper (verified!)', Finish: 'Matte black alloy', Pads: 'Road caliper pads (NOT V-brake)', Warning: 'V-brake shoes from haul do NOT fit' },
       note: 'Verified from front & rear photos: black dual-pivot road calipers on crown & seatstay bridge.' },
 
     { id: 'wheels', sys: 'Wheels', slot: 'Wheelset + Tyres', name: '700c QR Alloy · Schwalbe 37-622 Cream/Tan', brand: 'Triban / Schwalbe', origin: 'DE',
-      price: null, weight: 2280, state: 'ok', thumb: '/rc100/model/crops/06-rear-hub.png', photo: '/rc100/model/rc100_side.png',
+      price: null, weight: 2280, state: 'ok', thumb: '/rc100/model/pics/06-rear-hub.webp', photo: '/rc100/model/pics/rc100_side.webp',
       spec: 'QR 5×100/135 · black CNC rim · Schwalbe tan',
       tags: ['qr', 'rim-brake'],
       kv: { Axles: 'QR 5×100 F / 5×135 R (confirmed)', Rims: 'Black alloy w/ CNC silver brake track', Tyres: 'Schwalbe 37-622, cream/tan (“Urban Cruise”, probably Road Cruiser)', Valve: 'Presta SV' },
       note: 'Verified from photos: black rims with silver machined tracks + cream/tan Schwalbe commuter tyres.' },
 
     { id: 'cockpit-stem', sys: 'Cockpit', slot: 'Stem + Bar + Tape', name: 'Triban 100mm Stem · White/Black Tape', brand: 'Triban', origin: 'Stock',
-      price: null, weight: 475, state: 'ok', thumb: '/rc100/model/crops/08-headtube.png', photo: '/rc100/model/crops/01-cockpit.png',
+      price: null, weight: 475, state: 'ok', thumb: '/rc100/model/pics/08-headtube.webp', photo: '/rc100/model/pics/01-cockpit.webp',
       spec: '100mm stem · 31.8mm · white foam + black top tape',
       tags: ['31.8-bar'],
       kv: { Stem: 'Triban 100mm (stamped on faceplate)', Steerer: '1-1/8" threadless', Tape: 'White drops / black-wrapped tops', Accessories: 'GUB CNC phone mount + FUXON light' },
       note: 'Verified from cockpit photos: 100mm stem, GUB aluminum phone mount centered, FUXON headlight zip-tied left.' },
 
     { id: 'saddle', sys: 'Cockpit', slot: 'Saddle + Post', name: 'FISCHER R.E.Med Saddle, MTB version', brand: 'FISCHER', origin: 'DE',
-      price: null, weight: 760, state: 'ok', thumb: '/rc100/model/crops/07-saddle-post.png', photo: '/rc100/model/crops/07-saddle-post.png',
+      price: null, weight: 760, state: 'ok', thumb: '/rc100/model/pics/07-saddle-post.webp', photo: '/rc100/model/pics/07-saddle-post.webp',
       spec: '28 × 14 cm · memory foam · 27.2mm post',
       tags: ['seatpost'],
       kv: { Model: 'R.E.Med Memory Foam MTB (EAN 4008153856778)', Features: 'Central decompression cutout', Post: '27.2mm matte black alloy', Light: 'Clip-on red LED tail light on post' },
       note: 'Matched to the FISCHER product photos by its prints and shape.' },
 
     { id: 'accessories', sys: 'Cargo', slot: 'Fitted Accessories', name: 'ABUS Bordo + Cage + GUB + FUXON + Fender', brand: 'ABUS / GUB / FUXON', origin: 'DE',
-      price: null, weight: 1380, state: 'ok', thumb: null, photo: '/rc100/model/rc100_hero.png',
+      price: null, weight: 1380, state: 'ok', thumb: null, photo: '/rc100/model/pics/rc100_hero.webp',
       spec: 'Seat-tube lock · DT cage · front clip-on fender',
       tags: ['eyelets', '31.8-bar'],
       kv: { Lock: 'ABUS Bordo folding lock (seat tube bosses)', Bottle: 'Black wire cage (down tube bosses)', Cockpit: 'GUB CNC phone clamp + FUXON LED headlight', Fender: 'Short black clip-on front crown guard' },
@@ -929,7 +929,7 @@
   function buildRowHtml(p) {
     const cands = TRIES.filter(t => t.slotId === p.id && t.name !== p.name);
     const thumb = p.thumb
-      ? `<button class="thumb-btn" type="button" data-zoom="${esc(p.thumb)}" data-ztitle="${esc(p.slot + ' — ' + p.name)}" data-zmeta="${esc(p.spec)}" title="Zoom CAD render"><img src="${esc(p.thumb)}" loading="lazy" decoding="async" alt="${esc(p.slot)}"></button>`
+      ? `<button class="thumb-btn" type="button" data-zoom="${esc(p.thumb)}" data-ztitle="${esc(p.slot + ' — ' + p.name)}" data-zmeta="${esc(p.spec)}" title="Zoom CAD render"><img src="${esc(p.thumb.replace('.webp', '-s.webp'))}" loading="lazy" decoding="async" alt="${esc(p.slot)}"></button>`
       : `<span class="thumb-ph">${esc(p.sys.slice(0, 3).toUpperCase())}</span>`;
     const kvs = Object.entries(p.kv || {}).map(([k, v]) => `<div class="kv"><span class="kv-k">${esc(k)}</span><span class="kv-v">${esc(v)}</span></div>`).join('');
     const isCmp = compareList.some(x => x.key === 'fitted:' + p.id);

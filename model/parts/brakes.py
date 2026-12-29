@@ -18,12 +18,10 @@ import bpy, bmesh, math, os, sys
 from mathutils import Vector
 
 try:
-    from .common import (make_materials, bike_geo, link, cyl, annulus, sphere,
-                         torus, tube, loft, solo_render)
+    from .common import (make_materials, bike_geo, link, cyl, annulus, torus, tube, loft, solo_render)
 except ImportError:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from common import (make_materials, bike_geo, link, cyl, annulus, sphere,
-                        torus, tube, loft, solo_render)
+    from common import (make_materials, bike_geo, link, cyl, annulus, torus, tube, loft, solo_render)
 
 R_TRACK = 0.3065      # brake-track centre radius (track is 0.3032..0.3120)
 PAD_N = 11.0          # mm, pad centre in front of the frame face

@@ -18,10 +18,10 @@ if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 try:
     from .common import (make_mat, make_materials, bike_geo, link, smooth,
-                         cyl, annulus, sphere, box, tube, loft, solo_render)
+                         cyl, annulus, box, tube, loft, solo_render)
 except ImportError:
     from common import (make_mat, make_materials, bike_geo, link, smooth,
-                        cyl, annulus, sphere, box, tube, loft, solo_render)
+                        cyl, annulus, box, tube, loft, solo_render)
 
 _Y = Vector((0.0, 1.0, 0.0))
 

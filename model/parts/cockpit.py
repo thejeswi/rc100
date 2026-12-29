@@ -151,24 +151,6 @@ def _tape_step_rings(path, mat, name, spacing=0.022, start=0.012,
         acc += L
 
 
-def _hood_top_ridge(c0, c1, h0, h1, t, mat, name):
-    p = c0.lerp(c1, t)
-    hw = h0[0] * (1 - t) + h1[0] * t
-    hh = h0[1] * (1 - t) + h1[1] * t
-    T = (c1 - c0)
-    if T.length < 1e-7:
-        return None
-    T.normalize(); b1 = T.cross(Vector((0, 0, 1)))
-    if b1.length < 1e-5:
-        b1 = Vector((0, 1, 0))
-    b1.normalize(); b2 = b1.cross(T).normalized()
-    if b2.z < 0:
-        b2 = -b2
-    top = p + b2 * (hh * 0.985)
-    return tube([top - b1 * (hw * 0.68), top, top + b1 * (hw * 0.68)],
-                0.00062, mat, name, bevel_res=2)
-
-
 def _catmull(way, samples=8):
     n = len(way)
     P = [way[0] + (way[0] - way[1])] + list(way) + [way[-1] + (way[-1] - way[-2])]

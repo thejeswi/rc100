@@ -15,13 +15,13 @@ from mathutils import Vector, Matrix
 try:
     from .common import (
         make_mat, make_materials, bike_geo, link, smooth, cyl, annulus,
-        sphere, box, torus, tube, extrude_2d_y, solo_render,
+        box, torus, tube, extrude_2d_y, solo_render,
     )
 except ImportError:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from common import (
         make_mat, make_materials, bike_geo, link, smooth, cyl, annulus,
-        sphere, box, torus, tube, extrude_2d_y, solo_render,
+        box, torus, tube, extrude_2d_y, solo_render,
     )
 
 _HERE = os.path.dirname(os.path.abspath(__file__))

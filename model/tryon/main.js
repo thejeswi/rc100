@@ -83,8 +83,9 @@ let S = decode(location.hash) ?? clean(saved), goTo = goOf();
 /* ---------- scene ---------- */
 const stage = $('#stage');
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); }
+try { renderer = new THREE.WebGLRenderer({ antialias: true }); }
 catch { fail('This browser has no WebGL, so the 3D view can’t run. There are rendered pictures under How it’s built.'); throw new Error('no webgl'); }
+renderer.debug.checkShaderErrors = false; // the check makes the browser wait for every shader; turn it on when changing materials
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.toneMapping = THREE.NeutralToneMapping;
 stage.append(renderer.domElement);
@@ -100,7 +101,7 @@ const ctl = new OrbitControls(cam, renderer.domElement);
 Object.assign(ctl, { minDistance: 0.06, maxDistance: 9, maxPolarAngle: Math.PI * 0.56 });
 const ground = new THREE.Group(); scene.add(ground);
 { // soft contact shadow
-  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d', { willReadFrequently: true });
   const r = g.createRadialGradient(64, 64, 4, 64, 64, 62); r.addColorStop(0, 'rgba(0,0,0,.42)'); r.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = r; g.fillRect(0, 0, 128, 128);
   const m = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false });
@@ -191,8 +192,10 @@ async function load() {
   });
   const cloth = (c, r) => new THREE.MeshStandardMaterial({ color: new THREE.Color(...c), roughness: r, side: THREE.DoubleSide });
   const mats = { black: cloth([0.014, 0.014, 0.016], 0.82), white: addZone('tape', 'bar_tape_white', cloth([0.76, 0.75, 0.72], 0.86)) };
-  td = new Teardown(rig, meshes, tpl, scene, mats); window.__td = td; window.__view = { look, cam, ctl, draw, select, closer, run, frameBox, showRun, pick, tab, free, fold };
-  $('#msg').hidden = true; buildJobs(); buildRuns(); runsUi(); apply(); if (goTo) go(goTo);
+  td = new Teardown(rig, meshes, tpl, scene, mats);
+  await renderer.compileAsync(scene, cam);            // build all shaders side by side before the first picture
+  $('#msg').hidden = true; window.__td = td; window.__view = { look, cam, ctl, draw, select, closer, run, frameBox, showRun, pick, tab, free, fold };
+  buildJobs(); buildRuns(); runsUi(); apply(); if (goTo) go(goTo);
 }
 /* Links from other pages: #go=look | apart[.job] | cables[.F|R|S[.piece]] | see.piece */
 function go(to) {

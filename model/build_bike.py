@@ -11,7 +11,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 if OUT not in sys.path:
     sys.path.insert(0, OUT)
 from parts.common import make_materials, bike_geo
-from parts import altus_rd, brakes, cockpit, saddle_post, accessories
+from parts import brakes, cockpit, saddle_post, accessories
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 MODE = ARGS[0] if ARGS else 'preview'
 
@@ -32,21 +32,10 @@ def make_mat(name, color, metallic=0.0, rough=0.5, alpha=1.0):
     return m
 
 M_FRAME  = make_mat('frame_silver', (0.56, 0.58, 0.60), 0.70, 0.40)
-M_CLEAR  = make_mat('clear_reflector', (0.82, 0.84, 0.86), 0.0, 0.18)
-M_RED    = make_mat('red_reflector', (0.52, 0.02, 0.02), 0.0, 0.25)
-M_DISK   = make_mat('dork_disc', (0.86, 0.88, 0.90), 0.0, 0.30, alpha=0.22)
 M_BLACK  = make_mat('black_gloss',  (0.018, 0.018, 0.020), 0.25, 0.30)
-M_MATTE  = make_mat('black_matte',  (0.014, 0.014, 0.016), 0.0, 0.72)
-M_RUBBER = make_mat('rubber',       (0.016, 0.016, 0.018), 0.0, 0.86)
 M_DMETAL = make_mat('dark_metal',   (0.060, 0.062, 0.068), 0.85, 0.38)
-M_CASS   = make_mat('cassette_steel', (0.26, 0.27, 0.29), 0.85, 0.36)
 M_STEEL  = make_mat('steel',        (0.58, 0.60, 0.63), 1.0, 0.26)
-M_RIM    = make_mat('rim_silver',   (0.55, 0.57, 0.60), 0.9, 0.30)
 M_DECAL  = make_mat('decal_black',  (0.008, 0.008, 0.008), 0.0, 0.45)
-M_AMBER  = make_mat('amber',        (0.85, 0.35, 0.03), 0.0, 0.30)
-M_TAPE   = make_mat('bar_tape',     (0.012, 0.012, 0.014), 0.0, 0.82)
-M_TYRE_T = make_mat('tyre_cream_tan', (0.42, 0.30, 0.15), 0.0, 0.85)
-M_RIM_BK = make_mat('rim_black',      (0.024, 0.026, 0.030), 0.65, 0.34)
 M_FLOOR  = make_mat('floor',        (0.92, 0.92, 0.92), 0.0, 0.55)
 
 # ---------------------------------------------------------------- primitives
@@ -105,17 +94,6 @@ def annulus(center, r_out, r_in, depth, mat, name='annulus', seg=96):
             p.use_smooth = True
     return ob
 
-def sphere(center, radii, mat, name='sph', seg=24, rings=14, rot=None):
-    bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=1.0)
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
-    ob = bpy.data.objects.new(name, me); link(ob)
-    ob.data.materials.append(mat)
-    ob.location = center
-    ob.scale = radii
-    if rot: ob.rotation_euler = rot
-    smooth(ob)
-    return ob
 
 def box(center, dims, mat, name='box', rot=None, bevel=0.0):
     bm = bmesh.new()
@@ -178,57 +156,6 @@ def tube(points, r, mat, name='tube', bevel_res=3, cyclic=False, spline='POLY'):
 def poly(points, mat, name='poly'):  # flat ribbon for small parts
     return tube(points, 0.0001, mat, name)
 
-def gear_mesh(center, teeth, r_tip, r_root, thickness, mat, name='gear', hole_r=0.015, cutouts=0):
-    """Machined sprocket in the X-Z plane extruded along Y: crisp flat faces, trapezoid teeth."""
-    cx, cy, cz = center
-    y0, y1 = cy - thickness / 2, cy + thickness / 2
-    bm = bmesh.new()
-    p = 2 * math.pi / teeth
-    st = []                                   # root valley -> rising flank -> flat tip
-    for i in range(teeth):
-        a = i * p
-        st += [(a - 0.36 * p, r_root), (a - 0.13 * p, r_tip), (a + 0.13 * p, r_tip), (a + 0.36 * p, r_root)]
-    n = len(st)
-    def ring(r, use_st=False):
-        rs = [s[1] for s in st] if use_st else [r] * n
-        return ([bm.verts.new((cx + rs[i] * math.cos(st[i][0]), y0, cz + rs[i] * math.sin(st[i][0]))) for i in range(n)],
-                [bm.verts.new((cx + rs[i] * math.cos(st[i][0]), y1, cz + rs[i] * math.sin(st[i][0]))) for i in range(n)])
-    def cylwall(R):
-        for i in range(n):
-            j = (i + 1) % n
-            bm.faces.new((R[0][i], R[0][j], R[1][j], R[1][i]))
-    def cap(A, B):                            # flat annulus between inner ring A and outer ring B
-        for i in range(n):
-            j = (i + 1) % n
-            bm.faces.new((A[0][i], B[0][i], B[0][j], A[0][j]))
-            bm.faces.new((A[1][i], A[1][j], B[1][j], B[1][i]))
-    O, B = ring(0, True), ring(hole_r)
-    cylwall(O); cylwall(B)
-    if cutouts:
-        ub = hole_r + 0.005
-        rb = max(ub + 0.006, 0.72 * r_root)
-        U, C = ring(ub), ring(rb)
-        cylwall(U); cylwall(C); cap(B, U); cap(C, O)
-        for k in range(cutouts):              # radial spokes, real holes between them
-            a = 2 * math.pi * k / cutouts + 0.3
-            ca, sa = math.cos(a), math.sin(a)
-            cs = [(cx + rad * ca - tan * sa, cz + rad * sa + tan * ca)
-                  for rad, tan in ((ub - 0.001, -0.0026), (ub - 0.001, 0.0026),
-                                   (rb + 0.001, 0.0026), (rb + 0.001, -0.0026))]
-            A = [bm.verts.new((x, y0, z)) for x, z in cs]
-            Bv = [bm.verts.new((x, y1, z)) for x, z in cs]
-            for i in range(4):
-                j = (i + 1) % 4
-                bm.faces.new((A[i], A[j], Bv[j], Bv[i]))
-            bm.faces.new(A); bm.faces.new(Bv[::-1])
-    else:
-        cap(B, O)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
-    ob = bpy.data.objects.new(name, me); link(ob)
-    ob.data.materials.append(mat)
-    for f in ob.data.polygons: f.use_smooth = False
-    return ob
 
 def loft(sections, mat, name='loft', smooth_sides=False):
     """Skin equal-length rings of points into a capped solid (used for crank/spider arms)."""
@@ -272,7 +199,6 @@ CHAIN_Y = -0.0479                                  # lines up with the 21T middl
 
 print('FA', tuple(round(v,4) for v in FA), 'HT_BOT', tuple(round(v,4) for v in HT_BOT))
 
-def yv(p, y): return Vector((p[0], y, p[2]))
 
 # ---- frame
 cyl(HT_BOT, HT_TOP, 0.0225, M_FRAME, 'head_tube', seg=32)
@@ -397,9 +323,9 @@ G_PARTS = bike_geo()
 C = G_PARTS['C']
 S = G_PARTS['S']
 
-# ---- Import three.js-generated drivetrain.glb (BUCKLOS TRX crankset + 38T ring + CS-HG200-7 + Altus RD-M310 + CN-HG71 chain)
+# ---- Import three.js-generated drivetrain_v3.glb (BUCKLOS TRX crankset + 38T ring + CS-HG200-7 + Altus RD-M310 + CN-HG71 chain)
 _preexist = set(bpy.data.objects)
-bpy.ops.import_scene.gltf(filepath=os.path.join(OUT, 'parts', 'drivetrain.glb'))
+bpy.ops.import_scene.gltf(filepath=os.path.join(OUT, 'parts', 'drivetrain_v3.glb'))
 for _ob in list(bpy.data.objects):
     if _ob not in _preexist and _ob.parent is None:
         _ob.location.z += BB.z

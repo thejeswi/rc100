@@ -9,15 +9,10 @@ if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 try:
     from .common import (make_mat, make_materials, bike_geo, cyl, annulus,
-                         sphere, box, tube, loft, solo_render)
+                         box, tube, loft, solo_render)
 except ImportError:
     from common import (make_mat, make_materials, bike_geo, cyl, annulus,
-                        sphere, box, tube, loft, solo_render)
-
-
-def _ss(a, b, x):
-    t = max(0.0, min(1.0, (x - a) / (b - a)))
-    return t * t * (3.0 - 2.0 * t)
+                        box, tube, loft, solo_render)
 
 
 def _super_loop(hw, hh, n=24, exp=3.2):
@@ -28,53 +23,6 @@ def _super_loop(hw, hh, n=24, exp=3.2):
         pts.append((hw * math.copysign(abs(c) ** p, c),
                     hh * math.copysign(abs(s) ** p, s)))
     return pts
-
-
-def _ring_prism_yz(center, hw, hh, ihw, ihh, depth, mat, name='ring', n=32, exp=3.2):
-    cx, cy, cz = center
-    xs = (cx - depth * 0.5, cx + depth * 0.5)
-    outer, inner = _super_loop(hw, hh, n, exp), _super_loop(ihw, ihh, n, exp)
-    bm = bmesh.new()
-    O = [[bm.verts.new((x, cy + y, cz + z)) for y, z in outer] for x in xs]
-    I = [[bm.verts.new((x, cy + y, cz + z)) for y, z in inner] for x in xs]
-    for i in range(n):
-        j = (i + 1) % n
-        bm.faces.new((O[0][i], O[0][j], O[1][j], O[1][i]))
-        bm.faces.new((I[0][j], I[0][i], I[1][i], I[1][j]))
-        bm.faces.new((O[0][i], I[0][i], I[0][j], O[0][j]))
-        bm.faces.new((O[1][j], I[1][j], I[1][i], O[1][i]))
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
-    ob = bpy.data.objects.new(name, me)
-    bpy.context.collection.objects.link(ob)
-    ob.data.materials.append(mat)
-    for f in ob.data.polygons:
-        if len(f.vertices) == 4:
-            f.use_smooth = True
-    return ob
-
-
-def _prism_x(yc, zc, hw, hh, x0, x1, mat, name='prism', n=28, exp=3.2):
-    loop = _super_loop(hw, hh, n, exp)
-    secs = [[Vector((x, yc + y, zc + z)) for y, z in loop] for x in (x0, x1)]
-    return loft(secs, mat, name, smooth_sides=True, cap_ends=True)
-
-
-def _rounded_block(center, hx, hy, hz, mat, name='socket', exp=3.2, n=24):
-    """Crisp molded block with rounded superellipse ends along X."""
-    loop = _super_loop(hy, hz, n, exp)
-    secs = []
-    for dx, sc in [(-hx, 0.55), (-hx * 0.82, 0.90), (-hx * 0.30, 1.0),
-                   (hx * 0.30, 1.0), (hx * 0.82, 0.90), (hx, 0.55)]:
-        secs.append([Vector((center.x + dx, center.y + y * sc,
-                             center.z + z * sc)) for y, z in loop])
-    return loft(secs, mat, name, smooth_sides=True, cap_ends=True)
-
-
-def _bez(p0, p1, p2, p3, t):
-    u = 1.0 - t
-    return (p0 * u**3 + p1 * (3 * u * u * t) +
-            p2 * (3 * u * t * t) + p3 * t**3)
 
 
 def _swept_tube(points, r, mat, name='tube', seg=14, cyclic=False):
@@ -161,35 +109,6 @@ def _lobed_knob(center, axis, r_out, r_in, depth, mat, name='knob',
     return ob
 
 
-def _emboss_text(body, loc, x_ax, up_hint, size, extrude, mat,
-                 name='emboss_text', spacing=1.0):
-    """Extruded subtle embossed lettering laid on a tangent surface."""
-    cu = bpy.data.curves.new(name, 'FONT')
-    cu.body = body
-    cu.size = size
-    cu.align_x = 'CENTER'
-    cu.align_y = 'CENTER'
-    cu.extrude = extrude
-    cu.space_character = spacing
-    try:
-        cu.offset = 0.00004
-    except Exception:
-        pass
-    x_ax = Vector(x_ax).normalized()
-    up = Vector(up_hint)
-    y_ax = (up - x_ax * up.dot(x_ax)).normalized()
-    z_ax = x_ax.cross(y_ax).normalized()
-    ob = bpy.data.objects.new(name, cu)
-    bpy.context.collection.objects.link(ob)
-    ob.data.materials.append(mat)
-    p = Vector(loc)
-    ob.matrix_world = Matrix(((x_ax.x, y_ax.x, z_ax.x, p.x),
-                              (x_ax.y, y_ax.y, z_ax.y, p.y),
-                              (x_ax.z, y_ax.z, z_ax.z, p.z),
-                              (0.0, 0.0, 0.0, 1.0)))
-    return ob
-
-
 def build(M, G):
     ST_TOP, V, POST_TOP = G['ST_TOP'], G['V'].copy(), G['POST_TOP']
     base = POST_TOP.z
@@ -243,7 +162,6 @@ def build(M, G):
     loft(hump, M['MATTE'], 'seatpost_head_front', smooth_sides=True, cap_ends=True)
 
     # ---- one-bolt rail clamp ----
-    rail_z = base + 0.0165
 
     def arc(yc, R, angs):
         return [(yc + R * math.cos(math.radians(a)),

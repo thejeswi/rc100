@@ -17,10 +17,10 @@ if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 try:
     from .common import (make_mat, make_materials, bike_geo, link, smooth,
-                         cyl, annulus, sphere, box, tube, loft, solo_render)
+                         cyl, annulus, box, tube, loft, solo_render)
 except ImportError:
     from common import (make_mat, make_materials, bike_geo, link, smooth,
-                        cyl, annulus, sphere, box, tube, loft, solo_render)
+                        cyl, annulus, box, tube, loft, solo_render)
 
 _Y = Vector((0.0, 1.0, 0.0))
 
@@ -48,18 +48,6 @@ def _hex_bolt(base, axis, radius, length, mat, name, socket_mat=None,
         p + ax * (h + length + 0.00018), radius * 0.48,
         socket_mat or mat, f'{name}_socket', seg=seg, smooth_shade=False)
     return h + length
-
-
-def _ring_loop(center, axis, R, wire_r, mat, name, n=30, wire_seg=10):
-    """Closed thin metal wire loop around a tube axis."""
-    ax = Vector(axis).normalized()
-    ref = _Y if abs(ax.y) < 0.9 else Vector((1, 0, 0))
-    e1 = ax.cross(ref).normalized()
-    e2 = ax.cross(e1).normalized()
-    c = Vector(center)
-    pts = [c + e1 * (R * math.cos(2 * math.pi * k / n)) +
-           e2 * (R * math.sin(2 * math.pi * k / n)) for k in range(n)]
-    return tube(pts, wire_r, mat, name, bevel_res=2, cyclic=True, spline='POLY')
 
 
 def _text_obj(body, loc, x_ax, y_ax, z_ax, size, extrude, mat, name,
@@ -114,7 +102,6 @@ def build(M, G):
     r_dt0, r_dt1 = 0.0215, 0.0245
 
     # match the bottle cage boss spacing in parts/carriers.py
-    boss_dt = 0.064
     from .carriers import CAGE_BOLTS, LOCK_BOLTS
     dt_ts = tuple(u * .001 / L_dt for u in CAGE_BOLTS)
     boss_pad_h = 0.0015

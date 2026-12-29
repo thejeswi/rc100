@@ -34,9 +34,6 @@
   h2 { font-size: 13px; font-weight: 600; letter-spacing: .02em; text-transform: none; color: var(--muted);
        margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
   p { margin: 0 0 .8em; max-width: 72ch; }
-  .refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .refs img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
-  @media (max-width: 640px) { .refs { grid-template-columns: 1fr; } }
   .crops { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .crops img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
   @media (max-width: 640px) { .crops { grid-template-columns: 1fr; } }
@@ -70,12 +67,12 @@
   <p class="jump"><a href="#files">Downloads</a><a href="#refs">References</a><a href="#how">How it was built</a><a href="#log">Build log</a><a href="#close">Close-ups</a></p>
 
   <figure>
-    <img src="rc100_hero.png" alt="3D render of the silver Triban RC100, three-quarter front drive side view">
+    <img src="pics/rc100_hero.webp" width="1200" height="800" alt="3D render of the silver Triban RC100, three-quarter front drive side view">
     <figcaption>Hero — 3/4 front, drive side. 1200×800, Cycles 96 samples + OpenImageDenoise, rendered on the RTX 4070 (OptiX).</figcaption>
   </figure>
 
   <figure>
-    <img src="rc100_side.png" alt="Side view render of the Triban RC100 model">
+    <img src="pics/rc100_side.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Side view render of the Triban RC100 model">
     <figcaption>Side — near-orthographic. 1200×800, Cycles 64 samples + OpenImageDenoise.</figcaption>
   </figure>
 
@@ -117,14 +114,14 @@
 
   <h2 id="close">Close-ups</h2>
   <div class="crops">
-    <figure><img src="crops/01-cockpit.png" alt="Cockpit close-up"><figcaption>01 · cockpit — microNEW 3×7 brifters, GUB phone mount, FUXON light, dual-tone tape</figcaption></figure>
-    <figure><img src="crops/02-crankset.png" alt="Crankset close-up"><figcaption>02 · crankset — BUCKLOS TRX 38T, 104 BCD spider, platform pedal</figcaption></figure>
-    <figure><img src="crops/03-rear-derailleur.png" alt="Rear derailleur and cassette close-up"><figcaption>03 · rear derailleur — Altus RD-M310, CS-HG200-7 12–32T, CN-HG71 chain</figcaption></figure>
-    <figure><img src="crops/04-front-brake.png" alt="Front brake close-up"><figcaption>04 · front brake — dual-pivot caliper, cartridge pads on track</figcaption></figure>
-    <figure><img src="crops/05-rear-brake.png" alt="Rear brake close-up"><figcaption>05 · rear brake — bridge mount on the seatstays</figcaption></figure>
-    <figure><img src="crops/06-rear-hub.png" alt="Rear hub close-up"><figcaption>06 · rear hub — cassette, 73.5 mm spoke-protector disc, crossed spokes</figcaption></figure>
-    <figure><img src="crops/07-saddle-post.png" alt="Saddle and seatpost close-up"><figcaption>07 · saddle + seatpost — FISCHER R.E.Med MTB, rails, one-bolt clamp (assumed), LED tail light</figcaption></figure>
-    <figure><img src="crops/08-headtube.png" alt="Head tube and cable routing close-up"><figcaption>08 · head tube — spacers, stem, cables</figcaption></figure>
+    <figure><img src="pics/01-cockpit.webp" width="640" height="480" loading="lazy" decoding="async" alt="Cockpit close-up"><figcaption>01 · cockpit — microNEW 3×7 brifters, GUB phone mount, FUXON light, dual-tone tape</figcaption></figure>
+    <figure><img src="pics/02-crankset.webp" width="640" height="480" loading="lazy" decoding="async" alt="Crankset close-up"><figcaption>02 · crankset — BUCKLOS TRX 38T, 104 BCD spider, platform pedal</figcaption></figure>
+    <figure><img src="pics/03-rear-derailleur.webp" width="640" height="480" loading="lazy" decoding="async" alt="Rear derailleur and cassette close-up"><figcaption>03 · rear derailleur — Altus RD-M310, CS-HG200-7 12–32T, CN-HG71 chain</figcaption></figure>
+    <figure><img src="pics/04-front-brake.webp" width="640" height="480" loading="lazy" decoding="async" alt="Front brake close-up"><figcaption>04 · front brake — dual-pivot caliper, cartridge pads on track</figcaption></figure>
+    <figure><img src="pics/05-rear-brake.webp" width="640" height="480" loading="lazy" decoding="async" alt="Rear brake close-up"><figcaption>05 · rear brake — bridge mount on the seatstays</figcaption></figure>
+    <figure><img src="pics/06-rear-hub.webp" width="640" height="480" loading="lazy" decoding="async" alt="Rear hub close-up"><figcaption>06 · rear hub — cassette, 73.5 mm spoke-protector disc, crossed spokes</figcaption></figure>
+    <figure><img src="pics/07-saddle-post.webp" width="640" height="480" loading="lazy" decoding="async" alt="Saddle and seatpost close-up"><figcaption>07 · saddle + seatpost — FISCHER R.E.Med MTB, rails, one-bolt clamp (assumed), LED tail light</figcaption></figure>
+    <figure><img src="pics/08-headtube.webp" width="640" height="480" loading="lazy" decoding="async" alt="Head tube and cable routing close-up"><figcaption>08 · head tube — spacers, stem, cables</figcaption></figure>
   </div>
 
   <h2>Deliberately simplified</h2>

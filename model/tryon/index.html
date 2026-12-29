@@ -7,6 +7,11 @@
 <title>3D bike — RC100</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/rc100/shared/nav.css">
+<!-- fetch the model alongside the code, not after it -->
+<link rel="modulepreload" href="main.js">
+<link rel="preload" href="rc100-web.glb" as="fetch" crossorigin>
+<link rel="preload" href="rig.json" as="fetch" crossorigin>
+<link rel="preload" href="fit.json" as="fetch" crossorigin>
 <style>
   :root { color-scheme: light dark; --bg:#f4f6f8; --surf:#fff; --surf2:#eef1f5; --ink:#111827; --muted:#4b5563; --line:#d4dae2; --line2:#8a95a3;
     --stage:#dfe3e8; --sel:#1d4ed8; --ok:#146c3a; --warn:#9a5700; --bad:#b42318; }

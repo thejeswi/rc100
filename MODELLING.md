@@ -105,3 +105,11 @@ Prints and texture are projected onto the cover and follow any change.
 Its height and set-back come from `tools/photo_camera_06.py`, which solves the camera of photo 06. Expect about 10 mm of error.
 The seatpost head (set back, one bolt from below) follows photo 06 and Decathlon's picture of the stock bike.
 The bolt itself is hidden in the owner's photo. The tail light is 68 x 33 mm from the same camera; its width is a guess.
+
+## Keeping the page fast
+
+Pipeline: `build_bike.py -- final`, `inspect.py`, `export_web.py`, `slim_web.py`, then `./build_web.sh`.
+- `slim_web.py` drops triangles buried inside the same piece and stores repeated shapes once. It never changes a visible surface.
+  If a new part shows a hole on the page, add its piece name to `WHOLE` in that file.
+- Pages use the WebP files that `pics.py` makes in `model/pics/`. Never link a page to the PNG renders: they are ten times bigger.
+- `tryon/main.js` turns shader error checks off. Turn them on (`checkShaderErrors`) while changing materials.

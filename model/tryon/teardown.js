@@ -317,7 +317,7 @@ export class Teardown {
     }
     const box = new THREE.Box3();
     for (const p of this.pieces.values()) {
-      box.setFromObject(p.g); p.box = box.clone(); p.mid = box.getCenter(V());
+      box.setFromObject(p.g, p.g.children.some(m => Math.abs(m.quaternion.w) < .9999)); p.box = box.clone(); p.mid = box.getCenter(V());
     }
     const ch = this.pieces.get('chain'); ch.box = new THREE.Box3().setFromPoints(rig.chain.rollers.map(p => conv(V(...p)))).expandByScalar(0.006); ch.mid = ch.box.getCenter(V()); // links are instanced: measure the rollers
     for (const o of this.ops) for (const [who, mv, opt] of o.do) {

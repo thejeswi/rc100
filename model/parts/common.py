@@ -48,7 +48,7 @@ def make_mat(name, color, metallic=0.0, rough=0.5, alpha=1.0):
 def make_materials():
     return {
         'FRAME':  make_mat('frame_silver',    (0.56, 0.58, 0.60), 0.70, 0.40),
-        'CLEAR':  make_mat('clear_reflector', (0.86, 0.88, 0.90), 0.05, 0.14),
+        'CLEAR':  make_mat('clear_reflector', (0.82, 0.84, 0.86), 0.0, 0.18),
         'RED':    make_mat('red_reflector',   (0.58, 0.02, 0.02), 0.05, 0.22),
         'DISK':   make_mat('dork_disc',       (0.86, 0.88, 0.90), 0.00, 0.30, alpha=0.22),
         'BLACK':  make_mat('black_gloss',     (0.018, 0.018, 0.020), 0.25, 0.26),
@@ -184,20 +184,6 @@ def annulus(center, r_out, r_in, depth, mat, name='annulus', seg=64, axis='Y'):
     return ob
 
 
-def sphere(center, radii, mat, name='sph', seg=24, rings=14, rot=None):
-    bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=1.0)
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
-    ob = bpy.data.objects.new(name, me); link(ob)
-    ob.data.materials.append(mat)
-    ob.location = center
-    ob.scale = radii
-    if rot:
-        ob.rotation_euler = rot
-    smooth(ob)
-    return ob
-
-
 def box(center, dims, mat, name='box', rot=None, bevel=0.0):
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
@@ -311,61 +297,6 @@ def extrude_2d_y(pts_xz, y_center, thickness, mat, name='plate', bevel=0.0):
     ob.data.materials.append(mat)
     if bevel:
         md = ob.modifiers.new('bev', 'BEVEL'); md.width = bevel; md.segments = 2
-    for f in ob.data.polygons:
-        f.use_smooth = False
-    return ob
-
-
-def gear_mesh(center, teeth, r_tip, r_root, thickness, mat, name='gear', hole_r=0.015, cutouts=0, spoke_half=0.0026):
-    """Machined sprocket in the X-Z plane extruded along Y: 4-point flat-valley trapezoid teeth."""
-    cx, cy, cz = center
-    y0, y1 = cy - thickness / 2, cy + thickness / 2
-    bm = bmesh.new()
-    p = 2 * math.pi / teeth
-    st = []
-    for i in range(teeth):
-        a = i * p
-        st += [(a - 0.36 * p, r_root), (a - 0.13 * p, r_tip),
-               (a + 0.13 * p, r_tip),  (a + 0.36 * p, r_root)]
-    n = len(st)
-    def ring(r, use_st=False):
-        rs = [s[1] for s in st] if use_st else [r] * n
-        return ([bm.verts.new((cx + rs[i] * math.cos(st[i][0]), y0, cz + rs[i] * math.sin(st[i][0]))) for i in range(n)],
-                [bm.verts.new((cx + rs[i] * math.cos(st[i][0]), y1, cz + rs[i] * math.sin(st[i][0]))) for i in range(n)])
-    def cylwall(R):
-        for i in range(n):
-            j = (i + 1) % n
-            bm.faces.new((R[0][i], R[0][j], R[1][j], R[1][i]))
-    def cap(A, B):
-        for i in range(n):
-            j = (i + 1) % n
-            bm.faces.new((A[0][i], B[0][i], B[0][j], A[0][j]))
-            bm.faces.new((A[1][i], A[1][j], B[1][j], B[1][i]))
-    O, B = ring(0, True), ring(hole_r)
-    cylwall(O); cylwall(B)
-    if cutouts:
-        ub = hole_r + 0.0045
-        rb = max(ub + 0.005, 0.72 * r_root)
-        U, C = ring(ub), ring(rb)
-        cylwall(U); cylwall(C); cap(B, U); cap(C, O)
-        for k in range(cutouts):
-            a = 2 * math.pi * k / cutouts + 0.3
-            ca, sa = math.cos(a), math.sin(a)
-            cs = [(cx + rad * ca - tan * sa, cz + rad * sa + tan * ca)
-                  for rad, tan in ((ub - 0.001, -spoke_half), (ub - 0.001, spoke_half),
-                                   (rb + 0.001, spoke_half),  (rb + 0.001, -spoke_half))]
-            A = [bm.verts.new((x, y0, z)) for x, z in cs]
-            Bv = [bm.verts.new((x, y1, z)) for x, z in cs]
-            for i in range(4):
-                j = (i + 1) % 4
-                bm.faces.new((A[i], A[j], Bv[j], Bv[i]))
-            bm.faces.new(A); bm.faces.new(Bv[::-1])
-    else:
-        cap(B, O)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
-    ob = bpy.data.objects.new(name, me); link(ob)
-    ob.data.materials.append(mat)
     for f in ob.data.polygons:
         f.use_smooth = False
     return ob
