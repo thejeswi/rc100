@@ -1,4 +1,4 @@
 <!doctype html>
 <meta charset="utf-8"><title>RC100</title>
-<script>var h=location.hash,m=/^#part-(.+)$/.exec(h);location.replace('/rc100/app/'+(m?'#go=upgrades.'+m[1]:h?'#go=upgrades':''));</script>
-<p>The parts table has moved to the <a href="/rc100/app/#go=upgrades">new app</a>.</p>
+<script>var h=location.hash,m=/^#part-(.+)$/.exec(h),l={'#mounts':'.mounts','#wish':'.wish','#shelf':'.off'};location.replace('/rc100/app/#go=parts'+(m?'.'+m[1]:l[h]||''));</script>
+<p>The parts list has moved to the <a href="/rc100/app/#go=parts">new app</a>.</p>

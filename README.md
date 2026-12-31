@@ -1,58 +1,31 @@
-# RC100 Workshop
+# Bikes in 3D
 
-Interactive workshop for a modified **Triban RC100** — live at
-**https://thejeswi.github.io/rc100/**.
+Live at **https://thejeswi.github.io/rc100/**
 
-## What it is for
+My own Triban RC100 and five popular gravel bikes, at true size. Turn them, recolour them, see every part and what fits.
 
-I want one place to keep an **inventory of my bike parts** and **try combinations**
-before buying or bolting anything on:
+![All bikes](screenshots/all-bikes.webp)
 
-- **Inventory** — every part on the bike today with brand, spec, weight, price and
-  where it sits: frame, cockpit, drivetrain, brakes, wheels, cargo/accessories.
-  Plus a shelf for spares and take-offs, and a wishlist of parts I might buy.
-- **Mount map** — every interface on the bike (eyelets, thread sizes, clamp
-  diameters, seatpost, steerer, axle, brake mounts) with state `ok` / `unknown` /
-  `none`, so I can see what can bolt where.
-- **Try combinations** — before fitting a candidate part, check it against the
-  current build and the mount map: speed class, bottom bracket standard, hub spacing,
-  rack/pannier clearance, tyre clearance, brake type. The try-on report says what
-  fits, what needs a check, and what breaks; "fit anyway" keeps warnings visible.
-- **3D bike** — a photo-matched 3D model of the actual bike (1×7, drop bar, rim
-  brakes, 37 mm tyres, racks, lock, lights) that can be recoloured, taken apart and used
-  to follow cables and repairs.
-
-The goal is a small personal "bike configurator" backed by real data for this frame:
-know what is fitted, what I own, what I could fit, and what it costs — without
-guessing compatibility.
-
-## Screenshots
-
-Every piece of the bike at its true relative size:
-
-![All pieces of the bike laid out](screenshots/rc100-all-components.png)
-
-<table>
-<tr><td width="25%"><img src="screenshots/rc100-try-colours.png" alt="Try new colours"><br>Try new colours</td><td width="25%"><img src="screenshots/rc100-take-apart.png" alt="Take the bike apart"><br>Take the bike apart</td><td width="25%"><img src="screenshots/rc100-inspect-a-part.png" alt="Look at one part"><br>Look at one part</td><td width="25%"><img src="screenshots/rc100-follow-a-cable.png" alt="Follow a cable"><br>Follow a cable</td></tr>
-<tr><td width="25%"><img src="screenshots/rc100-find-upgrades.png" alt="Find upgrades that fit"><br>Find upgrades that fit</td><td width="25%"><img src="screenshots/rc100-check-luggage-fit.png" alt="Check if luggage fits"><br>Check if luggage fits</td><td width="25%"><img src="screenshots/rc100-table-view.png" alt="See it as a table"><br>See it as a table</td></tr>
-</table>
-
-## Pages
-
-| Page | What |
+| Bike | What you can do |
 |---|---|
-| `/rc100/` | Home: pick a job |
-| `/rc100/tryon/` | 3D bike: colours, take apart, cables |
-| `/rc100/parts/` | Parts inventory, mounts, shelf, wishlist, try-on |
-| `/rc100/model/` | How the 3D model was built, downloads, references |
+| **Triban RC100** (mine, modified) | Take it apart in 52 jobs, follow every cable, colours, luggage, parts, wish list, mounts, upgrades |
+| Canyon Grizl 7 · Specialized Diverge 4 Comp Alloy · Trek Checkpoint ALR 5 · Giant Revolt 1 · Cube Nuroad Race | Colours, parts, mounts, upgrades that fit |
 
-The reference page links to the pictures used; they are not copied here.
+![Parts of the RC100](screenshots/parts.webp)
+
+Colours and views are in the address, so every setup can be shared as a link. `#bike=grizl` opens a bike, `#go=parts` its parts, `#go=bikes` the list.
+
+## How sure are the facts?
+
+- **RC100:** read from the real bike and its photos. What was never measured says so.
+- **Gravel bikes:** from each maker's own page, linked in the About window. Frame angles and lengths follow the size tables; the shapes of the parts are simplified. Not made or checked by the makers. Names belong to their owners.
+- Fit advice is a starting point. Check your own bike before you buy.
 
 ## Source
 
-- `model/build_bike.py` and `model/parts/*.py` build the bike in Blender 4.3. `drivetrain_v3.glb` comes from `model/drivetrain_studio_v3.html`.
-- `model/export_web.py` and `model/build_web.sh` turn it into the web model.
-- `model/tryon/` is the source of the 3D bike page. `tryon/` is the built copy.
-- `shared/nav.py` writes the navigation into every page.
+- `app/` is the built site: static files, no server, no tracking. Built with TypeScript, Preact and three.js.
+- `model/gravel/` builds the gravel bikes from their size tables.
+- `model/build_bike.py` and `model/parts/*.py` build the RC100 in Blender 4.3; `model/export_web.py` and `model/slim_web.py` turn it into the web model. `drivetrain_v3.glb` comes from `model/drivetrain_studio_v3.html`.
 - `MODELLING.md` has the measuring method, known estimates and lessons. The owner's photos it mentions are not in this repo.
-- The full model, `rc100.glb`, is a download on the [Releases page](https://github.com/thejeswi/rc100/releases/latest). It is not in the repo. The 3D page uses the small `tryon/rc100-web.glb`.
+- The full RC100 model, `rc100.glb`, is on the [Releases page](https://github.com/thejeswi/rc100/releases/latest).
+- `tryon/`, `parts/` and `care/` only forward old links to the app.

@@ -3,7 +3,33 @@
   "bikes": [
     {
       "id": "rc100",
-      "name": "Triban RC100"
+      "name": "Triban RC100",
+      "line": "My own bike · 1×7 · take it apart, follow the cables"
+    },
+    {
+      "id": "grizl",
+      "name": "Canyon Grizl 7",
+      "line": "Aluminium · 2×11 · tyres up to 50 mm"
+    },
+    {
+      "id": "diverge",
+      "name": "Specialized Diverge 4 Comp Alloy",
+      "line": "Aluminium · 1×12 · shock in the front · 10.6 kg"
+    },
+    {
+      "id": "checkpoint",
+      "name": "Trek Checkpoint ALR 5 Gen 3",
+      "line": "Aluminium · 1×12 · mounts everywhere · 9.9 kg"
+    },
+    {
+      "id": "revolt",
+      "name": "Giant Revolt 1",
+      "line": "Aluminium · 2×10 · tyres up to 53 mm · 10.4 kg"
+    },
+    {
+      "id": "nuroad",
+      "name": "Cube Nuroad Race",
+      "line": "Aluminium · 2×12 · hidden cables · 10.4 kg"
     }
   ]
 }

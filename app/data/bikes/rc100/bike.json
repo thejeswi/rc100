@@ -27,12 +27,46 @@
     "lead": "One real bike, rebuilt in 3D. Turn it, take it apart, and find parts that fit.",
     "what": "What you can do",
     "items": [
-      { "title": "Try new colours", "text": "Share the result as a link.", "go": "look" },
-      { "title": "Take the bike apart", "text": "52 jobs in the right order.", "go": "apart" },
-      { "title": "Tap any part", "text": "See it alone or take it off.", "go": "see.rd_body" },
-      { "title": "Follow every cable", "text": "From the lever to the end cap.", "go": "cables" },
-      { "title": "Find upgrades that fit", "text": "What to match, check and search for.", "go": "upgrades" },
-      { "title": "Check if luggage fits", "text": "Racks, bags and mudguards.", "go": "look" }
+      {
+        "title": "Try new colours",
+        "text": "Share the result as a link.",
+        "go": "look"
+      },
+      {
+        "title": "Take the bike apart",
+        "text": "52 jobs in the right order.",
+        "go": "apart"
+      },
+      {
+        "title": "Tap any part",
+        "text": "See it alone or take it off.",
+        "go": "see.rd_body"
+      },
+      {
+        "title": "Follow every cable",
+        "text": "From the lever to the end cap.",
+        "go": "cables"
+      },
+      {
+        "title": "See every part",
+        "text": "Fitted, spare and wished for.",
+        "go": "parts"
+      },
+      {
+        "title": "Find upgrades that fit",
+        "text": "What to match, check and search for.",
+        "go": "upgrades"
+      },
+      {
+        "title": "Check if luggage fits",
+        "text": "Racks, bags and mudguards.",
+        "go": "look"
+      },
+      {
+        "title": "Look at other bikes",
+        "text": "Five popular gravel bikes.",
+        "go": "bikes"
+      }
     ]
   },
   "about": {
@@ -45,16 +79,28 @@
       {
         "title": "Behind the model",
         "links": [
-          { "label": "How the 3D model is built, and downloads", "href": "../model/" },
-          { "label": "Reference pictures", "href": "../model/refs.html" }
+          {
+            "label": "How the 3D model is built, and downloads",
+            "href": "../model/"
+          },
+          {
+            "label": "Reference pictures",
+            "href": "../model/refs.html"
+          }
         ]
       },
       {
         "title": "Stock RC100 today",
         "text": "Still Decathlon's entry-level road bike (checked Dec 2026): 6061 aluminium frame, steel fork, 1×7 microSHIFT with 44T chainring and 12–28T cassette, Tektro rim brakes, 700×32 tyres, about 11.3 kg, roughly €300–400. Drop-bar and flat-bar versions.",
         "links": [
-          { "label": "Decathlon listing", "href": "https://www.decathlon.in/p/8825221/road-bike-triban-rc100-drop-bar-integrated-shifters-7-speed-aluminium-frame" },
-          { "label": "Thailand listing", "href": "https://www.decathlon.co.th/en-TH/p/triban-rc-100-road-bike-triban-8544956.html" }
+          {
+            "label": "Decathlon listing",
+            "href": "https://www.decathlon.in/p/8825221/road-bike-triban-rc100-drop-bar-integrated-shifters-7-speed-aluminium-frame"
+          },
+          {
+            "label": "Thailand listing",
+            "href": "https://www.decathlon.co.th/en-TH/p/triban-rc-100-road-bike-triban-8544956.html"
+          }
         ]
       }
     ]
@@ -3596,13 +3642,8 @@
       "name": "Rear Side-Frame Pannier Rack",
       "sub": "Cargo · closes pannier gap",
       "price": 49,
-      "note": "Try fitting it directly on the Rear Pannier Rails slot in Build.",
+      "note": "Bolts to the frame’s own eyelets. Side bags clip on its rails.",
       "reqs": [
-        {
-          "label": "rear side-frame rails fitted",
-          "part": "pannier",
-          "state": "ok"
-        },
         {
           "label": "rear dropout eyelets (2× M5)",
           "mount": "rear-dropout-eyelets"

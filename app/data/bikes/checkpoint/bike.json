@@ -1,0 +1,1384 @@
+{
+ "schemaVersion": 1,
+ "bike": {
+  "id": "checkpoint",
+  "name": "Checkpoint",
+  "brand": "Trek",
+  "model": "Trek Checkpoint ALR 5 Gen 3",
+  "size": "M",
+  "gearing": "1×12",
+  "tyre": "42-622",
+  "wheelCircumferenceM": 2.185,
+  "gearTableRpm": 85,
+  "hubSpacing": {
+   "front": "100 mm (12 mm thru axle)",
+   "rear": "142 mm (12 mm thru axle)"
+  },
+  "hubSpacingNote": "From the maker’s parts list.",
+  "poster": "poster.webp"
+ },
+ "intro": {
+  "title": "Help",
+  "lead": "The Trek Checkpoint ALR 5 Gen 3 at true size. Turn it, recolour it and see what fits.",
+  "what": "What you can do",
+  "items": [
+   {
+    "title": "See every part",
+    "text": "What is on it, and what it takes.",
+    "go": "parts"
+   },
+   {
+    "title": "Try new colours",
+    "text": "Share the result as a link.",
+    "go": "look"
+   },
+   {
+    "title": "Tap any part",
+    "text": "See it alone.",
+    "go": "see.rd"
+   },
+   {
+    "title": "Find upgrades that fit",
+    "text": "What to match, check and search for.",
+    "go": "upgrades"
+   },
+   {
+    "title": "Look at other bikes",
+    "text": "Popular gravel bikes and my own.",
+    "go": "bikes"
+   }
+  ]
+ },
+ "about": {
+  "title": "About",
+  "sections": [
+   {
+    "title": "About this model",
+    "text": "Size M, 2026, in Bronze Age. Angles and lengths follow Trek’s size table; the shapes of the parts are simplified from pictures. Not made or checked by Trek."
+   },
+   {
+    "title": "Where the facts come from",
+    "text": "Parts and limits are from the pages below. Makers change parts without notice, so check your own bike before you buy.",
+    "links": [
+     {
+      "label": "Trek: Trek Checkpoint ALR 5 Gen 3",
+      "href": "https://www.trekbikes.com/us/en_US/bikes/bikepacking-touring-bikes/checkpoint/checkpoint-alr/f/F224-2/"
+     }
+    ]
+   },
+   {
+    "title": "Behind the model",
+    "links": [
+     {
+      "label": "How the 3D models are built",
+      "href": "https://github.com/thejeswi/rc100/tree/main/model/gravel"
+     }
+    ]
+   }
+  ]
+ },
+ "parts": [
+  {
+   "id": "frame",
+   "sys": "Frame",
+   "slot": "Frame",
+   "name": "Alpha Aluminium, 300 Series",
+   "brand": "Alpha",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "Aluminium, takes a suspension fork and a dropper post",
+   "tags": [],
+   "kv": {
+    "Tyre room": "Up to 50 mm, or 42 mm with mudguards.",
+    "Rear axle": "12 × 142 mm",
+    "Hanger": "UDH, the shared standard"
+   },
+   "pieces": [
+    "frame",
+    "collar",
+    "axle_r"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "bags",
+     "name": "Bags, racks and mudguards",
+     "match": "^(frame|collar|fork|headset|axle_[fr])$",
+     "must": [
+      "Bolts: M5",
+      "Clear of the tyre and your heels"
+     ],
+     "options": [
+      {
+       "name": "Frame bag",
+       "q": "Trek Checkpoint frame bag gravel size M",
+       "why": "Carries weight low, needs no bolts.",
+       "lvl": "check",
+       "check": "Measure the inside of the frame. It is smaller with two bottles.",
+       "src": null
+      },
+      {
+       "name": "Mudguards for gravel tyres",
+       "q": "gravel bike mudguards 28 inch 42 mm tyre",
+       "why": "Keeps you and the gears clean in winter.",
+       "lvl": "check",
+       "check": "Mudguards take tyre room: up to 50 mm, or 42 mm with mudguards.",
+       "src": null
+      },
+      {
+       "name": "Rear rack",
+       "q": "rear rack gravel bike disc brake 28 inch",
+       "why": "For panniers and daily use.",
+       "lvl": "check",
+       "check": "Look for two eyelets near the rear axle and two on the upper stays before you order.",
+       "src": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fork",
+   "sys": "Frame",
+   "slot": "Fork",
+   "name": "Trek Checkpoint, carbon",
+   "brand": "Trek",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "Carbon, 12 × 100 mm axle",
+   "tags": [],
+   "kv": {
+    "Axle": "12 × 100 mm",
+    "Brake": "Flat mount"
+   },
+   "pieces": [
+    "fork",
+    "headset",
+    "axle_f"
+   ],
+   "tries": [],
+   "upgrades": []
+  },
+  {
+   "id": "tyres",
+   "sys": "Wheels",
+   "slot": "Tyres",
+   "name": "Bontrager Girona Comp 700×42",
+   "brand": "Bontrager",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "Up to 50 mm, or 42 mm with mudguards.",
+   "tags": [],
+   "kv": {
+    "Size": "42 mm wide, 28 inch (622)",
+    "Tubeless": "Ready for it"
+   },
+   "pieces": [
+    "tyre_f",
+    "tyre_r"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "tyres",
+     "name": "Tyres",
+     "match": "^tyre_[fr]$",
+     "must": [
+      "28 inch (700c, 622 mm)",
+      "No wider than 50 mm"
+     ],
+     "options": [
+      {
+       "name": "Faster on roads",
+       "q": "700x40c semi slick gravel tyre tubeless",
+       "why": "Rolls easier on tarmac and hard gravel.",
+       "lvl": "ok",
+       "src": null
+      },
+      {
+       "name": "More grip",
+       "q": "700x50c gravel tyre tubeless",
+       "why": "Softer and calmer on loose ground.",
+       "lvl": "check",
+       "check": "Tyres come out wider on wide rims. Leave a few millimetres on every side.",
+       "src": null
+      },
+      {
+       "name": "Tubeless kit",
+       "q": "tubeless sealant valves gravel 28 inch",
+       "why": "Small holes close by themselves, and you can ride softer.",
+       "lvl": "ok",
+       "src": null
+      },
+      {
+       "name": "Spare tube",
+       "q": "inner tube 700c 42 mm light TPU",
+       "why": "Packs very small. Good to have with tubeless too.",
+       "lvl": "check",
+       "check": "The size range on the box must include 42 mm.",
+       "src": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wheels",
+   "sys": "Wheels",
+   "slot": "Wheels",
+   "name": "Bontrager Paradigm 23",
+   "brand": "Bontrager",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "For disc brakes, tubeless ready",
+   "tags": [],
+   "kv": {
+    "Front axle": "12 × 100 mm",
+    "Rear axle": "12 × 142 mm",
+    "Rim": "23 mm wide inside",
+    "Gears": "Shimano HG splines"
+   },
+   "pieces": [
+    "wheel_f",
+    "wheel_r"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "wheels",
+     "name": "Wheels",
+     "match": "^wheel_[fr]$",
+     "must": [
+      "28 inch, for disc brakes",
+      "12 × 100 mm front axle",
+      "12 × 142 mm rear axle",
+      "Freehub for the fitted cassette"
+     ],
+     "options": [
+      {
+       "name": "Lighter wheels",
+       "q": "gravel wheelset 700c 12x100 12x142 center lock Shimano HG freehub",
+       "why": "You feel it on climbs and when you speed up.",
+       "lvl": "check",
+       "check": "Check the freehub: the fitted cassette slides on Shimano HG splines.",
+       "src": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brakes",
+   "sys": "Brakes",
+   "slot": "Brakes",
+   "name": "SRAM Apex D1 hydraulic disc",
+   "brand": "SRAM",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "Hydraulic, flat mount",
+   "tags": [],
+   "kv": {
+    "Discs": "SRAM Paceline, 160 mm, Center Lock",
+    "Fluid": "Read it on the lever"
+   },
+   "pieces": [
+    "brake_f",
+    "brake_r",
+    "rotor_f",
+    "rotor_r"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "brake-pads",
+     "name": "Brake pads",
+     "match": "^brake_[fr]$",
+     "must": [
+      "Made for SRAM Apex D1"
+     ],
+     "options": [
+      {
+       "name": "Resin pads",
+       "q": "SRAM Apex D1 resin brake pads",
+       "why": "Quiet and gentle on the discs.",
+       "lvl": "check",
+       "check": "Pads differ inside one brand. Read the code on the old pad.",
+       "src": null
+      },
+      {
+       "name": "Metal pads",
+       "q": "SRAM Apex D1 metal sintered brake pads",
+       "why": "Last longer in rain and mud.",
+       "lvl": "check",
+       "check": "Some discs say \"resin pad only\". Read yours first.",
+       "src": null
+      }
+     ],
+     "avoid": "Keep oil and spray away from new pads and discs."
+    },
+    {
+     "id": "discs",
+     "name": "Brake discs",
+     "match": "^rotor_[fr]$",
+     "must": [
+      "SRAM Paceline, 160 mm, Center Lock"
+     ],
+     "options": [
+      {
+       "name": "Same again",
+       "q": "SRAM 160 mm center lock disc brake rotor",
+       "why": "A straight swap for a worn disc.",
+       "lvl": "check",
+       "check": "Read diameter and minimum thickness on the old disc.",
+       "src": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "levers",
+   "sys": "Shifting",
+   "slot": "Shift and brake levers",
+   "name": "SRAM Apex levers",
+   "brand": "SRAM",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "1×12, hydraulic",
+   "tags": [],
+   "kv": {
+    "Bar": "23.8 mm tube (drop bar)"
+   },
+   "pieces": [
+    "levers"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "levers",
+     "name": "Shift and brake levers",
+     "match": "^levers$",
+     "must": [
+      "1×12 speed",
+      "Hydraulic disc brakes",
+      "Same maker as the gears"
+     ],
+     "options": [
+      {
+       "name": "Same again",
+       "q": "SRAM Apex 12 speed hydraulic lever",
+       "why": "A straight swap for a worn or broken lever.",
+       "lvl": "check",
+       "check": "Left and right are sold apart. Brakes need bleeding after the swap.",
+       "src": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rd",
+   "sys": "Shifting",
+   "slot": "Rear derailleur",
+   "name": "SRAM Apex XPLR",
+   "brand": "SRAM",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "12-speed",
+   "tags": [],
+   "kv": {
+    "Largest cog": "44 teeth fitted",
+    "Hanger": "UDH, the shared standard"
+   },
+   "pieces": [
+    "rd"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "rd",
+     "name": "Rear derailleur",
+     "match": "^rd$",
+     "must": [
+      "12-speed, same family as the levers",
+      "Works with a 44-tooth cog"
+     ],
+     "options": [
+      {
+       "name": "Same again",
+       "q": "SRAM Apex XPLR rear derailleur 12 speed",
+       "why": "A straight swap for a worn derailleur.",
+       "lvl": "ok",
+       "src": null
+      },
+      {
+       "name": "Spare hanger",
+       "q": "SRAM UDH derailleur hanger",
+       "why": "Bends first in a crash. Carry one on long trips.",
+       "lvl": "ok",
+       "src": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cassette",
+   "sys": "Shifting",
+   "slot": "Cassette",
+   "name": "SRAM XPLR PG-1231, 11-44",
+   "brand": "SRAM",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "12-speed",
+   "tags": [],
+   "kv": {
+    "Splines": "Shimano HG"
+   },
+   "pieces": [
+    "cassette"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "cassette",
+     "name": "Cassette",
+     "match": "^cassette$",
+     "must": [
+      "12-speed",
+      "Shimano HG splines",
+      "Largest cog 44 teeth, as fitted"
+     ],
+     "options": [
+      {
+       "name": "Same again",
+       "q": "SRAM XPLR PG-1231 11-44 cassette 12 speed",
+       "why": "A straight swap for a worn cassette.",
+       "lvl": "check",
+       "check": "Change the chain with it, or the new cogs wear fast.",
+       "src": null
+      }
+     ],
+     "avoid": "A cog bigger than 44 teeth may be too much for the derailleur."
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "sys": "Shifting",
+   "slot": "Chain",
+   "name": "SRAM Apex",
+   "brand": "SRAM",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "12-speed",
+   "tags": [],
+   "kv": {},
+   "pieces": [
+    "chain"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "chain",
+     "name": "Chain",
+     "match": "^chain$",
+     "must": [
+      "SRAM 12-speed chain",
+      "As many links as the old one"
+     ],
+     "options": [
+      {
+       "name": "Same again",
+       "q": "SRAM Apex chain 12 speed",
+       "why": "A straight swap for a worn chain.",
+       "lvl": "ok",
+       "src": null
+      },
+      {
+       "name": "Chain checker",
+       "q": "bicycle chain wear checker tool",
+       "why": "Shows when it is time. A worn chain eats the cassette.",
+       "lvl": "ok",
+       "src": null
+      }
+     ],
+     "avoid": "SRAM makes two 12-speed chains, Eagle and Flattop. Do not mix them: match the name on the old one."
+    }
+   ]
+  },
+  {
+   "id": "crank",
+   "sys": "Drivetrain",
+   "slot": "Crankset",
+   "name": "SRAM Apex 1 DUB Wide",
+   "brand": "SRAM",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "40 teeth, 170 mm arms",
+   "tags": [],
+   "kv": {
+    "Rings": "40 teeth",
+    "Pedal thread": "9/16 inch"
+   },
+   "pieces": [
+    "crank",
+    "rings"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "pedals",
+     "name": "Pedals",
+     "match": "^crank$",
+     "now": "Gravel bikes are mostly sold without pedals",
+     "must": [
+      "9/16 inch thread",
+      "One left and one right"
+     ],
+     "options": [
+      {
+       "name": "Flat pedals",
+       "q": "flat pedals 9/16 gravel grip",
+       "why": "Any shoes, easy to put a foot down.",
+       "lvl": "ok",
+       "src": null
+      },
+      {
+       "name": "Clip-in pedals",
+       "q": "SPD pedals 9/16 gravel",
+       "why": "Holds the foot in place on rough ground.",
+       "lvl": "check",
+       "check": "You need shoes with the matching cleats.",
+       "src": null
+      }
+     ]
+    },
+    {
+     "id": "rings",
+     "name": "Chainrings",
+     "match": "^rings$",
+     "must": [
+      "1×12, made for SRAM Apex 1"
+     ],
+     "options": [
+      {
+       "name": "Same again",
+       "q": "SRAM Apex 1 DUB Wide chainring 40T",
+       "why": "A straight swap for a worn ring.",
+       "lvl": "ok",
+       "src": null
+      },
+      {
+       "name": "Easier climbing",
+       "q": "SRAM Apex 1 DUB Wide chainring 38T",
+       "why": "Two teeth fewer make every gear lighter.",
+       "lvl": "check",
+       "check": "The chain may need to be shorter.",
+       "src": null
+      }
+     ],
+     "avoid": "Trek allows up to 44 teeth on this frame."
+    }
+   ]
+  },
+  {
+   "id": "bb",
+   "sys": "Drivetrain",
+   "slot": "Bottom bracket",
+   "name": "SRAM DUB Wide T47",
+   "brand": "SRAM",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "Threaded T47, bearings inside the frame",
+   "tags": [],
+   "kv": {},
+   "pieces": [
+    "bb"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "bb",
+     "name": "Bottom bracket",
+     "match": "^bb$",
+     "must": [
+      "T47 threaded, internal bearings",
+      "SRAM DUB Wide crank axle"
+     ],
+     "options": [
+      {
+       "name": "Same again",
+       "q": "SRAM DUB Wide T47 bottom bracket",
+       "why": "A straight swap for a worn bearing.",
+       "lvl": "check",
+       "check": "Needs the right tool. Many riders leave this one to a shop.",
+       "src": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stem",
+   "sys": "Cockpit",
+   "slot": "Stem",
+   "name": "Bontrager Elite",
+   "brand": "Bontrager",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "80 mm long",
+   "tags": [],
+   "kv": {},
+   "pieces": [
+    "stem"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "stem",
+     "name": "Stem",
+     "match": "^stem$",
+     "must": [
+      "31.8 mm handlebar clamp"
+     ],
+     "options": [
+      {
+       "name": "Shorter or longer",
+       "q": "gravel stem 31.8 mm 70 mm",
+       "why": "Changes how far you reach. 10 mm is a lot.",
+       "lvl": "check",
+       "check": "Compare length and angle with the old one: 80 mm and 7 degrees.",
+       "src": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bar",
+   "sys": "Cockpit",
+   "slot": "Handlebar",
+   "name": "Bontrager Elite Gravel",
+   "brand": "Bontrager",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "42 cm wide",
+   "tags": [],
+   "kv": {
+    "Clamp": "31.8 mm"
+   },
+   "pieces": [
+    "bar"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "bar",
+     "name": "Handlebar",
+     "match": "^bar$",
+     "must": [
+      "31.8 mm in the middle",
+      "23.8 mm where the levers sit"
+     ],
+     "options": [
+      {
+       "name": "More flare",
+       "q": "gravel handlebar flared 31.8",
+       "why": "Wider at the bottom: more control downhill.",
+       "lvl": "check",
+       "check": "Tape has to come off, and hoses may be too short for a wider bar.",
+       "src": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tape",
+   "sys": "Cockpit",
+   "slot": "Bar tape",
+   "name": "Bontrager Supertack Perf",
+   "brand": "Bontrager",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "One pair",
+   "tags": [],
+   "kv": {},
+   "pieces": [
+    "tape"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "tape",
+     "name": "Bar tape",
+     "match": "^tape$",
+     "must": [
+      "For drop bars, one pair"
+     ],
+     "options": [
+      {
+       "name": "Thicker tape",
+       "q": "gravel bar tape 3 mm gel",
+       "why": "Takes the buzz out of rough roads.",
+       "lvl": "ok",
+       "src": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saddle",
+   "sys": "Seat",
+   "slot": "Saddle",
+   "name": "Verse Short Comp",
+   "brand": "Verse",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "Rails: 7 mm round",
+   "tags": [],
+   "kv": {},
+   "pieces": [
+    "saddle"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "saddle",
+     "name": "Saddle",
+     "match": "^saddle$",
+     "must": [
+      "7 mm round rails",
+      "Fits your sit bones"
+     ],
+     "options": [
+      {
+       "name": "Another width",
+       "q": "gravel saddle sit bone width measure",
+       "why": "The width matters more than the padding.",
+       "lvl": "check",
+       "check": "Have your sit bones measured. Many shops lend test saddles.",
+       "src": null
+      }
+     ],
+     "avoid": "Oval carbon rails need a different clamp."
+    }
+   ]
+  },
+  {
+   "id": "post",
+   "sys": "Seat",
+   "slot": "Seatpost",
+   "name": "Bontrager alloy",
+   "brand": "Bontrager",
+   "origin": "—",
+   "price": null,
+   "weight": null,
+   "state": "ok",
+   "sure": "listed",
+   "spec": "27.2 mm, 12 mm setback, 330 mm long",
+   "tags": [],
+   "kv": {},
+   "pieces": [
+    "post"
+   ],
+   "tries": [],
+   "upgrades": [
+    {
+     "id": "post",
+     "name": "Seatpost",
+     "match": "^post$",
+     "must": [
+      "27.2 mm round"
+     ],
+     "options": [
+      {
+       "name": "Softer ride",
+       "q": "27.2 mm carbon seatpost gravel",
+       "why": "A bending post takes the sting out of bumps.",
+       "lvl": "check",
+       "check": "Mark your saddle height before you take the old one out.",
+       "src": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "pieces": [
+  {
+   "id": "frame",
+   "name": "Frame",
+   "part": "frame"
+  },
+  {
+   "id": "fork",
+   "name": "Fork",
+   "part": "fork"
+  },
+  {
+   "id": "headset",
+   "name": "Headset",
+   "part": "fork"
+  },
+  {
+   "id": "bb",
+   "name": "Bottom bracket",
+   "part": "bb"
+  },
+  {
+   "id": "wheel_f",
+   "name": "Front wheel",
+   "part": "wheels"
+  },
+  {
+   "id": "wheel_r",
+   "name": "Rear wheel",
+   "part": "wheels"
+  },
+  {
+   "id": "tyre_f",
+   "name": "Front tyre",
+   "part": "tyres"
+  },
+  {
+   "id": "tyre_r",
+   "name": "Rear tyre",
+   "part": "tyres"
+  },
+  {
+   "id": "rotor_f",
+   "name": "Front brake disc",
+   "part": "brakes"
+  },
+  {
+   "id": "rotor_r",
+   "name": "Rear brake disc",
+   "part": "brakes"
+  },
+  {
+   "id": "axle_f",
+   "name": "Front thru axle",
+   "part": "fork"
+  },
+  {
+   "id": "axle_r",
+   "name": "Rear thru axle",
+   "part": "frame"
+  },
+  {
+   "id": "cassette",
+   "name": "Cassette",
+   "part": "cassette"
+  },
+  {
+   "id": "chain",
+   "name": "Chain",
+   "part": "chain"
+  },
+  {
+   "id": "crank",
+   "name": "Crankset",
+   "part": "crank"
+  },
+  {
+   "id": "rings",
+   "name": "Chainring",
+   "part": "crank"
+  },
+  {
+   "id": "rd",
+   "name": "Rear derailleur",
+   "part": "rd"
+  },
+  {
+   "id": "brake_f",
+   "name": "Front brake",
+   "part": "brakes"
+  },
+  {
+   "id": "brake_r",
+   "name": "Rear brake",
+   "part": "brakes"
+  },
+  {
+   "id": "hoses",
+   "name": "Hoses and cables",
+   "slot": "hoses"
+  },
+  {
+   "id": "levers",
+   "name": "Shift and brake levers",
+   "part": "levers"
+  },
+  {
+   "id": "bar",
+   "name": "Handlebar",
+   "part": "bar"
+  },
+  {
+   "id": "tape",
+   "name": "Bar tape",
+   "part": "tape"
+  },
+  {
+   "id": "stem",
+   "name": "Stem",
+   "part": "stem"
+  },
+  {
+   "id": "post",
+   "name": "Seatpost",
+   "part": "post"
+  },
+  {
+   "id": "collar",
+   "name": "Seat clamp",
+   "part": "frame"
+  },
+  {
+   "id": "saddle",
+   "name": "Saddle",
+   "part": "saddle"
+  }
+ ],
+ "groups": [],
+ "groupIcons": {},
+ "jobs": [],
+ "cables": {
+  "runs": [],
+  "upgrade": {
+   "id": "hoses",
+   "name": "Hoses and cables",
+   "match": "^hoses$",
+   "must": [
+    "Brake hose of the same maker",
+    "Shift cable and housing: 4 mm"
+   ],
+   "options": [
+    {
+     "name": "New shift cable set",
+     "q": "SRAM road shift cable housing set",
+     "why": "The cheapest way to crisp shifting.",
+     "lvl": "ok",
+     "src": null
+    }
+   ],
+   "avoid": "Do not cut hydraulic hoses without a bleed kit at hand."
+  }
+ },
+ "mounts": [
+  {
+   "id": "tyre-room",
+   "area": "Wheels",
+   "name": "Tyre room",
+   "spec": "Up to 50 mm, or 42 mm with mudguards.",
+   "state": "ok",
+   "sure": "listed",
+   "fits": "Any 28 inch tyre up to 50 mm",
+   "check": "Measure the real tyre on your rim, with some room for mud."
+  },
+  {
+   "id": "racks",
+   "area": "Frame",
+   "name": "Rack, mudguard and bag mounts",
+   "spec": "On frame and fork",
+   "state": "ok",
+   "sure": "listed",
+   "fits": "Front and rear racks, mudguards, top tube, frame and triangle bags",
+   "check": "Listed by Trek."
+  },
+  {
+   "id": "bottles",
+   "area": "Frame",
+   "name": "Bottle bosses",
+   "spec": "M5 bolts, 64 mm apart",
+   "state": "ok",
+   "sure": "listed",
+   "fits": "Bottle cages, small pumps, some locks",
+   "check": "Usually two on the down tube and two on the seat tube. Count yours."
+  },
+  {
+   "id": "front-axle",
+   "area": "Wheels",
+   "name": "Front axle",
+   "spec": "12 × 100 mm thru axle",
+   "state": "ok",
+   "sure": "listed",
+   "fits": "Disc wheels with the same axle",
+   "check": "Quick-release wheels do not fit."
+  },
+  {
+   "id": "rear-axle",
+   "area": "Wheels",
+   "name": "Rear axle",
+   "spec": "12 × 142 mm thru axle",
+   "state": "ok",
+   "sure": "listed",
+   "fits": "Disc wheels with the same axle, some trailers",
+   "check": "Axle threads differ by maker. Keep the old axle."
+  },
+  {
+   "id": "hanger",
+   "area": "Frame",
+   "name": "Gear hanger",
+   "spec": "UDH, the shared standard",
+   "state": "ok",
+   "sure": "listed",
+   "fits": "The rear derailleur",
+   "check": "UDH hangers are the same on many bikes."
+  },
+  {
+   "id": "bb-shell",
+   "area": "Frame",
+   "name": "Bottom bracket shell",
+   "spec": "Threaded T47, bearings inside the frame",
+   "state": "ok",
+   "sure": "listed",
+   "fits": "Cranks: SRAM DUB Wide crank axle",
+   "check": "Read the name printed on the old one."
+  },
+  {
+   "id": "seat-tube",
+   "area": "Seat",
+   "name": "Seatpost",
+   "spec": "27.2 mm round",
+   "state": "ok",
+   "sure": "listed",
+   "fits": "Seatposts, clip-on lights and bags",
+   "check": "Mark your saddle height before you take the old one out."
+  },
+  {
+   "id": "bar-clamp",
+   "area": "Cockpit",
+   "name": "Handlebar",
+   "spec": "31.8 mm next to the stem",
+   "state": "ok",
+   "sure": "listed",
+   "fits": "Lights, bells, bike computers",
+   "check": "Measure the round part beside the stem."
+  },
+  {
+   "id": "brake-mount",
+   "area": "Brakes",
+   "name": "Brake mounts",
+   "spec": "Flat mount",
+   "state": "ok",
+   "sure": "listed",
+   "fits": "Flat mount disc brakes",
+   "check": "Post mount brakes need another frame."
+  }
+ ],
+ "colours": {
+  "zones": [
+   {
+    "id": "frame",
+    "name": "Frame",
+    "mats": {
+     "z_frame": 1
+    },
+    "sw": [
+     "#8c7a71",
+     "#1d2023",
+     "#d8d2c2",
+     "#7d1f22",
+     "#1f3f63",
+     "#2f4a3a",
+     "#c9a227"
+    ]
+   },
+   {
+    "id": "fork",
+    "name": "Fork",
+    "mats": {
+     "z_fork": 1
+    },
+    "sw": [
+     "#8c7a71",
+     "#1d2023",
+     "#d8d2c2",
+     "#7d1f22",
+     "#1f3f63",
+     "#2f4a3a",
+     "#c9a227"
+    ]
+   },
+   {
+    "id": "decal",
+    "name": "Lettering",
+    "mats": {
+     "z_decal": 1
+    },
+    "sw": [
+     "#c9b7a4",
+     "#17181a",
+     "#f1efe9",
+     "#c9a227"
+    ]
+   },
+   {
+    "id": "tyre",
+    "name": "Tyre sidewalls",
+    "mats": {
+     "z_tyre_side": 1
+    },
+    "sw": [
+     "#b98d4c",
+     "#1c1c1d",
+     "#8a5a36",
+     "#e6dcc3"
+    ]
+   },
+   {
+    "id": "rim",
+    "name": "Rims",
+    "mats": {
+     "z_rim": 1
+    },
+    "sw": [
+     "#1e1f22",
+     "#b9bdc2",
+     "#6b4a2c"
+    ]
+   },
+   {
+    "id": "tape",
+    "name": "Bar tape",
+    "mats": {
+     "z_tape": 1
+    },
+    "sw": [
+     "#26272a",
+     "#1b1c1e",
+     "#e9e6df",
+     "#7a4a2a",
+     "#a33b2e"
+    ]
+   },
+   {
+    "id": "saddle",
+    "name": "Saddle",
+    "mats": {
+     "z_saddle": 1
+    },
+    "sw": [
+     "#1b1c1e",
+     "#e9e6df",
+     "#7a4a2a"
+    ]
+   }
+  ],
+  "dots": [
+   "frame",
+   "fork",
+   "tyre",
+   "tape"
+  ],
+  "presets": [
+   {
+    "name": "As sold",
+    "colours": {}
+   },
+   {
+    "name": "Stealth",
+    "colours": {
+     "frame": "#1d2023",
+     "fork": "#1d2023",
+     "decal": "#3b3e43",
+     "tyre": "#1c1c1d",
+     "tape": "#1b1c1e",
+     "saddle": "#1b1c1e"
+    }
+   },
+   {
+    "name": "Sand",
+    "colours": {
+     "frame": "#d8d2c2",
+     "fork": "#d8d2c2",
+     "decal": "#17181a",
+     "tyre": "#b98d4c",
+     "tape": "#7a4a2a",
+     "saddle": "#7a4a2a"
+    }
+   },
+   {
+    "name": "Racing green",
+    "colours": {
+     "frame": "#2f4a3a",
+     "fork": "#2f4a3a",
+     "decal": "#c9a227",
+     "tyre": "#8a5a36",
+     "tape": "#7a4a2a",
+     "saddle": "#7a4a2a"
+    }
+   }
+  ]
+ },
+ "views": [
+  {
+   "name": "Side",
+   "position": [
+    0.092,
+    0.55,
+    3.1
+   ],
+   "target": [
+    0.092,
+    0.5,
+    0
+   ]
+  },
+  {
+   "name": "Three-quarter",
+   "label": "Angle",
+   "start": true,
+   "position": [
+    1.762,
+    1,
+    2.3
+   ],
+   "target": [
+    0.092,
+    0.47,
+    0
+   ]
+  },
+  {
+   "name": "Rear",
+   "position": [
+    -2.1,
+    1.1,
+    1.7
+   ],
+   "target": [
+    -0.08,
+    0.5,
+    0
+   ]
+  },
+  {
+   "name": "Front brake",
+   "position": [
+    0.193,
+    0.6,
+    -0.62
+   ],
+   "target": [
+    0.603,
+    0.4,
+    -0.03
+   ]
+  },
+  {
+   "name": "Rear brake",
+   "position": [
+    -0.028,
+    0.66,
+    -0.62
+   ],
+   "target": [
+    -0.368,
+    0.38,
+    -0.03
+   ]
+  },
+  {
+   "name": "Cockpit",
+   "position": [
+    0.979,
+    1.235,
+    0.8
+   ],
+   "target": [
+    0.439,
+    0.855,
+    0
+   ]
+  },
+  {
+   "name": "Drivetrain",
+   "position": [
+    -0.05,
+    0.42,
+    1
+   ],
+   "target": [
+    -0.19,
+    0.29,
+    0
+   ]
+  }
+ ],
+ "spares": [],
+ "wish": [],
+ "extras": [],
+ "upgradeOrder": [
+  "bags",
+  "tyres",
+  "wheels",
+  "brake-pads",
+  "discs",
+  "levers",
+  "rd",
+  "cassette",
+  "chain",
+  "pedals",
+  "rings",
+  "bb",
+  "stem",
+  "bar",
+  "tape",
+  "saddle",
+  "post",
+  "hoses"
+ ],
+ "fitNames": {},
+ "fitNotes": []
+}
