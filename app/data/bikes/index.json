@@ -1,10 +1,12 @@
 {
+  "title": "Bikes in 3D",
+  "lead": "Pick a bike. Turn it, see what fits, or ride it through Berlin.",
   "default": "rc100",
   "bikes": [
     {
       "id": "rc100",
       "name": "Triban RC100",
-      "line": "My own bike · 1×7 · take it apart, follow the cables"
+      "line": "My own bike · 1×7 · comes apart"
     },
     {
       "id": "grizl",

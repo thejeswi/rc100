@@ -1,6 +1,6 @@
 # Gravel bikes
 
-`gravel.py` builds a gravel bike in Blender 4.3 from the maker's size table. `bikes.py` holds the tables and the looks, `make_bikes.py` the parts and the fit advice.
+`gravel.py` builds a gravel bike in Blender 5.3.1 from the maker's size table. `bikes.py` holds the tables and the looks, `make_bikes.py` the parts and the fit advice.
 
 ```bash
 blender -b --factory-startup -P gravel.py -- grizl out/grizl --pictures     # raw.glb, geo.json and check pictures

@@ -20,7 +20,11 @@
       "search": "rc100_search_v1",
       "workbench": "rc100_workbench_v4_verified"
     },
-    "poster": "poster.webp"
+    "poster": "poster.webp",
+    "roll": [
+      "^wf_(rim|tyre|tube|valve)",
+      "^wr_(rim|tyre|tube|valve)"
+    ]
   },
   "intro": {
     "title": "Help",
@@ -60,12 +64,17 @@
       {
         "title": "Check if luggage fits",
         "text": "Racks, bags and mudguards.",
-        "go": "look"
+        "go": "look.add"
       },
       {
         "title": "Look at other bikes",
         "text": "Five popular gravel bikes.",
         "go": "bikes"
+      },
+      {
+        "title": "Ride through Berlin",
+        "text": "One street, three cameras.",
+        "go": "ride"
       }
     ]
   },
@@ -1289,6 +1298,7 @@
       },
       "note": "Lower dropout eyelets and upper seatstay eyelets are present on the frame.",
       "pieces": [],
+      "extra": "fit_rack",
       "tries": [],
       "upgrades": []
     },
@@ -1313,6 +1323,7 @@
       },
       "note": "M5 eyelets on the middle of the fork blades and at the fork dropouts.",
       "pieces": [],
+      "extra": "fit_lowrider",
       "tries": [],
       "upgrades": []
     },
@@ -1339,6 +1350,7 @@
       "note": "The frame has all needed M5 eyelets; a side-frame rear rack bolts straight on.",
       "ask": "Try fitting the side-frame rack below to close this gap.",
       "pieces": [],
+      "extra": "fit_panniers",
       "tries": [
         {
           "key": "pannier-rails",
@@ -3259,7 +3271,7 @@
       "id": "seatpost",
       "area": "Seat",
       "name": "Seatpost OD",
-      "spec": "27.2 mm matte black alloy (not measured)",
+      "spec": "27.2 mm matte black alloy",
       "state": "ok",
       "sure": "listed",
       "fits": "Clip-on mudguards, rear LED light (fitted), seatpost racks",
@@ -3453,6 +3465,7 @@
       "tyre",
       "tape"
     ],
+    "palette": true,
     "presets": [
       {
         "name": "Today",
@@ -3625,6 +3638,7 @@
     {
       "name": "Garmin / Wahoo Out-Front Mount",
       "sub": "Cockpit · bar clamp",
+      "q": "Garmin Wahoo Halterung Lenker 31,8 mm",
       "price": 19,
       "note": "Clamps beside stem on 31.8mm section. Stem-cap alternative uses steerer bolt.",
       "reqs": [
@@ -3641,8 +3655,10 @@
     {
       "name": "Rear Side-Frame Pannier Rack",
       "sub": "Cargo · closes pannier gap",
+      "q": "Gepäckträger hinten 28 Zoll Packtaschen seitlich",
       "price": 49,
       "note": "Bolts to the frame’s own eyelets. Side bags clip on its rails.",
+      "extra": "fit_panniers",
       "reqs": [
         {
           "label": "rear dropout eyelets (2× M5)",
@@ -3657,8 +3673,10 @@
     {
       "name": "Full Mudguards 700×35 (SKS Bluemels)",
       "sub": "Frame · eyelet-mounted",
+      "q": "Schutzblech Set 28 Zoll 45 mm",
       "price": 34,
       "note": "Needs dropout eyelets, bridge mount, and ~8 mm clearance above 37 mm tyres.",
+      "extra": "fit_mudguards",
       "reqs": [
         {
           "label": "rear dropout eyelets",
@@ -3673,7 +3691,7 @@
           "mount": "brake-bridge"
         },
         {
-          "label": "gap between tyre and caliper: about 4 mm front, 4.9 mm rear in the 3D model, measure it",
+          "label": "gap between tyre and caliper, measure it",
           "unknown": true
         }
       ]
@@ -3681,6 +3699,7 @@
     {
       "name": "Clip-On Seatpost Mudguard",
       "sub": "Seat · zero eyelets needed",
+      "q": "Steckschutzblech hinten 28 Zoll Sattelstütze",
       "price": 14,
       "note": "Clamps straight to 27.2mm post.",
       "reqs": [
@@ -3693,6 +3712,7 @@
     {
       "name": "2× Front Drivetrain Conversion",
       "sub": "Drivetrain · activates left 3s shifter",
+      "q": "Umwerfer 2x7 31,8 mm Schelle",
       "price": 55,
       "note": "Needs 2× rings, front mech, and a down-tube/BB cable stop.",
       "reqs": [

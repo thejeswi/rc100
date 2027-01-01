@@ -7,7 +7,7 @@ and <out dir>/geo.json (key points for the camera views). Axes: x forward, y lef
 Sizes that no maker publishes (tube sections, lever and saddle shapes) are estimates from photos.
 """
 import json, math, os, sys
-import bpy
+import bmesh, bpy
 from mathutils import Matrix, Vector as V
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bikes import BIKES
@@ -94,10 +94,18 @@ def box(p, m, c, size, ry=0, r=.18):
     loft(p, m, rings)
 def bolt(p, c, n, r=.0036, h=.003, m='dark'): n = V(n).normalized(); cyl(p, m, V(c) - n * .003, V(c) + n * h, r, seg=8)
 def text(p, m, s, size, place, extrude=.0005, bold=.0011):
-    """Letters as mesh; place(x, y, z) puts every vertex on the part's surface."""
+    """Letters as mesh; place(x, y, z) puts every vertex on the part's surface.
+    They are cut into pieces of at most 6 mm first: a long stroke with corners only at its ends would go straight through a round tube."""
     cu = bpy.data.curves.new('t', 'FONT'); cu.body = s; cu.size = size; cu.extrude = extrude; cu.offset = bold; cu.align_x = cu.align_y = 'CENTER'; cu.resolution_u = 3
     ob = bpy.data.objects.new('t', cu); bpy.context.collection.objects.link(ob); bpy.context.view_layer.update()
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bm = bmesh.new(); bm.from_mesh(me)
+    while True:
+        bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
+        long = [e for e in bm.edges if e.calc_length() > .006]
+        if not long: break
+        bmesh.ops.subdivide_edges(bm, edges=long, cuts=1)
+    bm.to_mesh(me); bm.free()
     add(p, m, [place(*v.co) for v in me.vertices], [tuple(f.vertices) for f in me.polygons]); bpy.data.objects.remove(ob)
 def toothed(c, r, n, ph, tip=.0034, root=.0036, k=6):
     out = []
@@ -141,7 +149,7 @@ def on_dt(side, f0, size):
     ax = dtd if side < 0 else -dtd
     def place(x, y, z):
         f = f0 + (x if side < 0 else -x) / dtl; w, h = dt_sec(f); k = min(.97, abs(y) / (h / 2))
-        return BB + dtd * (dtl * f) + dtu * y + V((0, side * (w / 2 * (1 - k ** 2.44) ** .41 + .0004 + z), 0))
+        return BB + dtd * (dtl * f) + dtu * y + V((0, side * (w / 2 * (1 - k ** 2.44) ** .41 + .0012 + z), 0))
     return place
 for sg in (-1, 1): text('frame', 'z_decal', B['decal'], B['decal_size'] / 1000, on_dt(sg, .56, 0))
 # seat clamp

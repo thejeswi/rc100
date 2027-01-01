@@ -8,6 +8,9 @@ measure or read off the old part. Texts are kept short and plain: `must` up to 4
 import json, os, sys
 from bikes import BIKES
 
+# The size table in the Frame part's facts: label -> key and unit in bikes.py `geo`. SPEC's `unconfirmed` names the ones no readable page confirmed.
+GEO = {'Stack': ('stack', ' mm'), 'Reach': ('reach', ' mm'), 'Head angle': ('ha', '°'), 'Seat angle': ('sa', '°'), 'Chainstay': ('cs', ' mm'), 'Wheelbase': ('wb', ' mm')}
+
 # id: bottom bracket, seatpost, tyre room, brakes, gears ... as the maker lists them
 SPEC = {
     'grizl': dict(
@@ -33,7 +36,8 @@ SPEC = {
         brake='SRAM Apex D1 hydraulic disc', rotor='SRAM Paceline, 160 mm, Center Lock', wheels='Bontrager Paradigm 23', rim=23, tyre='Bontrager Girona Comp 700×42',
         stem='Bontrager Elite', stem_must=['31.8 mm handlebar clamp'], stem_check='Compare length and angle with the old one: 80 mm and 7 degrees.', bar='Bontrager Elite Gravel', tape='Bontrager Supertack Perf', saddle='Verse Short Comp',
         post='Bontrager alloy', post_must=['27.2 mm round'], post_check='Mark your saddle height before you take the old one out.', post_spec='27.2 mm, 12 mm setback, 330 mm long',
-        racks=('Rack, mudguard and bag mounts', 'On frame and fork', 'Front and rear racks, mudguards, top tube, frame and triangle bags', 'Listed by Trek.')),
+        racks=('Rack, mudguard and bag mounts', 'On frame and fork', 'Front and rear racks, mudguards, top tube, frame and triangle bags', 'Listed by Trek.'),
+        unconfirmed=tuple(GEO)),   # 2027-01-01: Trek's page blocked the browser, no other page had the table
     'revolt': dict(
         line='Aluminium · 2×10 · tyres up to 53 mm · 10.4 kg', also=[('Giant: about the Revolt frame', 'https://www.giant-bicycles.com/global/showcase/revolt')], paint='Bali Bricks', frame='ALUXX aluminium', frame_spec='Aluminium, two axle positions (flip chip)', fork='Advanced-grade carbon', fork_spec='Carbon, 12 × 100 mm axle', room=45, room_note='Up to 45 mm with the axle in the short position, 53 mm in the long one.',
         bb=('Shimano BSA Hollowtech II', 'Threaded BSA, for 24 mm axles', ['Threaded BSA shell', '24 mm crank axle']), hanger='Giant hanger, made for this frame',
@@ -61,18 +65,20 @@ def make(bid, geo):
     opt = lambda name, q, why, check=None: dict(name=name, q=q, why=why, lvl='check' if check else 'ok', **({'check': check} if check else {}), src=None)
     same = lambda what, q, check=None: opt('Same again', q, f'A straight swap for a worn {what}.', check)
     slot = lambda id, name, match, must, options, avoid=None, now=None: dict(id=id, name=name, match=match, **({'now': now} if now else {}), must=must, options=options, **({'avoid': avoid} if avoid else {}))
-    def part(id, sys_, slot_, name, spec, kv, pieces, ups=(), thumb=None):
-        return dict(id=id, sys=sys_, slot=slot_, name=name, brand=name.split()[0], origin='—', price=None, weight=None, state='ok', **({'thumb': thumb} if thumb else {}), sure='listed', spec=spec, tags=[], kv=kv, pieces=pieces, tries=[], upgrades=list(ups))
+    def part(id, sys_, slot_, name, spec, kv, pieces, ups=(), thumb=None, note=None):
+        return dict(id=id, sys=sys_, slot=slot_, name=name, brand=name.split()[0], origin='—', price=None, weight=None, state='ok', **({'thumb': thumb} if thumb else {}), sure='listed', spec=spec, tags=[], kv=kv, **({'note': note} if note else {}), pieces=pieces, tries=[], upgrades=list(ups))
     chain_name, chain_n, chain_kind = X['chain']; lock = 'Center Lock' in (X['rotor'] or X.get('hub', ''))
     chain_avoid = None
     if chain_n != n: chain_avoid = f'Do not buy a {n}-speed chain. This {n}-speed group runs on an {chain_n}-speed one.'
     elif not shimano: chain_avoid = 'SRAM makes two 12-speed chains, Eagle and Flattop. Do not mix them: match the name on the old one.'
+    size = {k: f'{B["geo"][g]}{unit}' for k, (g, unit) in GEO.items() if k not in X.get('unconfirmed', ())}
+    size_note = f'For size {B["size"]}. Stack is the height and reach the length from the cranks to the top of the head tube.' if {'Stack', 'Reach'} <= set(size) else None
     parts = [
-        part('frame', 'Frame', 'Frame', X['frame'], X['frame_spec'], {'Tyre room': X['room_note'], 'Rear axle': disc, 'Hanger': X['hanger']}, ['frame', 'collar', 'axle_r'], [
+        part('frame', 'Frame', 'Frame', X['frame'], X['frame_spec'], {'Tyre room': X['room_note'], 'Rear axle': disc, 'Hanger': X['hanger'], **size}, ['frame', 'collar', 'axle_r'], [
             slot('bags', 'Bags, racks and mudguards', '^(frame|collar|fork|headset|axle_[fr])$', ['Bolts: M5', 'Clear of the tyre and your heels'], [
                 opt('Frame bag', f'{brand} {short} frame bag gravel size {B["size"]}', 'Carries weight low, needs no bolts.', 'Measure the inside of the frame. It is smaller with two bottles.'),
                 opt('Mudguards for gravel tyres', f'gravel bike mudguards 28 inch {w} mm tyre', 'Keeps you and the gears clean in winter.', 'Mudguards take tyre room: ' + X['room_note'][0].lower() + X['room_note'][1:] if X['racks'] else 'The maker’s page names no mudguard mounts. Look for threaded holes on frame and fork first.'),
-                opt('Rear rack', 'rear rack gravel bike disc brake 28 inch', 'For panniers and daily use.', 'Look for two eyelets near the rear axle and two on the upper stays before you order.')])]),
+                opt('Rear rack', 'rear rack gravel bike disc brake 28 inch', 'For panniers and daily use.', 'Look for two eyelets near the rear axle and two on the upper stays before you order.')])], note=size_note),
         part('fork', 'Frame', 'Fork', X['fork'], X['fork_spec'], {'Axle': '12 × 100 mm', 'Brake': 'Flat mount'}, ['fork', 'headset', 'axle_f']),
         part('tyres', 'Wheels', 'Tyres', X['tyre'], X['room_note'], {'Size': f'{w} mm wide, 28 inch (622)', 'Tubeless': 'Ready for it'}, ['tyre_f', 'tyre_r'], [
             slot('tyres', 'Tyres', '^tyre_[fr]$', ['28 inch (700c, 622 mm)', f'No wider than {X["room"]} mm'], [
@@ -147,10 +153,10 @@ def make(bid, geo):
             dict(name='Sand', colours=dict(frame='#d8d2c2', fork='#d8d2c2', decal='#17181a', tyre='#b98d4c', tape='#7a4a2a', saddle='#7a4a2a')), dict(name='Racing green', colours=dict(frame='#2f4a3a', fork='#2f4a3a', decal='#c9a227', tyre='#8a5a36', tape='#7a4a2a', saddle='#7a4a2a'))])
     R = (311 + w) / 1000
     return dict(schemaVersion=1, bike=dict(id=bid, name=short, brand=brand, model=B['model'], size=B['size'], gearing=f'{"2" if two else "1"}×{n}', tyre=f'{w}-622', wheelCircumferenceM=round(2 * 3.14159 * R * .985, 3), gearTableRpm=85,
-                hubSpacing=dict(front='100 mm (12 mm thru axle)', rear='142 mm (12 mm thru axle)'), hubSpacingNote='From the maker’s parts list.', poster='poster.webp'),
+                hubSpacing=dict(front='100 mm (12 mm thru axle)', rear='142 mm (12 mm thru axle)'), hubSpacingNote='From the maker’s parts list.', poster='poster.webp', roll=['^(tyre|wheel|rotor)_f$', '^(tyre|wheel|rotor)_r$']),
         intro=dict(title='Help', lead=f'The {B["model"]} at true size. Turn it, recolour it and see what fits.', what='What you can do', items=[
             dict(title='See every part', text='What is on it, and what it takes.', go='parts'), dict(title='Try new colours', text='Share the result as a link.', go='look'), dict(title='Tap any part', text='See it alone.', go='see.rd'),
-            dict(title='Find upgrades that fit', text='What to match, check and search for.', go='upgrades'), dict(title='Look at other bikes', text='Popular gravel bikes and my own.', go='bikes')]),
+            dict(title='Find upgrades that fit', text='What to match, check and search for.', go='upgrades'), dict(title='Look at other bikes', text='Popular gravel bikes and my own.', go='bikes'), dict(title='Ride through Berlin', text='One street, three cameras.', go='ride')]),
         about=dict(title='About', sections=[
             dict(title='About this model', text=f'Size {B["size"]}, {B["years"]}, in {X["paint"]}. Angles and lengths follow {brand}’s size table; the shapes of the parts are simplified from pictures. Not made or checked by {brand}.'),
             dict(title='Where the facts come from', text='Parts and limits are from the pages below. Makers change parts without notice, so check your own bike before you buy.', links=[dict(label=f'{brand}: {B["model"]}', href=B['source'])] + [dict(label=a, href=u) for a, u in X['also']]),
@@ -159,7 +165,7 @@ def make(bid, geo):
 
 
 if __name__ == '__main__':
-    src, out = sys.argv[1:3]; index = json.load(open(f'{out}/index.json')); keep = [b for b in index['bikes'] if b['id'] not in BIKES]; keep[0]['line'] = 'My own bike · 1×7 · take it apart, follow the cables'
+    src, out = sys.argv[1:3]; index = json.load(open(f'{out}/index.json')); keep = [b for b in index['bikes'] if b['id'] not in BIKES]; keep[0]['line'] = 'My own bike · 1×7 · comes apart'
     for bid, B in BIKES.items():
         d = make(bid, json.load(open(f'{src}/{bid}/geo.json'))); os.makedirs(f'{out}/{bid}/thumbs', exist_ok=True)
         for p in d['parts']:   # the advice must stay readable on a phone
@@ -168,4 +174,4 @@ if __name__ == '__main__':
                 for t in [u.get('avoid', '')] + [q for o in u['options'] for q in (o['why'], o.get('check', ''))]: assert len(t) <= 110, (bid, u['id'], len(t), t)
         for f, v in (('bike.json', d), ('rig.json', {}), ('sheet.json', dict(box=[[0, 0, 0], [0, 0, 0]], at={})), ('fit.json', dict(pairs=[], numbers={}))): json.dump(v, open(f'{out}/{bid}/{f}', 'w'), ensure_ascii=False, indent=1)
         keep.append(dict(id=bid, name=B['model'], line=SPEC[bid]['line']))
-    json.dump(dict(default=index['default'], bikes=keep), open(f'{out}/index.json', 'w'), ensure_ascii=False, indent=2); print('wrote', ', '.join(BIKES))
+    json.dump({**index, 'bikes': keep}, open(f'{out}/index.json', 'w'), ensure_ascii=False, indent=2); print('wrote', ', '.join(BIKES))

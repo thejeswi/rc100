@@ -13,6 +13,8 @@ My own Triban RC100 and five popular gravel bikes, at true size. Turn them, reco
 
 ![Parts of the RC100](screenshots/parts.webp)
 
+The site opens on a start page that shows one bike at a time; from there you go to the workshop or take it for a ride down a Berlin street.
+
 Colours and views are in the address, so every setup can be shared as a link. `#bike=grizl` opens a bike, `#go=parts` its parts, `#go=bikes` the list.
 
 ## How sure are the facts?

@@ -15,7 +15,11 @@
    "rear": "142 mm (12 mm thru axle)"
   },
   "hubSpacingNote": "From the maker’s parts list.",
-  "poster": "poster.webp"
+  "poster": "poster.webp",
+  "roll": [
+   "^(tyre|wheel|rotor)_f$",
+   "^(tyre|wheel|rotor)_r$"
+  ]
  },
  "intro": {
   "title": "Help",
@@ -46,6 +50,11 @@
     "title": "Look at other bikes",
     "text": "Popular gravel bikes and my own.",
     "go": "bikes"
+   },
+   {
+    "title": "Ride through Berlin",
+    "text": "One street, three cameras.",
+    "go": "ride"
    }
   ]
  },
