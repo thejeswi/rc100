@@ -4,7 +4,7 @@ Live at **https://thejeswi.github.io/rc100/**
 
 My own Triban RC100 and five popular gravel bikes, at true size. Turn them, recolour them, see every part and what fits.
 
-![All bikes](screenshots/all-bikes.webp)
+![The RC100 in the apartment](screenshots/apartment.webp)
 
 | Bike | What you can do |
 |---|---|
@@ -13,14 +13,16 @@ My own Triban RC100 and five popular gravel bikes, at true size. Turn them, reco
 
 ![Parts of the RC100](screenshots/parts.webp)
 
-The site opens on a start page that shows one bike at a time; from there you go to the workshop or take it for a ride. You steer it yourself, with keys, touch or a gamepad, through a few Berlin streets, past gardens and into a forest with a gravel loop.
+![The Grizl in the forest](screenshots/forest.webp)
+
+There are two places, the apartment and outside, and one menu strip at the bottom for everything. On a ride you steer it yourself, with keys, touch or a gamepad, through a few Berlin streets, past gardens and into a forest with a gravel loop.
 
 Colours and views are in the address, so every setup can be shared as a link. `#bike=grizl` opens a bike, `#go=parts` its parts, `#go=bikes` the list.
 
 ## How sure are the facts?
 
 - **RC100:** read from the real bike and its photos. What was never measured says so.
-- **Gravel bikes:** from each maker's own page, linked in the About window. Frame angles and lengths follow the size tables; the shapes of the parts are simplified. Not made or checked by the makers. Names belong to their owners.
+- **Gravel bikes:** from each maker's own page, linked under Help. Frame angles and lengths follow the size tables; the shapes of the parts are simplified. Not made or checked by the makers. Names belong to their owners.
 - Fit advice is a starting point. Check your own bike before you buy.
 
 ## Source
