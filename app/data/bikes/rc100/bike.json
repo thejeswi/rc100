@@ -24,7 +24,19 @@
     "roll": [
       "^wf_(rim|tyre|tube|valve)",
       "^wr_(rim|tyre|tube|valve)"
-    ]
+    ],
+    "start": "city",
+    "move": {
+      "front": "^(fork|wf_|bf_|bar$|stem|spacers|topcap|capbolt|faceplate|facebolt|tape|plug|finish|lever|headlight|phone|clipguard|cableF_|fit_lowrider)",
+      "head": "^cup(Up|Lo)$",
+      "crank": "^(crank|ring|pinchL)",
+      "axle": "^cup[LR]$",
+      "pedals": [
+        "^pedalL$",
+        "^pedalR$"
+      ],
+      "bend": "^cable[RS]_"
+    }
   },
   "intro": {
     "title": "Help",
@@ -72,8 +84,8 @@
         "go": "bikes"
       },
       {
-        "title": "Ride through Berlin",
-        "text": "One street, three cameras.",
+        "title": "Go for a ride",
+        "text": "City, gardens and a forest. You steer.",
         "go": "ride"
       }
     ]

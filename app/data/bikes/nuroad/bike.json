@@ -19,7 +19,15 @@
   "roll": [
    "^(tyre|wheel|rotor)_f$",
    "^(tyre|wheel|rotor)_r$"
-  ]
+  ],
+  "start": "forest",
+  "move": {
+   "front": "^(fork|axle_f|brake_f|levers|bar|tape|stem)$",
+   "head": "^headset$",
+   "crank": "^(crank|rings)$",
+   "axle": "^bb$",
+   "bend": "^hoses$"
+  }
  },
  "intro": {
   "title": "Help",
@@ -52,8 +60,8 @@
     "go": "bikes"
    },
    {
-    "title": "Ride through Berlin",
-    "text": "One street, three cameras.",
+    "title": "Go for a ride",
+    "text": "City, gardens and a forest. You steer.",
     "go": "ride"
    }
   ]
@@ -1179,7 +1187,7 @@
      "z_frame": 1
     },
     "sw": [
-     "#566778",
+     "#2e3d51",
      "#1d2023",
      "#d8d2c2",
      "#7d1f22",
@@ -1195,7 +1203,7 @@
      "z_fork": 1
     },
     "sw": [
-     "#566778",
+     "#2e3d51",
      "#1d2023",
      "#d8d2c2",
      "#7d1f22",
@@ -1211,7 +1219,7 @@
      "z_decal": 1
     },
     "sw": [
-     "#a3adb7",
+     "#66788f",
      "#17181a",
      "#f1efe9",
      "#c9a227"
@@ -1249,7 +1257,7 @@
      "z_tape": 1
     },
     "sw": [
-     "#26272a",
+     "#3f4044",
      "#1b1c1e",
      "#e9e6df",
      "#7a4a2a",
@@ -1263,6 +1271,7 @@
      "z_saddle": 1
     },
     "sw": [
+     "#232427",
      "#1b1c1e",
      "#e9e6df",
      "#7a4a2a"

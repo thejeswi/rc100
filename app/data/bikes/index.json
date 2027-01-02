@@ -1,6 +1,6 @@
 {
   "title": "Bikes in 3D",
-  "lead": "Pick a bike. Turn it, see what fits, or ride it through Berlin.",
+  "lead": "Pick a bike. Turn it, see what fits, or take it for a ride.",
   "default": "rc100",
   "bikes": [
     {

@@ -153,10 +153,11 @@ def make(bid, geo):
             dict(name='Sand', colours=dict(frame='#d8d2c2', fork='#d8d2c2', decal='#17181a', tyre='#b98d4c', tape='#7a4a2a', saddle='#7a4a2a')), dict(name='Racing green', colours=dict(frame='#2f4a3a', fork='#2f4a3a', decal='#c9a227', tyre='#8a5a36', tape='#7a4a2a', saddle='#7a4a2a'))])
     R = (311 + w) / 1000
     return dict(schemaVersion=1, bike=dict(id=bid, name=short, brand=brand, model=B['model'], size=B['size'], gearing=f'{"2" if two else "1"}×{n}', tyre=f'{w}-622', wheelCircumferenceM=round(2 * 3.14159 * R * .985, 3), gearTableRpm=85,
-                hubSpacing=dict(front='100 mm (12 mm thru axle)', rear='142 mm (12 mm thru axle)'), hubSpacingNote='From the maker’s parts list.', poster='poster.webp', roll=['^(tyre|wheel|rotor)_f$', '^(tyre|wheel|rotor)_r$']),
+                hubSpacing=dict(front='100 mm (12 mm thru axle)', rear='142 mm (12 mm thru axle)'), hubSpacingNote='From the maker’s parts list.', poster='poster.webp', roll=['^(tyre|wheel|rotor)_f$', '^(tyre|wheel|rotor)_r$'],
+                start='forest', move=dict(front='^(fork|axle_f|brake_f|levers|bar|tape|stem)$', head='^headset$', crank='^(crank|rings)$', axle='^bb$', bend='^hoses$')),
         intro=dict(title='Help', lead=f'The {B["model"]} at true size. Turn it, recolour it and see what fits.', what='What you can do', items=[
             dict(title='See every part', text='What is on it, and what it takes.', go='parts'), dict(title='Try new colours', text='Share the result as a link.', go='look'), dict(title='Tap any part', text='See it alone.', go='see.rd'),
-            dict(title='Find upgrades that fit', text='What to match, check and search for.', go='upgrades'), dict(title='Look at other bikes', text='Popular gravel bikes and my own.', go='bikes'), dict(title='Ride through Berlin', text='One street, three cameras.', go='ride')]),
+            dict(title='Find upgrades that fit', text='What to match, check and search for.', go='upgrades'), dict(title='Look at other bikes', text='Popular gravel bikes and my own.', go='bikes'), dict(title='Go for a ride', text='City, gardens and a forest. You steer.', go='ride')]),
         about=dict(title='About', sections=[
             dict(title='About this model', text=f'Size {B["size"]}, {B["years"]}, in {X["paint"]}. Angles and lengths follow {brand}’s size table; the shapes of the parts are simplified from pictures. Not made or checked by {brand}.'),
             dict(title='Where the facts come from', text='Parts and limits are from the pages below. Makers change parts without notice, so check your own bike before you buy.', links=[dict(label=f'{brand}: {B["model"]}', href=B['source'])] + [dict(label=a, href=u) for a, u in X['also']]),
